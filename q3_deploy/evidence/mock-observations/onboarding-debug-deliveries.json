@@ -1,0 +1,22 @@
+{
+  "before_retry": [
+    {
+      "delivery_id": "DLV-0001",
+      "idempotency_key": "measurement-owned-export-001",
+      "file_name": "MEASUREMENT-EXPORT-001.csv",
+      "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+      "ingested_at": 1795769279,
+      "attempts": 1
+    }
+  ],
+  "after_retry": [
+    {
+      "delivery_id": "DLV-0001",
+      "idempotency_key": "measurement-owned-export-001",
+      "file_name": "MEASUREMENT-EXPORT-001.csv",
+      "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+      "ingested_at": 1795769279,
+      "attempts": 2
+    }
+  ]
+}

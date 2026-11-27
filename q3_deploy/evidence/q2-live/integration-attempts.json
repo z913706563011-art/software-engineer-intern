@@ -1,0 +1,442 @@
+[
+  {
+    "id": 1,
+    "kind": "ocr",
+    "entity_id": "2d9e1102466a4dbca934a7cd41bf551a",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.67650001496077,
+    "recorded_at": "2026-11-27 14:23:35"
+  },
+  {
+    "id": 2,
+    "kind": "ocr",
+    "entity_id": "6ec4001ee6c64efc9e1431a04d438509",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.02449996117502,
+    "recorded_at": "2026-11-27 14:23:35"
+  },
+  {
+    "id": 3,
+    "kind": "ocr",
+    "entity_id": "a46cec1412bd4d568aa46f1238cf260b",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.75890008173883,
+    "recorded_at": "2026-11-27 14:23:36"
+  },
+  {
+    "id": 4,
+    "kind": "ocr",
+    "entity_id": "9c0208ccb79443899d2fe791b9250e37",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 150.4302000394091,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 5,
+    "kind": "ocr",
+    "entity_id": "a1eaa2ed72034fe8be000ac05c9e84d9",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 113.82479988969862,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 6,
+    "kind": "ocr",
+    "entity_id": "7e47fb40e3f0457d8812c1e6b8c7c3cb",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.2196000283584,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 7,
+    "kind": "ocr",
+    "entity_id": "caa5532b716346238567a85d4cfbeebf",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.97810000460595,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 8,
+    "kind": "ocr",
+    "entity_id": "19226e6019934db2bca08d30b8c1dc6a",
+    "attempt": 1,
+    "outcome": "http_422",
+    "detail": "cannot read identity-card fields from 'id_badscan_0009.jpg' (scan quality)",
+    "elapsed_ms": 7.530999951995909,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 9,
+    "kind": "ocr",
+    "entity_id": "e1b50e87c23b49c294d72cf5d3fd3446",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.6113000055775,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 10,
+    "kind": "ocr",
+    "entity_id": "446607837b4f4496a83fe71b6c211e98",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.64249994140118,
+    "recorded_at": "2026-11-27 14:23:38"
+  },
+  {
+    "id": 11,
+    "kind": "ocr",
+    "entity_id": "b7d8050f58474ae2a42fdc2dd4c252f5",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.64000008627772,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 12,
+    "kind": "ocr",
+    "entity_id": "878b589827884d77a276e82f086572ea",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 111.22780002187937,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 13,
+    "kind": "ocr",
+    "entity_id": "e1c0730a9d304f90aa262a601914b2a9",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.34719995222986,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 14,
+    "kind": "ocr",
+    "entity_id": "aebf1e3731704c4f86bf132c91f65bdb",
+    "attempt": 1,
+    "outcome": "http_422",
+    "detail": "cannot read identity-card fields from 'id_badscan_0016.jpg' (scan quality)",
+    "elapsed_ms": 7.202700013294816,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 15,
+    "kind": "ocr",
+    "entity_id": "ec394aeb33b24db0bc71d442bb6badc1",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.39590004272759,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 16,
+    "kind": "ocr",
+    "entity_id": "042c9a78ac364dc88e649b2b584540bf",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.99330000393093,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 17,
+    "kind": "ocr",
+    "entity_id": "d1d8cb6707e6418c90534cf6b7caa058",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.69659993518144,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 18,
+    "kind": "ocr",
+    "entity_id": "b31d8d19acf3428695d5f21fcd100fb3",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.93769997730851,
+    "recorded_at": "2026-11-27 14:23:39"
+  },
+  {
+    "id": 19,
+    "kind": "ocr",
+    "entity_id": "92748b4cf0ae489ca6eaf769f507f35c",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 111.98119993787259,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 20,
+    "kind": "ocr",
+    "entity_id": "030ad92cc0ea42a1a7e0afa81a45ca8f",
+    "attempt": 1,
+    "outcome": "http_422",
+    "detail": "cannot read identity-card fields from 'id_badscan_0024.jpg' (scan quality)",
+    "elapsed_ms": 6.772699998691678,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 21,
+    "kind": "ocr",
+    "entity_id": "b0cd430e3b2946cf9bc1bc6bcb9d4505",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.94539998844266,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 22,
+    "kind": "ocr",
+    "entity_id": "ca886804ab6b4c1198a30b59da0a49cd",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.37739990185946,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 23,
+    "kind": "ocr",
+    "entity_id": "e916f48a6d674bf7b7330ce95650b25a",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.27100002299994,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 24,
+    "kind": "ocr",
+    "entity_id": "7807e1da82574f1784a0d5964dddf5a4",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.99459999240935,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 25,
+    "kind": "ocr",
+    "entity_id": "8384dddcc3444c2f93843e6a229f8921",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 111.22620000969619,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 26,
+    "kind": "ocr",
+    "entity_id": "21f286a8c6744de1898defaada97261e",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.28319999948144,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 27,
+    "kind": "ocr",
+    "entity_id": "f08dfec999a44c829c5c2e6920ac8353",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.31439995672554,
+    "recorded_at": "2026-11-27 14:23:40"
+  },
+  {
+    "id": 28,
+    "kind": "ocr",
+    "entity_id": "3e06c42f0954439fa7e26035afe24a05",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.41819997970015,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 29,
+    "kind": "ocr",
+    "entity_id": "fa94d3ae5ce24d5c8b309615c1dba20f",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.58329990878701,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 30,
+    "kind": "ocr",
+    "entity_id": "d5314b132f9049ce9dbc6e1489ec628b",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.9087999900803,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 31,
+    "kind": "ocr",
+    "entity_id": "1aebf8a1f9604d74a00b928d826e726b",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 112.21930000465363,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 32,
+    "kind": "ocr",
+    "entity_id": "a364510e5b8242c9b428fc3e64d41f14",
+    "attempt": 1,
+    "outcome": "http_422",
+    "detail": "cannot read identity-card fields from 'id_badscan_0037.jpg' (scan quality)",
+    "elapsed_ms": 10.493099922314286,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 33,
+    "kind": "ocr",
+    "entity_id": "999f5037d0a64badb1327e4b19e2b08e",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 112.25320002995431,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 34,
+    "kind": "ocr",
+    "entity_id": "8f2b3d950e8a454ab11e12d9f6971c5c",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 114.14459999650717,
+    "recorded_at": "2026-11-27 14:23:41"
+  },
+  {
+    "id": 35,
+    "kind": "ocr",
+    "entity_id": "7a9dcd6a09374bd5bad23cd51069d8c1",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.87700004968792,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 36,
+    "kind": "ocr",
+    "entity_id": "8fbc624ac05d4ba99b289e7d4abec941",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.74779992830008,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 37,
+    "kind": "ocr",
+    "entity_id": "b92c4caf7e5e466f9e415587ffabaed6",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.21340005006641,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 38,
+    "kind": "ocr",
+    "entity_id": "19611624e44043569a608e8441aaa820",
+    "attempt": 1,
+    "outcome": "http_422",
+    "detail": "cannot read identity-card fields from 'id_badscan_0044.jpg' (scan quality)",
+    "elapsed_ms": 7.9607999650761485,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 39,
+    "kind": "ocr",
+    "entity_id": "90ea10b9041d49dfa96d6f806d140239",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 107.74200002197176,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 40,
+    "kind": "ocr",
+    "entity_id": "915a9a5c1e2848748685b0bb123147ad",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 110.17799994442612,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 41,
+    "kind": "ocr",
+    "entity_id": "a25a4492103445ba959c396e9ad4070c",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.93090004194528,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 42,
+    "kind": "ocr",
+    "entity_id": "e9ea6b5959724366b00ef8ab629105c5",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 109.67700008768588,
+    "recorded_at": "2026-11-27 14:23:42"
+  },
+  {
+    "id": 43,
+    "kind": "ocr",
+    "entity_id": "08ac735d26dd41498d05dcb08a7d94cd",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 108.42360008973628,
+    "recorded_at": "2026-11-27 14:23:43"
+  },
+  {
+    "id": 44,
+    "kind": "delivery",
+    "entity_id": "7e9355f16c2f46228c42911a0157cf78",
+    "attempt": 1,
+    "outcome": "ok",
+    "detail": null,
+    "elapsed_ms": 40.60599999502301,
+    "recorded_at": "2026-11-27 14:23:46"
+  }
+]

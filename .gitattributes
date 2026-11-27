@@ -5,3 +5,4 @@
 *.ini text eol=lf
 *.conf text eol=lf
 Dockerfile text eol=lf
+q3_deploy/evidence/**/*.csv -text whitespace=cr-at-eol

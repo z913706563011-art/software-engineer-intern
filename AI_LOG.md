@@ -23,3 +23,14 @@
 - Adopted work: Q1 import, validation, queries, review state machine and corresponding behavior tests are being developed from the repository specification.
 - Affected files: q1_api/app/, q1_api/tests/, q1_api/README.md, DEVELOPMENT_LOG.md.
 - Changes and rejected output: recorded as modules pass independent review; unfinished work is not presented as completed.
+
+## Interaction 4: Resume and complete Q2 after usage interruption
+
+- Tool: OpenAI Codex, implementing the approved plan directly; one fresh Q2 reviewer is used after verification.
+- Prompt: “之前额度没了中断了 现在请继续运行 先完成Q2”.
+- Starting point: the interrupted Q2 subagent had written test_integrations.py, while production modules were still absent. Those tests were preserved and first reproduced12 failures.
+- Adopted: persisted OCR queue and delivery outbox, immutable CSV snapshots and keys, bounded retry/deadline configuration, validated receipts, atomic sample seeding, and real process-crash evidence.
+- Affected files: q1_api/app/{integrations,jobs,exports,db,main,batches}.py; Q2 tests and live acceptance helper; q2_integration/README.md; evidence and development log.
+- Changes: added regressions for invalid endpoints, never-returning requests and oversized numeric vendor fields. Real data revealed that failed OCR cases legitimately have null fields; the cross-source checker now preserves that value while rejecting unfinished recovery snapshots. The real delivery trial additionally asserts that the receipt is absent at the moment of the crash.
+- Q3 code and pre-existing work were retained, without claiming Q3 completion.
+- Fresh Q2 review: five important findings were verified and fixed with failure-first regressions, then23 Q2 tests and145 total tests passed. Known-result persistence, malformed encoded responses, URL parser consistency, queue fairness, and independently captured export identity were the affected boundaries. Two non-blocking operational/test notes are recorded for Q3.

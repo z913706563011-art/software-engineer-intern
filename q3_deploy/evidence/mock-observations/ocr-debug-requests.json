@@ -1,0 +1,387 @@
+[
+  {
+    "seq": 1,
+    "case_id": "MEASURE-0001",
+    "image_ref": "measurement_readable_0001.jpg",
+    "outcome": "ok",
+    "ts": 1795769274.389
+  },
+  {
+    "seq": 2,
+    "case_id": "MEASURE-0002",
+    "image_ref": "measurement_readable_0002.jpg",
+    "outcome": "error_500",
+    "ts": 1795769274.408
+  },
+  {
+    "seq": 3,
+    "case_id": "MEASURE-0003",
+    "image_ref": "measurement_readable_0003.jpg",
+    "outcome": "hang",
+    "ts": 1795769274.41
+  },
+  {
+    "seq": 4,
+    "case_id": "MEASURE-0004",
+    "image_ref": "measurement_readable_0004.jpg",
+    "outcome": "hang",
+    "ts": 1795769274.911
+  },
+  {
+    "seq": 5,
+    "case_id": "MEASURE-0005",
+    "image_ref": "measurement_readable_0005.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.417
+  },
+  {
+    "seq": 6,
+    "case_id": "MEASURE-0006",
+    "image_ref": "measurement_readable_0006.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.432
+  },
+  {
+    "seq": 7,
+    "case_id": "MEASURE-0007",
+    "image_ref": "measurement_readable_0007.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.452
+  },
+  {
+    "seq": 8,
+    "case_id": "MEASURE-0008",
+    "image_ref": "measurement_readable_0008.jpg",
+    "outcome": "error_500",
+    "ts": 1795769275.467
+  },
+  {
+    "seq": 9,
+    "case_id": "MEASURE-0009",
+    "image_ref": "measurement_readable_0009.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.469
+  },
+  {
+    "seq": 10,
+    "case_id": "MEASURE-0010",
+    "image_ref": "measurement_readable_0010.jpg",
+    "outcome": "error_500",
+    "ts": 1795769275.471
+  },
+  {
+    "seq": 11,
+    "case_id": "MEASURE-0011",
+    "image_ref": "measurement_readable_0011.jpg",
+    "outcome": "hang",
+    "ts": 1795769275.482
+  },
+  {
+    "seq": 12,
+    "case_id": "MEASURE-0012",
+    "image_ref": "measurement_readable_0012.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.991
+  },
+  {
+    "seq": 13,
+    "case_id": "MEASURE-0013",
+    "image_ref": "measurement_readable_0013.jpg",
+    "outcome": "error_500",
+    "ts": 1795769275.993
+  },
+  {
+    "seq": 14,
+    "case_id": "MEASURE-0014",
+    "image_ref": "measurement_readable_0014.jpg",
+    "outcome": "error_500",
+    "ts": 1795769275.995
+  },
+  {
+    "seq": 15,
+    "case_id": "MEASURE-0015",
+    "image_ref": "measurement_readable_0015.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.997
+  },
+  {
+    "seq": 16,
+    "case_id": "MEASURE-0016",
+    "image_ref": "measurement_readable_0016.jpg",
+    "outcome": "ok",
+    "ts": 1795769275.999
+  },
+  {
+    "seq": 17,
+    "case_id": "MEASURE-0017",
+    "image_ref": "measurement_readable_0017.jpg",
+    "outcome": "hang",
+    "ts": 1795769276.0
+  },
+  {
+    "seq": 18,
+    "case_id": "MEASURE-0018",
+    "image_ref": "measurement_readable_0018.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.501
+  },
+  {
+    "seq": 19,
+    "case_id": "MEASURE-0019",
+    "image_ref": "measurement_readable_0019.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.502
+  },
+  {
+    "seq": 20,
+    "case_id": "MEASURE-0020",
+    "image_ref": "measurement_readable_0020.jpg",
+    "outcome": "error_500",
+    "ts": 1795769276.503
+  },
+  {
+    "seq": 21,
+    "case_id": "MEASURE-0021",
+    "image_ref": "measurement_readable_0021.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.519
+  },
+  {
+    "seq": 22,
+    "case_id": "MEASURE-0022",
+    "image_ref": "measurement_readable_0022.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.52
+  },
+  {
+    "seq": 23,
+    "case_id": "MEASURE-0023",
+    "image_ref": "measurement_readable_0023.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.522
+  },
+  {
+    "seq": 24,
+    "case_id": "MEASURE-0024",
+    "image_ref": "measurement_readable_0024.jpg",
+    "outcome": "error_500",
+    "ts": 1795769276.533
+  },
+  {
+    "seq": 25,
+    "case_id": "MEASURE-0025",
+    "image_ref": "measurement_readable_0025.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.534
+  },
+  {
+    "seq": 26,
+    "case_id": "MEASURE-0026",
+    "image_ref": "measurement_readable_0026.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.535
+  },
+  {
+    "seq": 27,
+    "case_id": "MEASURE-0027",
+    "image_ref": "measurement_readable_0027.jpg",
+    "outcome": "error_500",
+    "ts": 1795769276.536
+  },
+  {
+    "seq": 28,
+    "case_id": "MEASURE-0028",
+    "image_ref": "measurement_readable_0028.jpg",
+    "outcome": "error_500",
+    "ts": 1795769276.537
+  },
+  {
+    "seq": 29,
+    "case_id": "MEASURE-0029",
+    "image_ref": "measurement_readable_0029.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.551
+  },
+  {
+    "seq": 30,
+    "case_id": "MEASURE-0030",
+    "image_ref": "measurement_readable_0030.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.566
+  },
+  {
+    "seq": 31,
+    "case_id": "MEASURE-0031",
+    "image_ref": "measurement_readable_0031.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.568
+  },
+  {
+    "seq": 32,
+    "case_id": "MEASURE-0032",
+    "image_ref": "measurement_readable_0032.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.583
+  },
+  {
+    "seq": 33,
+    "case_id": "MEASURE-0033",
+    "image_ref": "measurement_readable_0033.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.599
+  },
+  {
+    "seq": 34,
+    "case_id": "MEASURE-0034",
+    "image_ref": "measurement_readable_0034.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.601
+  },
+  {
+    "seq": 35,
+    "case_id": "MEASURE-0035",
+    "image_ref": "measurement_readable_0035.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.602
+  },
+  {
+    "seq": 36,
+    "case_id": "MEASURE-0036",
+    "image_ref": "measurement_readable_0036.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.625
+  },
+  {
+    "seq": 37,
+    "case_id": "MEASURE-0037",
+    "image_ref": "measurement_readable_0037.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.626
+  },
+  {
+    "seq": 38,
+    "case_id": "MEASURE-0038",
+    "image_ref": "measurement_readable_0038.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.649
+  },
+  {
+    "seq": 39,
+    "case_id": "MEASURE-0039",
+    "image_ref": "measurement_readable_0039.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.651
+  },
+  {
+    "seq": 40,
+    "case_id": "MEASURE-0040",
+    "image_ref": "measurement_readable_0040.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.652
+  },
+  {
+    "seq": 41,
+    "case_id": "MEASURE-0041",
+    "image_ref": "measurement_readable_0041.jpg",
+    "outcome": "ok",
+    "ts": 1795769276.654
+  },
+  {
+    "seq": 42,
+    "case_id": "MEASURE-0042",
+    "image_ref": "measurement_readable_0042.jpg",
+    "outcome": "error_500",
+    "ts": 1795769276.656
+  },
+  {
+    "seq": 43,
+    "case_id": "MEASURE-0043",
+    "image_ref": "measurement_readable_0043.jpg",
+    "outcome": "hang",
+    "ts": 1795769276.664
+  },
+  {
+    "seq": 44,
+    "case_id": "MEASURE-0044",
+    "image_ref": "measurement_readable_0044.jpg",
+    "outcome": "hang",
+    "ts": 1795769277.183
+  },
+  {
+    "seq": 45,
+    "case_id": "MEASURE-0045",
+    "image_ref": "measurement_readable_0045.jpg",
+    "outcome": "error_500",
+    "ts": 1795769277.7
+  },
+  {
+    "seq": 46,
+    "case_id": "MEASURE-0046",
+    "image_ref": "measurement_readable_0046.jpg",
+    "outcome": "hang",
+    "ts": 1795769277.725
+  },
+  {
+    "seq": 47,
+    "case_id": "MEASURE-0047",
+    "image_ref": "measurement_readable_0047.jpg",
+    "outcome": "error_500",
+    "ts": 1795769278.257
+  },
+  {
+    "seq": 48,
+    "case_id": "MEASURE-0048",
+    "image_ref": "measurement_readable_0048.jpg",
+    "outcome": "hang",
+    "ts": 1795769278.275
+  },
+  {
+    "seq": 49,
+    "case_id": "MEASURE-0049",
+    "image_ref": "measurement_readable_0049.jpg",
+    "outcome": "ok",
+    "ts": 1795769278.792
+  },
+  {
+    "seq": 50,
+    "case_id": "MEASURE-0050",
+    "image_ref": "measurement_readable_0050.jpg",
+    "outcome": "ok",
+    "ts": 1795769278.793
+  },
+  {
+    "seq": 51,
+    "case_id": "MEASURE-0051",
+    "image_ref": "measurement_badscan_0001.jpg",
+    "outcome": "unreadable",
+    "ts": 1795769278.814
+  },
+  {
+    "seq": 52,
+    "case_id": "MEASURE-0052",
+    "image_ref": "measurement_badscan_0002.jpg",
+    "outcome": "unreadable",
+    "ts": 1795769278.817
+  },
+  {
+    "seq": 53,
+    "case_id": "MEASURE-0053",
+    "image_ref": "measurement_badscan_0003.jpg",
+    "outcome": "unreadable",
+    "ts": 1795769278.828
+  },
+  {
+    "seq": 54,
+    "case_id": "MEASURE-0054",
+    "image_ref": "measurement_badscan_0004.jpg",
+    "outcome": "unreadable",
+    "ts": 1795769278.83
+  },
+  {
+    "seq": 55,
+    "case_id": "MEASURE-0055",
+    "image_ref": "measurement_badscan_0005.jpg",
+    "outcome": "unreadable",
+    "ts": 1795769278.845
+  }
+]

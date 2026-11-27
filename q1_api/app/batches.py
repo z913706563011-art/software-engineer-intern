@@ -107,7 +107,7 @@ def _parse_csv(csv_bytes: bytes) -> tuple[int, list[tuple[int, OriginalData]], l
     return input_rows, cases, errors
 
 
-def import_batch(csv_bytes: bytes, *, db_path: str) -> ImportResult:
+def save_import(csv_bytes: bytes, connection: sqlite3.Connection) -> ImportResult:
     input_rows, cases, errors = _parse_csv(csv_bytes)
     result = ImportResult(
         batch_id=uuid4().hex,
@@ -116,41 +116,45 @@ def import_batch(csv_bytes: bytes, *, db_path: str) -> ImportResult:
         rejected=input_rows - len(cases),
         errors=errors,
     )
-    with transaction(db_path, write=True) as connection:
-        connection.execute(
-            """
-            INSERT INTO batches (batch_id, input_rows, accepted, rejected, errors)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                result.batch_id,
-                input_rows,
-                result.accepted,
-                result.rejected,
-                json.dumps([error.model_dump() for error in errors]),
-            ),
+    connection.execute(
+        """
+        INSERT INTO batches (batch_id, input_rows, accepted, rejected, errors)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            result.batch_id,
+            input_rows,
+            result.accepted,
+            result.rejected,
+            json.dumps([error.model_dump() for error in errors]),
+        ),
+    )
+    connection.executemany(
+        """
+        INSERT INTO cases (
+            case_id, batch_id, source_line, case_ref, applicant_name,
+            id_number, dob, issue_date, image_ref
+        ) VALUES (
+            :case_id, :batch_id, :source_line, :case_ref, :applicant_name,
+            :id_number, :dob, :issue_date, :image_ref
         )
-        connection.executemany(
-            """
-            INSERT INTO cases (
-                case_id, batch_id, source_line, case_ref, applicant_name,
-                id_number, dob, issue_date, image_ref
-            ) VALUES (
-                :case_id, :batch_id, :source_line, :case_ref, :applicant_name,
-                :id_number, :dob, :issue_date, :image_ref
-            )
-            """,
-            (
-                {
-                    "case_id": uuid4().hex,
-                    "batch_id": result.batch_id,
-                    "source_line": line,
-                    **data.model_dump(mode="json"),
-                }
-                for line, data in cases
-            ),
-        )
+        """,
+        (
+            {
+                "case_id": uuid4().hex,
+                "batch_id": result.batch_id,
+                "source_line": line,
+                **data.model_dump(mode="json"),
+            }
+            for line, data in cases
+        ),
+    )
     return result
+
+
+def import_batch(csv_bytes: bytes, *, db_path: str) -> ImportResult:
+    with transaction(db_path, write=True) as connection:
+        return save_import(csv_bytes, connection)
 
 
 def _find_batch(connection: sqlite3.Connection, batch_id: str) -> sqlite3.Row:

@@ -4,6 +4,7 @@
 |---|---|---|
 | OpenAI Codex | Requirements analysis, environment setup, implementation coordination, verification and development log | DEVELOPMENT_LOG.md; .gitignore; q1_api/pytest.ini; application and deployment files as recorded in AI_LOG.md |
 | Codex coding subagent gpt-6.2-sol | Q1 test-first API implementation; independent review is recorded separately | q1_api/app/; q1_api/tests/; q1_api/README.md |
+| OpenAI Codex direct Q2 implementation | Resumed interrupted test-first work, implemented persisted OCR/export/delivery and ran live crash recovery verification | q1_api/app/{integrations,jobs,exports,db,main,batches}.py; q1_api/tests/test_integrations.py; Q2 documentation and evidence |
 | Repository README and mock contracts | Authoritative API, state-machine, retry and submission requirements | Application, tests and deployment configuration |
 | Python sqlite3 documentation | Transaction and online backup API reference | Database and backup implementation |
 | HTTPX documentation | Explicit network timeout behavior | OCR and delivery clients |

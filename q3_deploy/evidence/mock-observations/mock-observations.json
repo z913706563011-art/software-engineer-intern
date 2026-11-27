@@ -1,0 +1,1334 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-11-27T08:47:54.115518+00:00",
+  "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "source_sha256_before": {
+    "mock_ocr\\server.py": "fe8d324e70f8f7570918d8ce984c78d77147aa213ebdbdc6488554e703a41f33",
+    "mock_onboarding\\server.py": "2159fbf6bfc91ab8556ae1c1660fe005f00cfe3094c240aa5ee5b567ad9a4a0d"
+  },
+  "ocr_default_observation": {
+    "experiment_type": "observed default OCR probabilities and delay; no client retries",
+    "service": {
+      "port": 23034,
+      "pid": 34600,
+      "seed": 42,
+      "script": "mock_ocr/server.py",
+      "environment": {
+        "OCR_FAIL_RATE": "0.20",
+        "OCR_HANG_RATE": "0.10",
+        "OCR_HANG_SECONDS": "600"
+      },
+      "log_file": "ocr-service.log"
+    },
+    "method": {
+      "readable_attempts": 50,
+      "unreadable_attempts": 5,
+      "order": "50 distinct readable image_refs, then 5 badscan image_refs; sequential",
+      "diagnostic_socket_timeout_seconds": 0.5,
+      "notes": "Timeout is applied to connection/socket operations, not a total wall-clock deadline. Hung requests continue server-side until this owned process is stopped."
+    },
+    "outcome_counts_all_55": {
+      "ok": 30,
+      "error_500": 12,
+      "hang": 8,
+      "unreadable": 5
+    },
+    "observed_rates_readable_denominator_50": {
+      "ok": {
+        "count": 30,
+        "denominator": 50,
+        "rate": 0.6
+      },
+      "error_500": {
+        "count": 12,
+        "denominator": 50,
+        "rate": 0.24
+      },
+      "hang": {
+        "count": 8,
+        "denominator": 50,
+        "rate": 0.16
+      }
+    },
+    "unreadable_observed_rate": {
+      "count": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "client_timeouts": {
+      "count": 8,
+      "readable_denominator": 50,
+      "case_ids": [
+        "MEASURE-0003",
+        "MEASURE-0004",
+        "MEASURE-0011",
+        "MEASURE-0017",
+        "MEASURE-0043",
+        "MEASURE-0044",
+        "MEASURE-0046",
+        "MEASURE-0048"
+      ]
+    },
+    "latency_readable_completed_responses": {
+      "count": 42,
+      "p50_ms": 1.819,
+      "p95_ms": 22.306,
+      "min_ms": 0.855,
+      "max_ms": 25.285,
+      "percentile_method": "nearest rank (ceil(p * n), 1-based)"
+    },
+    "latency_all_completed_responses": {
+      "count": 47,
+      "p50_ms": 1.904,
+      "p95_ms": 22.306,
+      "min_ms": 0.855,
+      "max_ms": 25.285,
+      "percentile_method": "nearest rank (ceil(p * n), 1-based)"
+    },
+    "client_observed_latency_all_55_including_censored_timeouts": {
+      "count": 55,
+      "p50_ms": 2.324,
+      "p95_ms": 522.816,
+      "min_ms": 0.855,
+      "max_ms": 531.606,
+      "percentile_method": "nearest rank (ceil(p * n), 1-based)"
+    },
+    "latency_interpretation": "Completed response latencies exclude hangs. Client-observed latency for timed-out requests is a censoring threshold, not the service's completed response latency; the configured 600-second delay was not awaited.",
+    "attempts": [
+      {
+        "attempt": 1,
+        "case_id": "MEASURE-0001",
+        "image_ref": "measurement_readable_0001.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 2.324,
+        "body": {
+          "id_number": "TEST-ID-325257",
+          "full_name": "Test Applicant 5257",
+          "dob": "1987-01-24",
+          "issue_date": "2021-10-12",
+          "confidence": 0.97
+        }
+      },
+      {
+        "attempt": 2,
+        "case_id": "MEASURE-0002",
+        "image_ref": "measurement_readable_0002.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 18.621,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 3,
+        "case_id": "MEASURE-0003",
+        "image_ref": "measurement_readable_0003.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 500.563,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 4,
+        "case_id": "MEASURE-0004",
+        "image_ref": "measurement_readable_0004.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 505.787,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 5,
+        "case_id": "MEASURE-0005",
+        "image_ref": "measurement_readable_0005.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.85,
+        "body": {
+          "id_number": "TEST-ID-841132",
+          "full_name": "Test Applicant 1132",
+          "dob": "1982-04-20",
+          "issue_date": "2021-07-04",
+          "confidence": 0.92
+        }
+      },
+      {
+        "attempt": 6,
+        "case_id": "MEASURE-0006",
+        "image_ref": "measurement_readable_0006.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 15.075,
+        "body": {
+          "id_number": "TEST-ID-698358",
+          "full_name": "Test Applicant 8358",
+          "dob": "1993-08-07",
+          "issue_date": "2017-11-04",
+          "confidence": 0.98
+        }
+      },
+      {
+        "attempt": 7,
+        "case_id": "MEASURE-0007",
+        "image_ref": "measurement_readable_0007.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 20.202,
+        "body": {
+          "id_number": "TEST-ID-448226",
+          "full_name": "Test Applicant 8226",
+          "dob": "1971-03-11",
+          "issue_date": "2025-12-12",
+          "confidence": 0.86
+        }
+      },
+      {
+        "attempt": 8,
+        "case_id": "MEASURE-0008",
+        "image_ref": "measurement_readable_0008.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 15.047,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 9,
+        "case_id": "MEASURE-0009",
+        "image_ref": "measurement_readable_0009.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.819,
+        "body": {
+          "id_number": "TEST-ID-675696",
+          "full_name": "Test Applicant 5696",
+          "dob": "1966-06-15",
+          "issue_date": "2023-01-26",
+          "confidence": 0.96
+        }
+      },
+      {
+        "attempt": 10,
+        "case_id": "MEASURE-0010",
+        "image_ref": "measurement_readable_0010.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 1.539,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 11,
+        "case_id": "MEASURE-0011",
+        "image_ref": "measurement_readable_0011.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 517.742,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 12,
+        "case_id": "MEASURE-0012",
+        "image_ref": "measurement_readable_0012.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 2.75,
+        "body": {
+          "id_number": "TEST-ID-931651",
+          "full_name": "Test Applicant 1651",
+          "dob": "1961-11-25",
+          "issue_date": "2021-08-18",
+          "confidence": 0.91
+        }
+      },
+      {
+        "attempt": 13,
+        "case_id": "MEASURE-0013",
+        "image_ref": "measurement_readable_0013.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 1.945,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 14,
+        "case_id": "MEASURE-0014",
+        "image_ref": "measurement_readable_0014.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 1.987,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 15,
+        "case_id": "MEASURE-0015",
+        "image_ref": "measurement_readable_0015.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.528,
+        "body": {
+          "id_number": "TEST-ID-200653",
+          "full_name": "Test Applicant 0653",
+          "dob": "1988-01-07",
+          "issue_date": "2024-07-04",
+          "confidence": 0.93
+        }
+      },
+      {
+        "attempt": 16,
+        "case_id": "MEASURE-0016",
+        "image_ref": "measurement_readable_0016.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.21,
+        "body": {
+          "id_number": "TEST-ID-593515",
+          "full_name": "Test Applicant 3515",
+          "dob": "1955-02-14",
+          "issue_date": "2024-02-17",
+          "confidence": 0.95
+        }
+      },
+      {
+        "attempt": 17,
+        "case_id": "MEASURE-0017",
+        "image_ref": "measurement_readable_0017.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 500.144,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 18,
+        "case_id": "MEASURE-0018",
+        "image_ref": "measurement_readable_0018.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.64,
+        "body": {
+          "id_number": "TEST-ID-570784",
+          "full_name": "Test Applicant 0784",
+          "dob": "1994-01-27",
+          "issue_date": "2020-11-03",
+          "confidence": 0.84
+        }
+      },
+      {
+        "attempt": 19,
+        "case_id": "MEASURE-0019",
+        "image_ref": "measurement_readable_0019.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.125,
+        "body": {
+          "id_number": "TEST-ID-977271",
+          "full_name": "Test Applicant 7271",
+          "dob": "1996-02-22",
+          "issue_date": "2018-05-23",
+          "confidence": 0.91
+        }
+      },
+      {
+        "attempt": 20,
+        "case_id": "MEASURE-0020",
+        "image_ref": "measurement_readable_0020.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 0.955,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 21,
+        "case_id": "MEASURE-0021",
+        "image_ref": "measurement_readable_0021.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 16.042,
+        "body": {
+          "id_number": "TEST-ID-660362",
+          "full_name": "Test Applicant 0362",
+          "dob": "1977-10-12",
+          "issue_date": "2021-02-06",
+          "confidence": 0.82
+        }
+      },
+      {
+        "attempt": 22,
+        "case_id": "MEASURE-0022",
+        "image_ref": "measurement_readable_0022.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.443,
+        "body": {
+          "id_number": "TEST-ID-411505",
+          "full_name": "Test Applicant 1505",
+          "dob": "1970-11-23",
+          "issue_date": "2022-07-13",
+          "confidence": 0.85
+        }
+      },
+      {
+        "attempt": 23,
+        "case_id": "MEASURE-0023",
+        "image_ref": "measurement_readable_0023.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.118,
+        "body": {
+          "id_number": "TEST-ID-788800",
+          "full_name": "Test Applicant 8800",
+          "dob": "1985-05-01",
+          "issue_date": "2023-12-19",
+          "confidence": 0.8
+        }
+      },
+      {
+        "attempt": 24,
+        "case_id": "MEASURE-0024",
+        "image_ref": "measurement_readable_0024.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 11.075,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 25,
+        "case_id": "MEASURE-0025",
+        "image_ref": "measurement_readable_0025.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.287,
+        "body": {
+          "id_number": "TEST-ID-815161",
+          "full_name": "Test Applicant 5161",
+          "dob": "1976-07-04",
+          "issue_date": "2018-11-04",
+          "confidence": 0.81
+        }
+      },
+      {
+        "attempt": 26,
+        "case_id": "MEASURE-0026",
+        "image_ref": "measurement_readable_0026.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 0.902,
+        "body": {
+          "id_number": "TEST-ID-596273",
+          "full_name": "Test Applicant 6273",
+          "dob": "1968-07-05",
+          "issue_date": "2024-10-17",
+          "confidence": 0.93
+        }
+      },
+      {
+        "attempt": 27,
+        "case_id": "MEASURE-0027",
+        "image_ref": "measurement_readable_0027.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 0.926,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 28,
+        "case_id": "MEASURE-0028",
+        "image_ref": "measurement_readable_0028.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 0.855,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 29,
+        "case_id": "MEASURE-0029",
+        "image_ref": "measurement_readable_0029.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 13.857,
+        "body": {
+          "id_number": "TEST-ID-797550",
+          "full_name": "Test Applicant 7550",
+          "dob": "1960-04-16",
+          "issue_date": "2020-10-02",
+          "confidence": 0.9
+        }
+      },
+      {
+        "attempt": 30,
+        "case_id": "MEASURE-0030",
+        "image_ref": "measurement_readable_0030.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 15.481,
+        "body": {
+          "id_number": "TEST-ID-202408",
+          "full_name": "Test Applicant 2408",
+          "dob": "1988-02-14",
+          "issue_date": "2025-09-08",
+          "confidence": 0.88
+        }
+      },
+      {
+        "attempt": 31,
+        "case_id": "MEASURE-0031",
+        "image_ref": "measurement_readable_0031.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.379,
+        "body": {
+          "id_number": "TEST-ID-700712",
+          "full_name": "Test Applicant 0712",
+          "dob": "1962-06-20",
+          "issue_date": "2024-09-07",
+          "confidence": 0.92
+        }
+      },
+      {
+        "attempt": 32,
+        "case_id": "MEASURE-0032",
+        "image_ref": "measurement_readable_0032.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 15.317,
+        "body": {
+          "id_number": "TEST-ID-401521",
+          "full_name": "Test Applicant 1521",
+          "dob": "1976-11-07",
+          "issue_date": "2018-08-18",
+          "confidence": 0.81
+        }
+      },
+      {
+        "attempt": 33,
+        "case_id": "MEASURE-0033",
+        "image_ref": "measurement_readable_0033.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 16.561,
+        "body": {
+          "id_number": "TEST-ID-593922",
+          "full_name": "Test Applicant 3922",
+          "dob": "1957-11-04",
+          "issue_date": "2025-04-28",
+          "confidence": 0.82
+        }
+      },
+      {
+        "attempt": 34,
+        "case_id": "MEASURE-0034",
+        "image_ref": "measurement_readable_0034.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.398,
+        "body": {
+          "id_number": "TEST-ID-180332",
+          "full_name": "Test Applicant 0332",
+          "dob": "1962-06-09",
+          "issue_date": "2023-08-05",
+          "confidence": 0.92
+        }
+      },
+      {
+        "attempt": 35,
+        "case_id": "MEASURE-0035",
+        "image_ref": "measurement_readable_0035.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.036,
+        "body": {
+          "id_number": "TEST-ID-708714",
+          "full_name": "Test Applicant 8714",
+          "dob": "1999-02-09",
+          "issue_date": "2021-12-14",
+          "confidence": 0.94
+        }
+      },
+      {
+        "attempt": 36,
+        "case_id": "MEASURE-0036",
+        "image_ref": "measurement_readable_0036.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 22.306,
+        "body": {
+          "id_number": "TEST-ID-768900",
+          "full_name": "Test Applicant 8900",
+          "dob": "1975-02-26",
+          "issue_date": "2022-05-02",
+          "confidence": 0.8
+        }
+      },
+      {
+        "attempt": 37,
+        "case_id": "MEASURE-0037",
+        "image_ref": "measurement_readable_0037.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.231,
+        "body": {
+          "id_number": "TEST-ID-323148",
+          "full_name": "Test Applicant 3148",
+          "dob": "1993-07-03",
+          "issue_date": "2024-02-11",
+          "confidence": 0.88
+        }
+      },
+      {
+        "attempt": 38,
+        "case_id": "MEASURE-0038",
+        "image_ref": "measurement_readable_0038.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 23.535,
+        "body": {
+          "id_number": "TEST-ID-359196",
+          "full_name": "Test Applicant 9196",
+          "dob": "1996-03-19",
+          "issue_date": "2022-01-07",
+          "confidence": 0.96
+        }
+      },
+      {
+        "attempt": 39,
+        "case_id": "MEASURE-0039",
+        "image_ref": "measurement_readable_0039.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.513,
+        "body": {
+          "id_number": "TEST-ID-230808",
+          "full_name": "Test Applicant 0808",
+          "dob": "1993-06-06",
+          "issue_date": "2024-08-08",
+          "confidence": 0.88
+        }
+      },
+      {
+        "attempt": 40,
+        "case_id": "MEASURE-0040",
+        "image_ref": "measurement_readable_0040.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.375,
+        "body": {
+          "id_number": "TEST-ID-200884",
+          "full_name": "Test Applicant 0884",
+          "dob": "1994-08-01",
+          "issue_date": "2016-01-13",
+          "confidence": 0.84
+        }
+      },
+      {
+        "attempt": 41,
+        "case_id": "MEASURE-0041",
+        "image_ref": "measurement_readable_0041.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.904,
+        "body": {
+          "id_number": "TEST-ID-595601",
+          "full_name": "Test Applicant 5601",
+          "dob": "1971-12-02",
+          "issue_date": "2025-07-06",
+          "confidence": 0.81
+        }
+      },
+      {
+        "attempt": 42,
+        "case_id": "MEASURE-0042",
+        "image_ref": "measurement_readable_0042.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 0.947,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 43,
+        "case_id": "MEASURE-0043",
+        "image_ref": "measurement_readable_0043.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 509.936,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 44,
+        "case_id": "MEASURE-0044",
+        "image_ref": "measurement_readable_0044.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 522.816,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 45,
+        "case_id": "MEASURE-0045",
+        "image_ref": "measurement_readable_0045.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 11.681,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 46,
+        "case_id": "MEASURE-0046",
+        "image_ref": "measurement_readable_0046.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 531.606,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 47,
+        "case_id": "MEASURE-0047",
+        "image_ref": "measurement_readable_0047.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 500,
+        "elapsed_ms": 25.285,
+        "body": {
+          "error": "internal OCR engine error (transient)"
+        }
+      },
+      {
+        "attempt": 48,
+        "case_id": "MEASURE-0048",
+        "image_ref": "measurement_readable_0048.jpg",
+        "readable": true,
+        "client_result": "timeout",
+        "http_status": null,
+        "elapsed_ms": 531.435,
+        "error": "TimeoutError"
+      },
+      {
+        "attempt": 49,
+        "case_id": "MEASURE-0049",
+        "image_ref": "measurement_readable_0049.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 2.398,
+        "body": {
+          "id_number": "TEST-ID-819344",
+          "full_name": "Test Applicant 9344",
+          "dob": "1974-04-23",
+          "issue_date": "2025-11-23",
+          "confidence": 0.84
+        }
+      },
+      {
+        "attempt": 50,
+        "case_id": "MEASURE-0050",
+        "image_ref": "measurement_readable_0050.jpg",
+        "readable": true,
+        "client_result": "response",
+        "http_status": 200,
+        "elapsed_ms": 1.544,
+        "body": {
+          "id_number": "TEST-ID-339184",
+          "full_name": "Test Applicant 9184",
+          "dob": "1964-07-09",
+          "issue_date": "2022-09-25",
+          "confidence": 0.84
+        }
+      },
+      {
+        "attempt": 51,
+        "case_id": "MEASURE-0051",
+        "image_ref": "measurement_badscan_0001.jpg",
+        "readable": false,
+        "client_result": "response",
+        "http_status": 422,
+        "elapsed_ms": 20.843,
+        "body": {
+          "error": "cannot read identity-card fields from 'measurement_badscan_0001.jpg' (scan quality)"
+        }
+      },
+      {
+        "attempt": 52,
+        "case_id": "MEASURE-0052",
+        "image_ref": "measurement_badscan_0002.jpg",
+        "readable": false,
+        "client_result": "response",
+        "http_status": 422,
+        "elapsed_ms": 2.241,
+        "body": {
+          "error": "cannot read identity-card fields from 'measurement_badscan_0002.jpg' (scan quality)"
+        }
+      },
+      {
+        "attempt": 53,
+        "case_id": "MEASURE-0053",
+        "image_ref": "measurement_badscan_0003.jpg",
+        "readable": false,
+        "client_result": "response",
+        "http_status": 422,
+        "elapsed_ms": 11.677,
+        "body": {
+          "error": "cannot read identity-card fields from 'measurement_badscan_0003.jpg' (scan quality)"
+        }
+      },
+      {
+        "attempt": 54,
+        "case_id": "MEASURE-0054",
+        "image_ref": "measurement_badscan_0004.jpg",
+        "readable": false,
+        "client_result": "response",
+        "http_status": 422,
+        "elapsed_ms": 1.446,
+        "body": {
+          "error": "cannot read identity-card fields from 'measurement_badscan_0004.jpg' (scan quality)"
+        }
+      },
+      {
+        "attempt": 55,
+        "case_id": "MEASURE-0055",
+        "image_ref": "measurement_badscan_0005.jpg",
+        "readable": false,
+        "client_result": "response",
+        "http_status": 422,
+        "elapsed_ms": 14.794,
+        "body": {
+          "error": "cannot read identity-card fields from 'measurement_badscan_0005.jpg' (scan quality)"
+        }
+      }
+    ],
+    "debug_requests": [
+      {
+        "seq": 1,
+        "case_id": "MEASURE-0001",
+        "image_ref": "measurement_readable_0001.jpg",
+        "outcome": "ok",
+        "ts": 1795769274.389
+      },
+      {
+        "seq": 2,
+        "case_id": "MEASURE-0002",
+        "image_ref": "measurement_readable_0002.jpg",
+        "outcome": "error_500",
+        "ts": 1795769274.408
+      },
+      {
+        "seq": 3,
+        "case_id": "MEASURE-0003",
+        "image_ref": "measurement_readable_0003.jpg",
+        "outcome": "hang",
+        "ts": 1795769274.41
+      },
+      {
+        "seq": 4,
+        "case_id": "MEASURE-0004",
+        "image_ref": "measurement_readable_0004.jpg",
+        "outcome": "hang",
+        "ts": 1795769274.911
+      },
+      {
+        "seq": 5,
+        "case_id": "MEASURE-0005",
+        "image_ref": "measurement_readable_0005.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.417
+      },
+      {
+        "seq": 6,
+        "case_id": "MEASURE-0006",
+        "image_ref": "measurement_readable_0006.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.432
+      },
+      {
+        "seq": 7,
+        "case_id": "MEASURE-0007",
+        "image_ref": "measurement_readable_0007.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.452
+      },
+      {
+        "seq": 8,
+        "case_id": "MEASURE-0008",
+        "image_ref": "measurement_readable_0008.jpg",
+        "outcome": "error_500",
+        "ts": 1795769275.467
+      },
+      {
+        "seq": 9,
+        "case_id": "MEASURE-0009",
+        "image_ref": "measurement_readable_0009.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.469
+      },
+      {
+        "seq": 10,
+        "case_id": "MEASURE-0010",
+        "image_ref": "measurement_readable_0010.jpg",
+        "outcome": "error_500",
+        "ts": 1795769275.471
+      },
+      {
+        "seq": 11,
+        "case_id": "MEASURE-0011",
+        "image_ref": "measurement_readable_0011.jpg",
+        "outcome": "hang",
+        "ts": 1795769275.482
+      },
+      {
+        "seq": 12,
+        "case_id": "MEASURE-0012",
+        "image_ref": "measurement_readable_0012.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.991
+      },
+      {
+        "seq": 13,
+        "case_id": "MEASURE-0013",
+        "image_ref": "measurement_readable_0013.jpg",
+        "outcome": "error_500",
+        "ts": 1795769275.993
+      },
+      {
+        "seq": 14,
+        "case_id": "MEASURE-0014",
+        "image_ref": "measurement_readable_0014.jpg",
+        "outcome": "error_500",
+        "ts": 1795769275.995
+      },
+      {
+        "seq": 15,
+        "case_id": "MEASURE-0015",
+        "image_ref": "measurement_readable_0015.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.997
+      },
+      {
+        "seq": 16,
+        "case_id": "MEASURE-0016",
+        "image_ref": "measurement_readable_0016.jpg",
+        "outcome": "ok",
+        "ts": 1795769275.999
+      },
+      {
+        "seq": 17,
+        "case_id": "MEASURE-0017",
+        "image_ref": "measurement_readable_0017.jpg",
+        "outcome": "hang",
+        "ts": 1795769276.0
+      },
+      {
+        "seq": 18,
+        "case_id": "MEASURE-0018",
+        "image_ref": "measurement_readable_0018.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.501
+      },
+      {
+        "seq": 19,
+        "case_id": "MEASURE-0019",
+        "image_ref": "measurement_readable_0019.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.502
+      },
+      {
+        "seq": 20,
+        "case_id": "MEASURE-0020",
+        "image_ref": "measurement_readable_0020.jpg",
+        "outcome": "error_500",
+        "ts": 1795769276.503
+      },
+      {
+        "seq": 21,
+        "case_id": "MEASURE-0021",
+        "image_ref": "measurement_readable_0021.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.519
+      },
+      {
+        "seq": 22,
+        "case_id": "MEASURE-0022",
+        "image_ref": "measurement_readable_0022.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.52
+      },
+      {
+        "seq": 23,
+        "case_id": "MEASURE-0023",
+        "image_ref": "measurement_readable_0023.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.522
+      },
+      {
+        "seq": 24,
+        "case_id": "MEASURE-0024",
+        "image_ref": "measurement_readable_0024.jpg",
+        "outcome": "error_500",
+        "ts": 1795769276.533
+      },
+      {
+        "seq": 25,
+        "case_id": "MEASURE-0025",
+        "image_ref": "measurement_readable_0025.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.534
+      },
+      {
+        "seq": 26,
+        "case_id": "MEASURE-0026",
+        "image_ref": "measurement_readable_0026.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.535
+      },
+      {
+        "seq": 27,
+        "case_id": "MEASURE-0027",
+        "image_ref": "measurement_readable_0027.jpg",
+        "outcome": "error_500",
+        "ts": 1795769276.536
+      },
+      {
+        "seq": 28,
+        "case_id": "MEASURE-0028",
+        "image_ref": "measurement_readable_0028.jpg",
+        "outcome": "error_500",
+        "ts": 1795769276.537
+      },
+      {
+        "seq": 29,
+        "case_id": "MEASURE-0029",
+        "image_ref": "measurement_readable_0029.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.551
+      },
+      {
+        "seq": 30,
+        "case_id": "MEASURE-0030",
+        "image_ref": "measurement_readable_0030.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.566
+      },
+      {
+        "seq": 31,
+        "case_id": "MEASURE-0031",
+        "image_ref": "measurement_readable_0031.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.568
+      },
+      {
+        "seq": 32,
+        "case_id": "MEASURE-0032",
+        "image_ref": "measurement_readable_0032.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.583
+      },
+      {
+        "seq": 33,
+        "case_id": "MEASURE-0033",
+        "image_ref": "measurement_readable_0033.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.599
+      },
+      {
+        "seq": 34,
+        "case_id": "MEASURE-0034",
+        "image_ref": "measurement_readable_0034.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.601
+      },
+      {
+        "seq": 35,
+        "case_id": "MEASURE-0035",
+        "image_ref": "measurement_readable_0035.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.602
+      },
+      {
+        "seq": 36,
+        "case_id": "MEASURE-0036",
+        "image_ref": "measurement_readable_0036.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.625
+      },
+      {
+        "seq": 37,
+        "case_id": "MEASURE-0037",
+        "image_ref": "measurement_readable_0037.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.626
+      },
+      {
+        "seq": 38,
+        "case_id": "MEASURE-0038",
+        "image_ref": "measurement_readable_0038.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.649
+      },
+      {
+        "seq": 39,
+        "case_id": "MEASURE-0039",
+        "image_ref": "measurement_readable_0039.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.651
+      },
+      {
+        "seq": 40,
+        "case_id": "MEASURE-0040",
+        "image_ref": "measurement_readable_0040.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.652
+      },
+      {
+        "seq": 41,
+        "case_id": "MEASURE-0041",
+        "image_ref": "measurement_readable_0041.jpg",
+        "outcome": "ok",
+        "ts": 1795769276.654
+      },
+      {
+        "seq": 42,
+        "case_id": "MEASURE-0042",
+        "image_ref": "measurement_readable_0042.jpg",
+        "outcome": "error_500",
+        "ts": 1795769276.656
+      },
+      {
+        "seq": 43,
+        "case_id": "MEASURE-0043",
+        "image_ref": "measurement_readable_0043.jpg",
+        "outcome": "hang",
+        "ts": 1795769276.664
+      },
+      {
+        "seq": 44,
+        "case_id": "MEASURE-0044",
+        "image_ref": "measurement_readable_0044.jpg",
+        "outcome": "hang",
+        "ts": 1795769277.183
+      },
+      {
+        "seq": 45,
+        "case_id": "MEASURE-0045",
+        "image_ref": "measurement_readable_0045.jpg",
+        "outcome": "error_500",
+        "ts": 1795769277.7
+      },
+      {
+        "seq": 46,
+        "case_id": "MEASURE-0046",
+        "image_ref": "measurement_readable_0046.jpg",
+        "outcome": "hang",
+        "ts": 1795769277.725
+      },
+      {
+        "seq": 47,
+        "case_id": "MEASURE-0047",
+        "image_ref": "measurement_readable_0047.jpg",
+        "outcome": "error_500",
+        "ts": 1795769278.257
+      },
+      {
+        "seq": 48,
+        "case_id": "MEASURE-0048",
+        "image_ref": "measurement_readable_0048.jpg",
+        "outcome": "hang",
+        "ts": 1795769278.275
+      },
+      {
+        "seq": 49,
+        "case_id": "MEASURE-0049",
+        "image_ref": "measurement_readable_0049.jpg",
+        "outcome": "ok",
+        "ts": 1795769278.792
+      },
+      {
+        "seq": 50,
+        "case_id": "MEASURE-0050",
+        "image_ref": "measurement_readable_0050.jpg",
+        "outcome": "ok",
+        "ts": 1795769278.793
+      },
+      {
+        "seq": 51,
+        "case_id": "MEASURE-0051",
+        "image_ref": "measurement_badscan_0001.jpg",
+        "outcome": "unreadable",
+        "ts": 1795769278.814
+      },
+      {
+        "seq": 52,
+        "case_id": "MEASURE-0052",
+        "image_ref": "measurement_badscan_0002.jpg",
+        "outcome": "unreadable",
+        "ts": 1795769278.817
+      },
+      {
+        "seq": 53,
+        "case_id": "MEASURE-0053",
+        "image_ref": "measurement_badscan_0003.jpg",
+        "outcome": "unreadable",
+        "ts": 1795769278.828
+      },
+      {
+        "seq": 54,
+        "case_id": "MEASURE-0054",
+        "image_ref": "measurement_badscan_0004.jpg",
+        "outcome": "unreadable",
+        "ts": 1795769278.83
+      },
+      {
+        "seq": 55,
+        "case_id": "MEASURE-0055",
+        "image_ref": "measurement_badscan_0005.jpg",
+        "outcome": "unreadable",
+        "ts": 1795769278.845
+      }
+    ]
+  },
+  "onboarding_forced_lost_response": {
+    "experiment_type": "forced lost-response fault injection; NOT default probability measurement",
+    "service": {
+      "port": 23115,
+      "pid": 9316,
+      "seed": 7,
+      "script": "mock_onboarding/server.py",
+      "environment": {
+        "ONBOARDING_FAIL_RATE": "0",
+        "ONBOARDING_LOST_RATE": "1",
+        "ONBOARDING_LOST_SECONDS": "0.8"
+      },
+      "log_file": "onboarding-service.log"
+    },
+    "diagnostic_socket_timeout_seconds": 0.2,
+    "file_name": "MEASUREMENT-EXPORT-001.csv",
+    "idempotency_key": "measurement-owned-export-001",
+    "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+    "first_attempt": {
+      "client_result": "timeout",
+      "http_status": null,
+      "elapsed_ms": 203.967,
+      "error": "TimeoutError"
+    },
+    "debug_before_retry": [
+      {
+        "delivery_id": "DLV-0001",
+        "idempotency_key": "measurement-owned-export-001",
+        "file_name": "MEASUREMENT-EXPORT-001.csv",
+        "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+        "ingested_at": 1795769279,
+        "attempts": 1
+      }
+    ],
+    "second_attempt_same_key_and_bytes": {
+      "client_result": "response",
+      "http_status": 200,
+      "elapsed_ms": 1.382,
+      "body": {
+        "delivery_id": "DLV-0001",
+        "idempotency_key": "measurement-owned-export-001",
+        "file_name": "MEASUREMENT-EXPORT-001.csv",
+        "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+        "ingested_at": 1795769279,
+        "attempts": 2,
+        "deduplicated": true
+      }
+    },
+    "debug_after_retry": [
+      {
+        "delivery_id": "DLV-0001",
+        "idempotency_key": "measurement-owned-export-001",
+        "file_name": "MEASUREMENT-EXPORT-001.csv",
+        "sha256": "d3a62755b784931ee312ce053e707404d05830f1901ca377ac7cbe131a475a1e",
+        "ingested_at": 1795769279,
+        "attempts": 2
+      }
+    ],
+    "service_restarted_between_attempts": false,
+    "assertions": {
+      "first_response_timed_out_after_ingestion": true,
+      "second_response_is_deduplicated": true,
+      "single_ingestion_before_and_after_retry": true,
+      "receipt_hash_matches_exact_file_bytes": true
+    }
+  },
+  "owned_process_cleanup": [
+    {
+      "pid": 9316,
+      "returncode": 1,
+      "stopped": true
+    },
+    {
+      "pid": 34600,
+      "returncode": 1,
+      "stopped": true
+    }
+  ],
+  "source_sha256_after": {
+    "mock_ocr\\server.py": "fe8d324e70f8f7570918d8ce984c78d77147aa213ebdbdc6488554e703a41f33",
+    "mock_onboarding\\server.py": "2159fbf6bfc91ab8556ae1c1660fe005f00cfe3094c240aa5ee5b567ad9a4a0d"
+  },
+  "sources_unchanged": true
+}
