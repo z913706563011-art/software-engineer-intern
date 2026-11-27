@@ -4,11 +4,83 @@ Keep the ASGI entry point importable as `app.main:app` from q1_api/.
 Organize application modules within this package. The repository README
 defines fixed paths and names in section 2.
 """
-from fastapi import FastAPI
+import os
+import sqlite3
+from contextlib import asynccontextmanager
+from typing import Annotated
 
-app = FastAPI(title="Securities Account Identity Verification")
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.responses import JSONResponse
+
+from .batches import InvalidCsv, get_batch, import_batch, list_cases
+from .db import DEFAULT_DB_PATH, DatabaseBusy, RecordNotFound, init_db, transaction
+from .models import BatchView, CasePage, CaseStatus, CaseView, ImportResult, ReviewRequest
+from .reviews import ReviewConflict, review_case
 
 
-@app.get("/api/health")
-def health():
-    return {"status": "ok"}
+def create_app(db_path: str | None = None) -> FastAPI:
+    database_path = db_path or os.environ.get("DATABASE_PATH") or str(DEFAULT_DB_PATH)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        init_db(database_path)
+        yield
+
+    api = FastAPI(title="Securities Account Identity Verification", lifespan=lifespan)
+    api.state.db_path = database_path
+
+    @api.exception_handler(RecordNotFound)
+    async def not_found(_: Request, error: RecordNotFound):
+        return JSONResponse(status_code=404, content={"detail": str(error)})
+
+    @api.exception_handler(DatabaseBusy)
+    async def database_busy(_: Request, _error: DatabaseBusy):
+        return JSONResponse(status_code=503, content={"detail": "Database busy, retry shortly"})
+
+    @api.exception_handler(ReviewConflict)
+    async def review_conflict(_: Request, error: ReviewConflict):
+        return JSONResponse(status_code=409, content={"detail": str(error)})
+
+    @api.get("/api/health")
+    def health():
+        return {"status": "ok"}
+
+    @api.get("/api/ready")
+    def ready():
+        try:
+            with transaction(database_path) as connection:
+                connection.execute("SELECT 1 FROM batches LIMIT 1").fetchone()
+        except (DatabaseBusy, sqlite3.Error) as exc:
+            raise HTTPException(status_code=503, detail="Database unavailable") from exc
+        return {"status": "ready"}
+
+    @api.post("/api/batches", status_code=201)
+    def post_batch(file: Annotated[UploadFile, File()]) -> ImportResult:
+        try:
+            return import_batch(file.file.read(), db_path=database_path)
+        except InvalidCsv as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @api.get("/api/batches/{batch_id}")
+    def batch_details(batch_id: str) -> BatchView:
+        return get_batch(batch_id, db_path=database_path)
+
+    @api.get("/api/batches/{batch_id}/cases")
+    def batch_cases(
+        batch_id: str,
+        status: CaseStatus | None = None,
+        page: Annotated[int, Query(ge=1)] = 1,
+        page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> CasePage:
+        return list_cases(
+            batch_id, status=status, page=page, page_size=page_size, db_path=database_path
+        )
+
+    @api.post("/api/cases/{case_id}/review")
+    def post_review(case_id: str, request: ReviewRequest) -> CaseView:
+        return review_case(case_id, request.stage, request.decision, db_path=database_path)
+
+    return api
+
+
+app = create_app()

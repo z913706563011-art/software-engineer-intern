@@ -1,10 +1,12 @@
 # Tool usage record
 
-Complete the table before submission. Include AI assistants, search engines, documentation sources, and open-source code that influenced the implementation. Replace the example rows and add rows as needed.
-
 | Tool or source | Use | Files materially influenced |
 |---|---|---|
-| [AI assistant name] | [Task and contribution] | [File paths] |
-| [Documentation, search engine, or open-source source] | [Information or code used] | [File paths, or `Not applicable`] |
+| OpenAI Codex | Requirements analysis, environment setup, implementation coordination, verification and development log | DEVELOPMENT_LOG.md; .gitignore; q1_api/pytest.ini; application and deployment files as recorded in AI_LOG.md |
+| Codex coding subagent gpt-6.2-sol | Q1 test-first API implementation; independent review is recorded separately | q1_api/app/; q1_api/tests/; q1_api/README.md |
+| Repository README and mock contracts | Authoritative API, state-machine, retry and submission requirements | Application, tests and deployment configuration |
+| Python sqlite3 documentation | Transaction and online backup API reference | Database and backup implementation |
+| HTTPX documentation | Explicit network timeout behavior | OCR and delivery clients |
+| Docker documentation | Compose readiness dependencies and Linux Docker access | q3_deploy/docker-compose.yml; local environment configuration |
 
 Record AI interactions that influenced design or generated code in [AI_LOG.md](AI_LOG.md).

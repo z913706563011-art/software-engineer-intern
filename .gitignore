@@ -1,0 +1,14 @@
+.venv/
+.venv-wsl/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.local/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+q3_deploy/backups/
+.superpowers/
