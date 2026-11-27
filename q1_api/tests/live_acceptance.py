@@ -64,7 +64,8 @@ def main():
     runtime.mkdir(parents=True, exist_ok=True)
     clean_db, recovered_db = runtime / "clean.db", runtime / "recovered.db"
     processes, handles = [], []
-    result = {"checks": [], "configuration": {}, "passed": False}
+    result = {"checks": [], "configuration": {}, "passed": False,
+              "crash_method": "taskkill /T /F" if os.name == "nt" else "SIGKILL"}
 
     def start(name, command, cwd, settings):
         handle = (runtime / (name + ".log")).open("w", encoding="utf-8")
@@ -86,7 +87,7 @@ def main():
                 if killed.returncode and process.poll() is None:
                     raise RuntimeError(f"Could not stop owned process {process.pid}")
             else:
-                process.terminate()
+                process.kill()
             process.wait(timeout=10)
 
     def record(name, details=None):

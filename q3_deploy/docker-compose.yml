@@ -1,22 +1,80 @@
-# Use the fixed service names: api, mock_ocr, mock_onboarding, nginx
-# (+ mongo if you chose MongoDB). Conditions: README.md Q3.
 services:
   api:
     build:
       context: ..
       dockerfile: q3_deploy/Dockerfile
-    env_file: .env            # create .env from .env.example — never commit it
-    # TODO: database data volume, depends_on, healthcheck (Q3.2)
+    environment:
+      - DATABASE_PATH=${DATABASE_PATH:-/data/app.db}
+      - OCR_URL=${OCR_URL:-http://mock_ocr:9100/ocr/parse}
+      - ONBOARDING_URL=${ONBOARDING_URL:-http://mock_onboarding:9200/ingest}
+      - SEED_SAMPLE=${SEED_SAMPLE:-1}
+      - SAMPLE_DATA_PATH=${SAMPLE_DATA_PATH:-/app/data/account_applications.csv}
+      - OCR_CONNECT_TIMEOUT
+      - OCR_READ_TIMEOUT
+      - OCR_MAX_ATTEMPTS
+      - OCR_BACKOFF
+      - ONBOARDING_CONNECT_TIMEOUT
+      - ONBOARDING_READ_TIMEOUT
+      - ONBOARDING_MAX_ATTEMPTS
+      - ONBOARDING_BACKOFF
+    volumes:
+      - sqlite_data:/data
+      - type: bind
+        source: "${BACKUP_DIR:-./backups}"
+        target: /backups
+    depends_on:
+      mock_ocr:
+        condition: service_healthy
+      mock_onboarding:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
 
   mock_ocr:
     build: ../mock_ocr
+    environment:
+      OCR_SEED: "${OCR_SEED:-42}"
+      OCR_FAIL_RATE: "${OCR_FAIL_RATE:-0.20}"
+      OCR_HANG_RATE: "${OCR_HANG_RATE:-0.10}"
+      OCR_HANG_SECONDS: "${OCR_HANG_SECONDS:-600}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/online', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
   mock_onboarding:
     build: ../mock_onboarding
+    environment:
+      ONBOARDING_SEED: "${ONBOARDING_SEED:-7}"
+      ONBOARDING_FAIL_RATE: "${ONBOARDING_FAIL_RATE:-0.20}"
+      ONBOARDING_LOST_RATE: "${ONBOARDING_LOST_RATE:-0.15}"
+      ONBOARDING_LOST_SECONDS: "${ONBOARDING_LOST_SECONDS:-120}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9200/online', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
 
   nginx:
     image: nginx:1.27-alpine
     ports:
-      - "8080:80"
+      - "127.0.0.1:${PORT:-8080}:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-    # TODO: depends_on — nginx should only start once api is READY (Q3.2)
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  sqlite_data:

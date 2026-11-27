@@ -1,0 +1,12 @@
+**
+!requirements.txt
+!q1_api/
+!q1_api/app/
+!q1_api/app/**
+!q3_deploy/
+!q3_deploy/scripts/
+!q3_deploy/scripts/*_db.py
+!data/
+!data/account_applications.csv
+**/__pycache__
+**/*.pyc

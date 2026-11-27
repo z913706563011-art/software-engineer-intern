@@ -1,0 +1,16 @@
+{
+  "before_stop": {
+    "export_id": "ac297265ba0d4a7f960b9b059a4a6c1a",
+    "idempotency_key": "EXPORT-ac297265ba0d4a7f960b9b059a4a6c1a.csv",
+    "sha256": "e52eef12ba1c2e91d57ad449ccde5fb3611fda401e10931c70a96887f3c4c817",
+    "delivery_status": "delivering",
+    "receipt": null
+  },
+  "after_stop": {
+    "export_id": "ac297265ba0d4a7f960b9b059a4a6c1a",
+    "idempotency_key": "EXPORT-ac297265ba0d4a7f960b9b059a4a6c1a.csv",
+    "sha256": "e52eef12ba1c2e91d57ad449ccde5fb3611fda401e10931c70a96887f3c4c817",
+    "delivery_status": "delivering",
+    "receipt": null
+  }
+}

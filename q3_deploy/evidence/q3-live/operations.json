@@ -1,0 +1,13 @@
+{
+  "seeded_start": true,
+  "real_smoke": true,
+  "restart_persistence": true,
+  "nginx_routes": true,
+  "request_limit": 413,
+  "db_readiness_failure": 503,
+  "retained_backups": 7,
+  "invalid_restore_preserved_target": true,
+  "running_restore_rejected": true,
+  "valid_restore": true,
+  "post_snapshot_batch_removed": true
+}

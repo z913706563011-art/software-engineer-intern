@@ -376,3 +376,20 @@ async def test_database_write_lock_returns_service_unavailable(client, tmp_path)
     assert blocked.status_code == 503
     assert "retry" in blocked.json()["detail"].lower()
     assert (await upload(client, data)).status_code == 201
+
+
+async def test_csv_preparation_does_not_hold_the_database_writer_lock(client, tmp_path, monkeypatch):
+    import app.batches as batches
+
+    original_parse = batches._parse_csv
+
+    def parse_while_another_writer_can_enter(data):
+        with closing(sqlite3.connect(tmp_path / "api.db", timeout=0.02)) as writer:
+            writer.execute("BEGIN IMMEDIATE")
+            writer.rollback()
+        return original_parse(data)
+
+    monkeypatch.setattr(batches, "_parse_csv", parse_while_another_writer_can_enter)
+    result = await upload(client, f"{HEADER}\n{ROW}\n".encode())
+    assert result.status_code == 201
+    assert result.json()["accepted"] == 1

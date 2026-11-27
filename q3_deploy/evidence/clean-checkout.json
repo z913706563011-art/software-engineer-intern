@@ -1,0 +1,178 @@
+{
+  "local_date": "2026-11-28",
+  "source_snapshot": "47a172df8ec3352a84f2ec9c53cf1ae9a1a1bfdc",
+  "source_manifest_sha256": "2fb9c5f6973a9b011195b41ca7d6618891cb58e44343ffb8745ed5a5cec1eb00",
+  "source_manifest": {
+    ".gitattributes": {
+      "mode": "100644",
+      "blob": "f605848f9dca552c3b6d2ed6a0ab975f41e687e3"
+    },
+    ".github/workflows/ci.yml": {
+      "mode": "100644",
+      "blob": "04b34d437d0b3372d635c88e332b5f4d9d576c86"
+    },
+    "data/account_applications.csv": {
+      "mode": "100644",
+      "blob": "020b42f487c0c3f9960f6e7fff7f2c3b9e232863"
+    },
+    "mock_ocr/Dockerfile": {
+      "mode": "100644",
+      "blob": "e49ef9fbd3b7d97b94d8f8616bf3b4de4c16abaa"
+    },
+    "mock_ocr/README.md": {
+      "mode": "100644",
+      "blob": "69906be85a22810041ffe4e11d1f17d6ece8ccbb"
+    },
+    "mock_ocr/server.py": {
+      "mode": "100644",
+      "blob": "4b636c3636abfb1f789c7896e422435c114bd60e"
+    },
+    "mock_onboarding/Dockerfile": {
+      "mode": "100644",
+      "blob": "6d041e12a4ec0dff92719eede36a38f79bb2adf4"
+    },
+    "mock_onboarding/README.md": {
+      "mode": "100644",
+      "blob": "658893d2c56f636c86580acf08abdbce27362574"
+    },
+    "mock_onboarding/server.py": {
+      "mode": "100644",
+      "blob": "8fecd66ae072fa1b03cececc2becd1911a9f239b"
+    },
+    "q1_api/app/__init__.py": {
+      "mode": "100644",
+      "blob": "2575a18ec381169a2e3310474903a5ef54a15d4e"
+    },
+    "q1_api/app/batches.py": {
+      "mode": "100644",
+      "blob": "c388b022ef486946745fb21dd01d6f4200e731ea"
+    },
+    "q1_api/app/db.py": {
+      "mode": "100644",
+      "blob": "86b4921b1287ce83e1da703fb96e4ef2cd81009c"
+    },
+    "q1_api/app/exports.py": {
+      "mode": "100644",
+      "blob": "a98ab4d4fe0190ad8fb6948cba5a550923f65ecc"
+    },
+    "q1_api/app/integrations.py": {
+      "mode": "100644",
+      "blob": "59ac0bc2caf5c250f416cacbd456c27efab22e84"
+    },
+    "q1_api/app/jobs.py": {
+      "mode": "100644",
+      "blob": "e5e2c9b8ebb4467de7269e8a6b4821b270f3fa14"
+    },
+    "q1_api/app/main.py": {
+      "mode": "100644",
+      "blob": "e745fece5f0bac71948e07c0f2f82b92bae531a6"
+    },
+    "q1_api/app/models.py": {
+      "mode": "100644",
+      "blob": "8c29e54eb425d611318cf66f6c647927da4c3642"
+    },
+    "q1_api/app/reviews.py": {
+      "mode": "100644",
+      "blob": "be3e5b7602f2c15a8d9a0d78d45c72dee36676c9"
+    },
+    "q1_api/pytest.ini": {
+      "mode": "100644",
+      "blob": "5202955d7efd2687510c524408dd35529ae80b59"
+    },
+    "q1_api/tests/live_acceptance.py": {
+      "mode": "100644",
+      "blob": "b7812b4d4f6a93de60f000f9b5fcc1a5746e801a"
+    },
+    "q1_api/tests/test_app.py": {
+      "mode": "100644",
+      "blob": "4093cfa774fccc70b3a7e63284c7ffaa5e0938e4"
+    },
+    "q1_api/tests/test_backup.py": {
+      "mode": "100644",
+      "blob": "b13a117cd67adce0d26ecde2eb6dc3bc3443a9ff"
+    },
+    "q1_api/tests/test_evidence.py": {
+      "mode": "100644",
+      "blob": "1d739e8bc0c594730e5b5e92cc4326402220aaf3"
+    },
+    "q1_api/tests/test_integrations.py": {
+      "mode": "100644",
+      "blob": "0e3bddf0bbedaf5d7ffb0b2f0c6c677f6b823991"
+    },
+    "q1_api/tests/test_restore.py": {
+      "mode": "100644",
+      "blob": "fd0d201ed94bafc7adf0453ae15a93293cbf6648"
+    },
+    "q1_api/tests/verify_evidence.py": {
+      "mode": "100644",
+      "blob": "c8ecba7e01e26db07b889a56d6d9ba473a65e34d"
+    },
+    "q3_deploy/.env.example": {
+      "mode": "100644",
+      "blob": "39be5cc8be457debb293afda3a043cb59493bd2d"
+    },
+    "q3_deploy/Dockerfile": {
+      "mode": "100644",
+      "blob": "a97c5c83302a9ed9dd6eb949efacb577b435fbbb"
+    },
+    "q3_deploy/Dockerfile.dockerignore": {
+      "mode": "100644",
+      "blob": "bbf51a8be7acab8b434c87f6dd4c8a600de6ffb0"
+    },
+    "q3_deploy/README.md": {
+      "mode": "100644",
+      "blob": "94caf6ef23f658731b67d88d8f82bc9f52f9363e"
+    },
+    "q3_deploy/RUNBOOK.md": {
+      "mode": "100644",
+      "blob": "f2fbafb2ecd13e8ffc351bf333b03027b0eddccf"
+    },
+    "q3_deploy/docker-compose.yml": {
+      "mode": "100644",
+      "blob": "7316aef39cca78ef5dddf656966d4266be291e29"
+    },
+    "q3_deploy/nginx.conf": {
+      "mode": "100644",
+      "blob": "5741b5f2040a4826f3d3bc3cfb0bc245b47beb19"
+    },
+    "q3_deploy/scripts/backup.sh": {
+      "mode": "100755",
+      "blob": "926eba8f772aaddca330945278a996cb18d00a64"
+    },
+    "q3_deploy/scripts/backup_db.py": {
+      "mode": "100644",
+      "blob": "0e8ed5468ccbf2551f940f1e799a3d4b8e7028da"
+    },
+    "q3_deploy/scripts/restore.sh": {
+      "mode": "100644",
+      "blob": "67cd6d37df5edafdf684c5ee0cb525fb901f8026"
+    },
+    "q3_deploy/scripts/restore_db.py": {
+      "mode": "100644",
+      "blob": "8f1625c326fef11d9ddc96df24efeed309f12339"
+    },
+    "q3_deploy/scripts/smoke_test.sh": {
+      "mode": "100755",
+      "blob": "2511a8c816d0adcab925ed983287c9822c5d1cde"
+    },
+    "requirements.txt": {
+      "mode": "100644",
+      "blob": "7e7e78b38a383969d5159d937ba5190445c3e0b3"
+    }
+  },
+  "windows_pytest": {
+    "passed": 166,
+    "seconds": 62.16
+  },
+  "linux_pytest": {
+    "passed": 166,
+    "seconds": 17.99
+  },
+  "native_live_checks": 5,
+  "native_crosschecks": 8,
+  "compose_build_up_smoke_restore": "passed",
+  "configuration": "fresh .env copied from example, PORT=0, own volume/backups; default vendor faults",
+  "dependencies": "Windows external prepared venv; Linux fresh built API image, no development venv or DB in clone",
+  "final_commit_binding": "The final staged source manifest must equal this tested source; later changes are records/evidence only.",
+  "remote_ci": "configured; no hosted run observed"
+}

@@ -1,0 +1,20 @@
+Waiting for API readiness at http://127.0.0.1:32778
+Uploading data/account_applications.csv
+Starting OCR for 4315d3a6f99a48aa97afb49d83df9f69 (43 accepted, 7 rejected)
+OCR progress {'pending': 43, 'ocr_done': 0, 'ocr_failed': 0, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 39, 'ocr_done': 3, 'ocr_failed': 1, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 38, 'ocr_done': 4, 'ocr_failed': 1, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 37, 'ocr_done': 5, 'ocr_failed': 1, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 34, 'ocr_done': 7, 'ocr_failed': 2, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 32, 'ocr_done': 9, 'ocr_failed': 2, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 26, 'ocr_done': 14, 'ocr_failed': 3, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 11, 'ocr_done': 27, 'ocr_failed': 5, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 10, 'ocr_done': 27, 'ocr_failed': 6, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 9, 'ocr_done': 27, 'ocr_failed': 7, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 5, 'ocr_done': 30, 'ocr_failed': 8, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 2, 'ocr_done': 33, 'ocr_failed': 8, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+OCR progress {'pending': 0, 'ocr_done': 35, 'ocr_failed': 8, 'stage1_approved': 0, 'stage1_rejected': 0, 'stage2_approved': 0, 'stage2_rejected': 0, 'exported': 0}
+Approving case f5f345d7c9954313872509d975f2ce14 at stage 1
+Approving case f5f345d7c9954313872509d975f2ce14 at stage 2
+Creating export and waiting for delivery
+Delivered ec16fb1ed22b43159138f03c1e9c5903 with receipt DLV-0001 and SHA-256 c7e2ca37093d10e65f783817baf88b6730bd4a2bc1162b45543ef062d8a9e1b9

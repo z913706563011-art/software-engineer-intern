@@ -1,0 +1,160 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.08kB done
+#1 DONE 0.0s
+
+#2 [mock_ocr internal] load build definition from Dockerfile
+#2 transferring dockerfile: 129B 0.0s done
+#2 DONE 0.0s
+
+#3 [mock_onboarding internal] load build definition from Dockerfile
+#3 transferring dockerfile: 129B 0.0s done
+#3 DONE 0.0s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 687B 0.0s done
+#4 DONE 0.1s
+
+#5 [mock_onboarding internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.0s
+
+#6 [mock_onboarding internal] load .dockerignore
+#6 transferring context: 0.0s
+#6 transferring context: 2B 0.0s done
+#6 DONE 0.0s
+
+#7 [mock_ocr internal] load .dockerignore
+#7 transferring context: 2B 0.0s done
+#7 DONE 0.0s
+
+#8 [mock_onboarding 1/3] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#8 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#8 DONE 0.0s
+
+#9 [mock_onboarding internal] load build context
+#9 transferring context: 3.93kB 0.0s done
+#9 DONE 0.0s
+
+#10 [mock_ocr internal] load build context
+#10 transferring context: 4.42kB 0.0s done
+#10 DONE 0.0s
+
+#11 [mock_onboarding 3/3] COPY server.py .
+#11 CACHED
+
+#12 [mock_ocr 2/3] WORKDIR /app
+#12 CACHED
+
+#13 [mock_ocr 3/3] COPY server.py .
+#13 CACHED
+
+#14 [mock_onboarding] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:598a2e0ac07eb48373f179b52fbdfbeff5a35d98d07b20ea519a24795436b435
+#14 exporting manifest sha256:598a2e0ac07eb48373f179b52fbdfbeff5a35d98d07b20ea519a24795436b435 0.0s done
+#14 exporting config sha256:c90298ea8610b9e5b08afb771f4494b51f08ad5cb48351efbf369e2cfb471cbd 0.0s done
+#14 exporting attestation manifest sha256:38f46cb0c257e27cc4e45b35154cc48eb36ed49ead25d040b9cebd848fdd6797 0.0s done
+#14 exporting manifest list sha256:60ef96284f9fd5e1176f9b53e3a473d0215fb313039f26a901a6452ad89bf168
+#14 exporting manifest list sha256:60ef96284f9fd5e1176f9b53e3a473d0215fb313039f26a901a6452ad89bf168 0.0s done
+#14 naming to docker.io/library/codex-q3-q3-runtime-pvmlgpav-mock_onboarding:latest done
+#14 unpacking to docker.io/library/codex-q3-q3-runtime-pvmlgpav-mock_onboarding:latest 0.0s done
+#14 DONE 0.2s
+
+#15 [mock_ocr] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:c0498d30aa397e27200ceaf64ecc7985cbbf4a08382e5b6280560ed37b21c070 0.0s done
+#15 exporting config sha256:27be7a9d47e80196001b38d4d5f4e17984649b5aea1a914da3f2e28e8b316d85 0.0s done
+#15 exporting attestation manifest sha256:8da17f91b6f6bc43e858bf3e2044ca66ec69f8e9aa5f30e795043ad22732e91d 0.0s done
+#15 exporting manifest list sha256:0a9f4dbdcdfbe583993d85e6128c824b4ddb03e874a5da5136ac5820233de369 0.0s done
+#15 naming to docker.io/library/codex-q3-q3-runtime-pvmlgpav-mock_ocr:latest done
+#15 unpacking to docker.io/library/codex-q3-q3-runtime-pvmlgpav-mock_ocr:latest 0.0s done
+#15 DONE 0.2s
+
+#16 [api internal] load metadata for docker.io/library/python:3.13-slim
+#16 ...
+
+#17 [mock_ocr] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [mock_onboarding] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#16 [api internal] load metadata for docker.io/library/python:3.13-slim
+#16 DONE 2.5s
+
+#19 [api 1/7] FROM docker.io/library/python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+#19 resolve docker.io/library/python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50 0.0s done
+#19 DONE 0.0s
+
+#20 [api internal] load build context
+#20 transferring context: 24B 3.6s
+#20 transferring context: 47.51kB 4.2s done
+#20 DONE 4.2s
+
+#21 [api 3/7] COPY requirements.txt .
+#21 CACHED
+
+#22 [api 4/7] RUN python -m pip install --no-cache-dir -r requirements.txt
+#22 CACHED
+
+#23 [api 2/7] WORKDIR /app
+#23 CACHED
+
+#24 [api 5/7] COPY q1_api/app/ ./app/
+#24 CACHED
+
+#25 [api 6/7] COPY q3_deploy/scripts/*_db.py ./scripts/
+#25 DONE 0.0s
+
+#26 [api 7/7] COPY data/account_applications.csv ./data/account_applications.csv
+#26 DONE 0.0s
+
+#27 [api] exporting to image
+#27 exporting layers 0.1s done
+#27 exporting manifest sha256:1cd0a7fd2aa7738b1fc838838d71ee276834303fbf51a0f03f270dde3360a599 0.0s done
+#27 exporting config sha256:5609ef8d11aaff86f46875124e742480e56f9972349b1cfa479056b9fab68d32 0.0s done
+#27 exporting attestation manifest sha256:da71257a8c859293e0af022aada5d8bcf348f9620211a4274f47105cab64e675 0.0s done
+#27 exporting manifest list sha256:a484321c2f3ddb49a87d78975ade956aeab87f4a0c64997eb9138eeb4dbbcddd 0.0s done
+#27 naming to docker.io/library/codex-q3-q3-runtime-pvmlgpav-api:latest
+#27 naming to docker.io/library/codex-q3-q3-runtime-pvmlgpav-api:latest done
+#27 unpacking to docker.io/library/codex-q3-q3-runtime-pvmlgpav-api:latest 0.1s done
+#27 DONE 0.4s
+
+#28 [api] resolving provenance for metadata file
+#28 DONE 0.0s
+ codex-q3-q3-runtime-pvmlgpav-mock_ocr  Built
+ codex-q3-q3-runtime-pvmlgpav-api  Built
+ codex-q3-q3-runtime-pvmlgpav-mock_onboarding  Built
+ Network codex-q3-q3-runtime-pvmlgpav_default  Creating
+ Network codex-q3-q3-runtime-pvmlgpav_default  Created
+ Volume codex-q3-q3-runtime-pvmlgpav_sqlite_data  Creating
+ Volume codex-q3-q3-runtime-pvmlgpav_sqlite_data  Created
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Creating
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Creating
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Created
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Created
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Creating
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Created
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Creating
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Created
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Starting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Starting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Started
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Started
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Starting
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Started
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Starting
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Started
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Waiting
+ Container codex-q3-q3-runtime-pvmlgpav-mock_ocr-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-api-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-mock_onboarding-1  Healthy
+ Container codex-q3-q3-runtime-pvmlgpav-nginx-1  Healthy

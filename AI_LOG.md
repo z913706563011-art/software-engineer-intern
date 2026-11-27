@@ -34,3 +34,13 @@
 - Changes: added regressions for invalid endpoints, never-returning requests and oversized numeric vendor fields. Real data revealed that failed OCR cases legitimately have null fields; the cross-source checker now preserves that value while rejecting unfinished recovery snapshots. The real delivery trial additionally asserts that the receipt is absent at the moment of the crash.
 - Q3 code and pre-existing work were retained, without claiming Q3 completion.
 - Fresh Q2 review: five important findings were verified and fixed with failure-first regressions, then23 Q2 tests and145 total tests passed. Known-result persistence, malformed encoded responses, URL parser consistency, queue fairness, and independently captured export identity were the affected boundaries. Two non-blocking operational/test notes are recorded for Q3.
+
+## Interaction 5: Q3 deployment and operations completion
+
+- Tool: OpenAI Codex direct implementation and verification.
+- Prompt: “ok 完成Q3部分”.
+- Adopted: existing Compose/health/nginx/backup/smoke preparation; validated offline restore helper; actual custom-port discovery; CSV lock-duration fix and POSIX hard-kill evidence.
+- Affected files: q3_deploy/, .github/workflows/ci.yml, q1_api/app/batches.py, operational tests, documentation and development log.
+- Changes: reject empty, corrupt or incompatible snapshots before writing the target; run all destructive restore experiments only in a unique test project. Real default-fault and clean-checkout validation are recorded after execution, while remote CI remains a separate external run.
+
+- Fresh final review: gpt-6.2-astra reviewed the Q3 diff read-only. Two verified data-safety findings were fixed in one test-first pass; the remaining finding was the planned REFLECTION update. Canonical shared validation, SQLite rename formatting compatibility and pre-retention backup validation were adopted. Final166-test Windows/Linux suites, clean native integration, Compose acceptance and nine combined crosschecks passed. Remote CI remains unobserved.

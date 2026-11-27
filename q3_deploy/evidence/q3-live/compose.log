@@ -1,0 +1,591 @@
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:37320 - "GET /api/ready HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:37330 - "GET /api/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.5:51576 - "GET /api/health HTTP/1.0" 200 OK
+api-1  | INFO:     172.19.0.5:51584 - "GET /api/health HTTP/1.0" 200 OK
+api-1  | INFO:     127.0.0.1:37344 - "GET /api/ready HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.5:51600 - "GET /api/health HTTP/1.0" 200 OK
+api-1  | INFO:     172.19.0.5:51610 - "GET /api/ready HTTP/1.0" 200 OK
+api-1  | INFO:     172.19.0.5:51614 - "GET /api/ready HTTP/1.0" 200 OK
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: using the "epoll" event method
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: nginx/1.27.5
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0)
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:1048576
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker processes
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 21
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 22
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 23
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 24
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 25
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 26
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 27
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 28
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 29
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 30
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 31
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 32
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 33
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 34
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 35
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 36
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 37
+nginx-1  | 2026/11/27 17:11:15 [notice] 1#1: start worker process 38
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:18 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:21 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "GET /api/ready HTTP/1.1" 200 18 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "POST /ocr/parse HTTP/1.1" 200 136 "-" "Python-urllib/3.14" "-"
+api-1    | INFO:     172.19.0.5:51618 - "POST /api/batches HTTP/1.0" 201 Created
+api-1    | INFO:     172.19.0.5:51622 - "POST /api/batches/4315d3a6f99a48aa97afb49d83df9f69/process HTTP/1.0" 202 Accepted
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "b54cecd10e3d455ea810e94596f45742", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 9.509}
+api-1    | INFO:     172.19.0.5:51636 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49090 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49092 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49108 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:48536 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:49118 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "b54cecd10e3d455ea810e94596f45742", "attempt": 2, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3006.735}
+api-1    | INFO:     172.19.0.5:49124 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49138 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49150 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49160 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:48542 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:49170 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "b54cecd10e3d455ea810e94596f45742", "attempt": 3, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3007.985}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "f5f345d7c9954313872509d975f2ce14", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.085}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "3c2f59a32fd5401c85f2f1b512622d26", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.352}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "08665296802e49c89a21106f3c1bb309", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.123}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "a7e8ae5bd0d342828c253d1432fe21b3", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 6.778}
+nginx-1  | 2026/11/27 17:11:22 [error] 26#26: *11 client intended to send too large body: 10485761 bytes, client: 172.19.0.1, server: , request: "POST /api/batches HTTP/1.1", host: "127.0.0.1:32778"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "POST /api/batches HTTP/1.1" 413 183 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "GET /api/ready HTTP/1.1" 200 18 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "POST /api/batches HTTP/1.1" 201 807 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "POST /api/batches/4315d3a6f99a48aa97afb49d83df9f69/process HTTP/1.1" 202 1010 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:22 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:23 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:24 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:24 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:25 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:26 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:28 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+api-1    | INFO:     172.19.0.5:49172 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:49180 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "a7e8ae5bd0d342828c253d1432fe21b3", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 6.347}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "54481aed2e874d849e3e99f5a0164ae4", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.749}
+api-1    | INFO:     172.19.0.5:49194 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:48558 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:49208 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45658 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45670 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "54481aed2e874d849e3e99f5a0164ae4", "attempt": 2, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3007.507}
+api-1    | INFO:     172.19.0.5:45686 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "54481aed2e874d849e3e99f5a0164ae4", "attempt": 3, "outcome": "ok", "reason": null, "elapsed_ms": 6.305}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "84851915b53142d3ae54c93b0a345320", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.559}
+api-1    | INFO:     127.0.0.1:43236 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:45688 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "84851915b53142d3ae54c93b0a345320", "attempt": 2, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 7.128}
+api-1    | INFO:     172.19.0.5:45702 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45706 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "84851915b53142d3ae54c93b0a345320", "attempt": 3, "outcome": "ok", "reason": null, "elapsed_ms": 6.371}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "1662f5dcf3334e79a7420f34f29a87be", "attempt": 1, "outcome": "http_422", "reason": "cannot read identity-card fields from 'id_badscan_0009.jpg' (scan quality)", "elapsed_ms": 6.058}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "24dd39d938384f40a1c3b3c96f176441", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.864}
+api-1    | INFO:     172.19.0.5:45720 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45726 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:43238 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:45736 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45738 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "65a987c04b8446fea1344f74760ec092", "attempt": 1, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3004.151}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "65a987c04b8446fea1344f74760ec092", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 6.051}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "8460478f780243a2bf9076da8146f496", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.234}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "fcc478954f7e4274bd590b76ca42d805", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 6.408}
+api-1    | INFO:     172.19.0.5:45746 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "fcc478954f7e4274bd590b76ca42d805", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 7.423}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "8e90423af5804841938f1ad2ab2c64a0", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.806}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "c60da48a6b9649dab61abc1651ac0f18", "attempt": 1, "outcome": "http_422", "reason": "cannot read identity-card fields from 'id_badscan_0016.jpg' (scan quality)", "elapsed_ms": 5.274}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "4906e3a7dc0f44c7b6ed1cb333bd01cb", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.902}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "86650aebed6d4350b706b4e5f14c8c6f", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 6.545}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "86650aebed6d4350b706b4e5f14c8c6f", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 6.036}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "af3f577752124acda44d02a19a569cca", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.647}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e9122e8594f7473cba4bb666ac158632", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.833}
+api-1    | INFO:     172.19.0.5:45754 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e9122e8594f7473cba4bb666ac158632", "attempt": 2, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 6.26}
+api-1    | INFO:     127.0.0.1:43254 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:45758 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:28 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+api-1    | INFO:     172.19.0.5:56602 - "GET /api/health HTTP/1.0" 200 OK
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:29 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:30 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:31 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:31 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:32 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:33 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:34 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:34 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:35 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:36 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:37 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:37 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:38 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:39 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:40 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:40 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:41 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:42 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:43 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:43 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:44 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:45 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:46 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:46 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:47 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:48 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:49 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:49 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:50 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:51 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:52 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:52 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:53 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:54 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:55 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 977 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:55 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:56 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:57 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:58 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:11:58 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:11:59 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:00 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:01 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:01 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:02 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:03 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e9122e8594f7473cba4bb666ac158632", "attempt": 3, "outcome": "ok", "reason": null, "elapsed_ms": 7.136}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "d368795d4d344dcdb8656b73785d3cad", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 7.173}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "40c98bca921742eb975189245957cb17", "attempt": 1, "outcome": "http_422", "reason": "cannot read identity-card fields from 'id_badscan_0024.jpg' (scan quality)", "elapsed_ms": 5.681}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0ccd41a2660443f9a752389fe8ee4e5d", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.075}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "674644a429fd4f09b67911c238c697e9", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.087}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "2f7c19900ea64defa771c6c65ad93f97", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.36}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "84eca72276034a87a1c4bd4b12ba7a5a", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 4.747}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "cfa7b4940b6442339b85a55e9ba6253c", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.259}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "cb8d2d8113a547c18ab4f95a0c8f14ff", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.506}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "80362711e69f49fb9ce076179ac38dca", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.581}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "40f8379ac6b940a5ab0395dce8b2309c", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.665}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "3f5faece21e64c8b88ad36c57c9163fc", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.534}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "a46c6d7b784943f399d8963f05685da0", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.747}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "ecfab8296e1c450b8620675b90362e32", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.715}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "3f53c2bec7a54a36b04d515584293eff", "attempt": 1, "outcome": "http_422", "reason": "cannot read identity-card fields from 'id_badscan_0037.jpg' (scan quality)", "elapsed_ms": 5.081}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "4c4db9a4c8ec469d88ac8969b148f4c8", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 4.776}
+api-1    | INFO:     172.19.0.5:56616 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56620 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:36942 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:56630 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56642 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56646 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "4c4db9a4c8ec469d88ac8969b148f4c8", "attempt": 2, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3006.259}
+api-1    | INFO:     172.19.0.5:56660 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56670 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56686 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:36948 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:56692 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:56700 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "4c4db9a4c8ec469d88ac8969b148f4c8", "attempt": 3, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3005.798}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e5c73c056d67401694668a3abba96da6", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.646}
+api-1    | INFO:     172.19.0.5:56706 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:04 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:04 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:05 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:06 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:07 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:07 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/cases?status=ocr_done&page=1&page_size=1 HTTP/1.1" 200 495 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "POST /api/cases/f5f345d7c9954313872509d975f2ce14/review HTTP/1.1" 200 456 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "POST /api/cases/f5f345d7c9954313872509d975f2ce14/review HTTP/1.1" 200 456 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "POST /api/batches/4315d3a6f99a48aa97afb49d83df9f69/export HTTP/1.1" 202 400 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:08 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.1" 200 400 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:09 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.1" 200 400 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:10 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.1" 200 400 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:10 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:11 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.1" 200 400 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:12 +0000] "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.1" 200 677 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:12 +0000] "GET /api/exports/ec16fb1ed22b43159138f03c1e9c5903/download HTTP/1.1" 200 201 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:13 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 2026/11/27 17:12:16 [error] 25#25: *164 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: , request: "GET /api/health HTTP/1.1", upstream: "http://172.19.0.4:8000/api/health", host: "127.0.0.1"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:16 +0000] "GET /api/health HTTP/1.1" 502 157 "-" "Wget" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:20 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 33#33: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 31#31: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 32#32: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 23#23: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 23#23: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 21#21: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 24#24: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 21#21: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 29#29: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 32#32: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 27#27: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 36#36: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 25#25: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 36#36: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 28#28: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 33#33: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 22#22: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 22#22: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 24#24: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 24#24: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 29#29: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 28#28: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 31#31: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 29#29: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 28#28: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 26#26: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 25#25: exiting
+api-1    | INFO:     172.19.0.5:56718 - "GET /api/health HTTP/1.0" 200 OK
+nginx-1  | 2026/11/27 17:12:21 [notice] 26#26: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 30#30: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 30#30: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 30#30: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 27#27: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 37#37: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 37#37: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 22#22: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 35#35: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 26#26: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 25#25: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 36#36: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 35#35: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 35#35: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 38#38: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 38#38: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 38#38: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 21#21: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 23#23: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 34#34: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:21 [notice] 34#34: exiting
+nginx-1  | 2026/11/27 17:12:21 [notice] 32#32: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 27#27: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 34#34: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 33#33: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 31#31: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 37#37: exit
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 32
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 32 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 26
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 26 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 25
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 25 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 28
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 21 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 23 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 28 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 30 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 31 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 34 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 35 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 36
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 36 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 37
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 24 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 27 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 29 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 33 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 37 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 22
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 22 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: signal 17 (SIGCHLD) received from 38
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: worker process 38 exited with code 0
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: exit
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+api-1    | INFO:     127.0.0.1:36950 - "GET /api/ready HTTP/1.1" 200 OK
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: using the "epoll" event method
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: nginx/1.27.5
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0)
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:1048576
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker processes
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 21
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 22
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 23
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 24
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 25
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 26
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 27
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 28
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 29
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 30
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 31
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 32
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 33
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 34
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 35
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 36
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 37
+nginx-1  | 2026/11/27 17:12:21 [notice] 1#1: start worker process 38
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:24 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:27 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:27 +0000] "GET /api/ready HTTP/1.1" 503 33 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:27 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+api-1    | INFO:     172.19.0.5:56724 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42416 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e5c73c056d67401694668a3abba96da6", "attempt": 2, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3005.162}
+api-1    | INFO:     172.19.0.5:42420 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42430 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "e5c73c056d67401694668a3abba96da6", "attempt": 3, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.742}
+api-1    | INFO:     172.19.0.5:42438 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:49706 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:42452 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42464 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42466 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "b3d0837bbcbe43c29b1cf3fa045b578e", "attempt": 1, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3006.255}
+api-1    | INFO:     172.19.0.5:42470 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "b3d0837bbcbe43c29b1cf3fa045b578e", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 5.437}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "10f8aaecdf0a49b9ae39895f895e1ef7", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.798}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "fda5c4f0af1941aebf7abd0a070c80a9", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 5.491}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "9b06ee496914402b9c077de7b448bf27", "attempt": 1, "outcome": "http_422", "reason": "cannot read identity-card fields from 'id_badscan_0044.jpg' (scan quality)", "elapsed_ms": 5.358}
+api-1    | INFO:     127.0.0.1:49710 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:42480 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42494 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42510 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42512 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0f8faa1f465d4528a102b89acfbd8fe3", "attempt": 1, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3005.629}
+api-1    | INFO:     127.0.0.1:49724 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:42526 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45526 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45530 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45540 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0f8faa1f465d4528a102b89acfbd8fe3", "attempt": 2, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3008.247}
+api-1    | INFO:     172.19.0.5:45556 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:33072 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0f8faa1f465d4528a102b89acfbd8fe3", "attempt": 3, "outcome": "ok", "reason": null, "elapsed_ms": 8.882}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "877fc3aa507941d2a944810d9fb5eaee", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 6.315}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "54d8bf620b20446fbfb7791a238af90a", "attempt": 1, "outcome": "ok", "reason": null, "elapsed_ms": 7.375}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "20141bf8328749c38df141a245039848", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 5.818}
+api-1    | INFO:     172.19.0.5:45564 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "20141bf8328749c38df141a245039848", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 6.08}
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0bf9584b73fa40cd83a8469ced030225", "attempt": 1, "outcome": "http_500", "reason": "HTTP 500: internal OCR engine error (transient)", "elapsed_ms": 6.435}
+api-1    | INFO:     172.19.0.5:45580 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "ocr", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "case_id": "0bf9584b73fa40cd83a8469ced030225", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 5.744}
+api-1    | INFO:     172.19.0.5:45596 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45610 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/cases?status=ocr_done&page=1&page_size=1 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45624 - "POST /api/cases/f5f345d7c9954313872509d975f2ce14/review HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45632 - "POST /api/cases/f5f345d7c9954313872509d975f2ce14/review HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45642 - "POST /api/batches/4315d3a6f99a48aa97afb49d83df9f69/export HTTP/1.0" 202 Accepted
+api-1    | INFO:     172.19.0.5:45656 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45664 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:33074 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:45668 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45672 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "delivery", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "export_id": "ec16fb1ed22b43159138f03c1e9c5903", "attempt": 1, "outcome": "timeout", "reason": "timeout: attempt deadline exceeded", "elapsed_ms": 3006.039}
+api-1    | INFO:     172.19.0.5:45686 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.0" 200 OK
+api-1    | INFO:     {"kind": "delivery", "batch_id": "4315d3a6f99a48aa97afb49d83df9f69", "export_id": "ec16fb1ed22b43159138f03c1e9c5903", "attempt": 2, "outcome": "ok", "reason": null, "elapsed_ms": 7.641}
+api-1    | INFO:     172.19.0.5:45694 - "GET /api/batches/4315d3a6f99a48aa97afb49d83df9f69/exports HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:45706 - "GET /api/exports/ec16fb1ed22b43159138f03c1e9c5903/download HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:55412 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:58784 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     Shutting down
+api-1    | INFO:     Waiting for application shutdown.
+api-1    | INFO:     Application shutdown complete.
+api-1    | INFO:     Finished server process [1]
+api-1    | INFO:     Started server process [1]
+api-1    | INFO:     Waiting for application startup.
+api-1    | INFO:     Application startup complete.
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:30 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+api-1    | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1    | INFO:     172.19.0.5:58802 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:55422 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     127.0.0.1:58804 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:42766 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42780 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42790 - "GET /api/ready HTTP/1.0" 503 Service Unavailable
+api-1    | INFO:     127.0.0.1:58810 - "GET /api/ready HTTP/1.1" 503 Service Unavailable
+api-1    | INFO:     172.19.0.5:42800 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:42812 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:58822 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:36156 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:45986 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:36166 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:45994 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:36168 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:46000 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:36178 - "POST /api/batches HTTP/1.0" 201 Created
+api-1    | INFO:     172.19.0.5:36190 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:33398 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     Shutting down
+api-1    | INFO:     Waiting for application shutdown.
+api-1    | INFO:     Application shutdown complete.
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:33 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:36 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:40 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:12:42 +0000] "POST /api/batches HTTP/1.1" 201 100 "-" "Python-urllib/3.14" "-"
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:12:43 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 3 (SIGQUIT) received, shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 22#22: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 24#24: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 25#25: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 22#22: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 26#26: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 26#26: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 22#22: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 29#29: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 30#30: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 28#28: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 31#31: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 32#32: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 31#31: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 30#30: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 28#28: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 32#32: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 31#31: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 28#28: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 32#32: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 30#30: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 21#21: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 21#21: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 21#21: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 25#25: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 25#25: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 26#26: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 27#27: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 27#27: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 27#27: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 23#23: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 33#33: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 23#23: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 33#33: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 23#23: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 33#33: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 24#24: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 29#29: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 29#29: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 24#24: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 34#34: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 35#35: gracefully shutting down
+api-1    | INFO:     Finished server process [1]
+nginx-1  | 2026/11/27 17:12:45 [notice] 34#34: exiting
+api-1    | INFO:     Started server process [1]
+nginx-1  | 2026/11/27 17:12:45 [notice] 35#35: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 37#37: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 36#36: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 34#34: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 37#37: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 36#36: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 36#36: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 38#38: gracefully shutting down
+nginx-1  | 2026/11/27 17:12:45 [notice] 37#37: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 35#35: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 38#38: exiting
+nginx-1  | 2026/11/27 17:12:45 [notice] 38#38: exit
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 22
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 22 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 33
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 26 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 33 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 21
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 21 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 25 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+api-1    | INFO:     Waiting for application startup.
+api-1    | INFO:     Application startup complete.
+api-1    | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1    | INFO:     127.0.0.1:54044 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:35822 - "GET /api/health HTTP/1.0" 200 OK
+api-1    | INFO:     127.0.0.1:52952 - "GET /api/ready HTTP/1.1" 200 OK
+api-1    | INFO:     172.19.0.5:35832 - "GET /api/ready HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:35840 - "GET /api/batches/6c4a117840c94cb5abada709288e9431 HTTP/1.0" 200 OK
+api-1    | INFO:     172.19.0.5:35846 - "GET /api/batches/d6882a04e3c34976b705bd748c550b8c HTTP/1.0" 404 Not Found
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 25
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 27
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 27 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 29
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 24 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 28 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 29 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 38 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 30
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 30 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 36 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 37
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 37 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 32
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 32 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 31
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 31 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 23
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 23 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 34
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 34 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: signal 17 (SIGCHLD) received from 35
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: worker process 35 exited with code 0
+nginx-1  | 2026/11/27 17:12:45 [notice] 1#1: exit
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: using the "epoll" event method
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: nginx/1.27.5
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0)
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:1048576
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker processes
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 21
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 22
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 23
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 24
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 25
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 26
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 27
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 28
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 29
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 30
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 31
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 32
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 33
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 34
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 35
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 36
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 37
+nginx-1  | 2026/11/27 17:13:02 [notice] 1#1: start worker process 38
+nginx-1  | 127.0.0.1 - - [27/Nov/2026:17:13:05 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "Wget" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:13:06 +0000] "GET /api/ready HTTP/1.1" 200 18 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:13:06 +0000] "GET /api/batches/6c4a117840c94cb5abada709288e9431 HTTP/1.1" 200 976 "-" "Python-urllib/3.14" "-"
+nginx-1  | 172.19.0.1 - - [27/Nov/2026:17:13:06 +0000] "GET /api/batches/d6882a04e3c34976b705bd748c550b8c HTTP/1.1" 404 28 "-" "Python-urllib/3.14" "-"

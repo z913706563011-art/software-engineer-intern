@@ -107,8 +107,8 @@ def _parse_csv(csv_bytes: bytes) -> tuple[int, list[tuple[int, OriginalData]], l
     return input_rows, cases, errors
 
 
-def save_import(csv_bytes: bytes, connection: sqlite3.Connection) -> ImportResult:
-    input_rows, cases, errors = _parse_csv(csv_bytes)
+def _save_import(parsed, connection: sqlite3.Connection) -> ImportResult:
+    input_rows, cases, errors = parsed
     result = ImportResult(
         batch_id=uuid4().hex,
         input_rows=input_rows,
@@ -152,9 +152,15 @@ def save_import(csv_bytes: bytes, connection: sqlite3.Connection) -> ImportResul
     return result
 
 
+def save_import(csv_bytes: bytes, connection: sqlite3.Connection) -> ImportResult:
+    """Share the seed caller's transaction with its durable initialization marker."""
+    return _save_import(_parse_csv(csv_bytes), connection)
+
+
 def import_batch(csv_bytes: bytes, *, db_path: str) -> ImportResult:
+    parsed = _parse_csv(csv_bytes)
     with transaction(db_path, write=True) as connection:
-        return save_import(csv_bytes, connection)
+        return _save_import(parsed, connection)
 
 
 def _find_batch(connection: sqlite3.Connection, batch_id: str) -> sqlite3.Row:

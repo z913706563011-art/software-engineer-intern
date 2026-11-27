@@ -1,6 +1,6 @@
 # Implementation reflection
 
-Q1 and Q2 are implemented and verified locally. Q3 operational acceptance and remote submission remain separate work. Measurements below distinguish default-probability observations from controlled recovery experiments.
+Q1, Q2 and Q3 are implemented and verified locally. Hosted CI, public submission and candidate sign-off remain pending. Measurements below distinguish default-probability observations from controlled recovery experiments.
 
 ## 1. Design decisions
 
@@ -22,7 +22,7 @@ Q1 and Q2 are implemented and verified locally. Q3 operational acceptance and re
 
 ## 3. Verification evidence
 
-Tests run from the repository root with the prepared project venv. The final Q2 suite passed145 tests;23 specifically exercise Q2,83 exercise the independent evidence checker, and39 cover Q1. See DEVELOPMENT_LOG.md for the test-first sequence and final verification updates.
+The final clean-checkout suite passed166 tests on Windows (62.16s) and Linux (17.99s):40 Q1,23 Q2,83 evidence-checker and20 backup/restore tests. The Windows run used the prepared external venv; Linux used the newly built API image with the clean source mounted read-only. Neither used an existing development database. Source-snapshot and blob-manifest identity are recorded in [clean-checkout.json](q3_deploy/evidence/clean-checkout.json). The final module commit adds records/evidence while retaining those verified source blobs.
 
 ### OCR recovery
 
@@ -40,16 +40,51 @@ The onboarding fault profile is FAIL_RATE=0, LOST_RATE=1, LOST_SECONDS=10; the e
 
 The fresh independent Q2 review found five important boundaries. Regression tests first reproduced six failures. Fixes retain known vendor results while retrying local SQLite writes, reject invalid endpoints with the HTTP client's parser, terminate malformed encoded responses without killing the worker, alternate OCR/delivery queues, and bind receipt validation evidence to the pre-interruption SQLite identity rather than to the receipt itself. Final full-suite and real-process verification both passed after these changes.
 
-Two non-blocking review notes remain for Q3: shorten the ordinary CSV parse writer-lock duration, and use a POSIX hard kill in the Linux crash helper. The recorded Windows interruption uses taskkill /T /F and does exercise a hard crash; no Linux hard-crash result is claimed here.
+Both Q2 follow-ups are resolved: ordinary CSV parsing precedes its writer transaction (atomic sample seeding is retained), and POSIX live interruption now uses SIGKILL. [Linux hard-crash evidence](q3_deploy/evidence/linux-hard-crash/live-acceptance.json) records five passing live checks and eight cross-source checks. The final clean-checkout Windows native run also passed five live checks and eight cross-source checks using taskkill /T /F. All owned child processes exited.
 
 ### Backup retention
 
-Not completed for the final combined application in this Q2 milestone. Isolated operational fixtures exist from Q3 preparation, but final application retention/restore evidence and the operator restore review finding remain Q3 work.
+Nine real online application backups were executed. The last run saw eight owned snapshots before retention and the independent directory listing contained the newest seven afterward. The live WAL fixture also verified concurrent distinct filenames, unrelated-file preservation and preservation of previous backups when the source is unavailable. An expected negative-branch error appears in backup-wal.log; the fixture itself exited0.
+
+Before the final retention pass (UTC names):
+
+```text
+app-20261127T171232526108Z-e54d4e9f9ade420fa1b733404c92a2e1.sqlite3
+app-20261127T171233674703Z-64e4b71fbf0b46f382e201d8200e1763.sqlite3
+app-20261127T171234855919Z-351fc81ddc32452ca54e11ffaa5fd4bc.sqlite3
+app-20261127T171236200692Z-767ad9bc9fad410987eb91464149cbc2.sqlite3
+app-20261127T171237326583Z-21af292fcb654a8b950688812c6e2bca.sqlite3
+app-20261127T171238514333Z-aa1594f725a74924855a80d854d8ecfb.sqlite3
+app-20261127T171239610887Z-14805290025d4bb5b118dc22d7a9ff5c.sqlite3
+app-20261127T171240761086Z-05440e74644946d7a4c06e0a648b455f.sqlite3
+```
+
+After retention:
+
+```text
+app-20261127T171233674703Z-64e4b71fbf0b46f382e201d8200e1763.sqlite3
+app-20261127T171234855919Z-351fc81ddc32452ca54e11ffaa5fd4bc.sqlite3
+app-20261127T171236200692Z-767ad9bc9fad410987eb91464149cbc2.sqlite3
+app-20261127T171237326583Z-21af292fcb654a8b950688812c6e2bca.sqlite3
+app-20261127T171238514333Z-aa1594f725a74924855a80d854d8ecfb.sqlite3
+app-20261127T171239610887Z-14805290025d4bb5b118dc22d7a9ff5c.sqlite3
+app-20261127T171240761086Z-05440e74644946d7a4c06e0a648b455f.sqlite3
+```
+
+The snapshot held86 cases and2 batches. A new post-snapshot batch raised the live count to87. Restore refused while API/nginx were running; an empty snapshot was rejected offline and left all87 cases unchanged. Restoring the chosen valid snapshot returned86 cases, matched the complete source records, preserved the known sample batch and removed the post-snapshot batch (HTTP404).
+
+Fresh review reproduced two data-safety defects: checking only column existence accepted extra required columns; copying an empty source could rotate away good backups. A single fix pass added canonical application DDL/integrity/reference validation shared by backup and restore. The completed temporary backup is validated before publication/retention; restore validates before opening its target. A live recheck exposed harmless SQLite identifier quoting after rename; a regression now accepts that formatting while rejecting changed constraints/defaults/keys/triggers. All20 operational unit tests pass. Incompatible-version snapshots require explicit migration.
+
+The combined [verification.json](q3_deploy/evidence/q3-live/verification.json) has nine passing automatic gates V01–V08 and V10. Its first eight use the final clean Windows native run; V10 uses the separate final Compose application backup/restore run. The actual CSV bytes, SQLite captures, provider records, file lists and restore records remain separately inspectable. V09 is covered by [operations.json](q3_deploy/evidence/q3-live/operations.json) and raw Compose/nginx/readiness evidence; it is not presented as an extra automatic checker gate.
 
 ## 4. AI-generated code requiring further review
 
 Candidate sign-off is pending. The AI-assisted application and tests have automated verification and independent review records, but the candidate must review and explain app/jobs.py recovery/cancellation, app/exports.py transaction boundaries and stable identity, and app/integrations.py retry/deadline behavior before submitting. TOOLS.md and AI_LOG.md identify the contributions and changes. This record does not assume the candidate has already understood generated code.
 
-## 5. Incomplete work and next steps
+## 5. Deployment acceptance and remaining submission steps
 
-Q3 files were prepared before an account-usage interruption and are not yet the completed combined-stack deliverable. Remaining work: final seeded Compose startup, live smoke against Q2, application backup retention/restore, resolving the operator restore review finding, final CI execution on the submitted SHA, public fork and email submission. None blocks the verified local Q2 workflow. With an additional day, finish these acceptance gates and review operational failure handling with the candidate.
+From a fresh local source snapshot, the four exact services api/mock_ocr/mock_onboarding/nginx built and started with health-gated dependencies, an empty independent SQLite volume and sample seeding enabled. The sample seeded43 cases once. Default mock fault settings were retained. Smoke imported50 rows (43 accepted/7 rejected), completed35 OCR successes/8 failures, passed both reviews for one case and obtained its real CSV delivery receipt with one provider ingestion. These final-case outcomes are separate from the single-attempt measurements in section2.
+
+nginx -t passed; API and OCR proxy paths returned200; a request above10MiB returned413. A controlled DB unavailability made readiness503 while liveness stayed200. Restart retained86 cases and2 batches without duplicating the seed. The tested runbook covers logs, OCR diagnosis, retry and restore. The unique acceptance project was removed with no owned containers/volumes left; all three pre-existing identity-api containers were preserved. See [result.json](q3_deploy/evidence/q3-live/result.json).
+
+The push/PR workflow runs pytest and Compose build. Both command classes passed locally, but no hosted GitHub Actions run on the eventual published SHA has been observed. Thus V11 local reproducibility is established; its remote CI/submission component remains pending. No public fork, push or email submission is claimed. Before submission, the candidate must complete the sign-off in section4, publish the repository, observe successful CI on its final SHA, and submit the correct repository URL/commit. With another day, review recovery and restore operation with the candidate and rehearse the fault-injection demonstration.

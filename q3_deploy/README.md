@@ -1,6 +1,6 @@
 # Module 3: Deployment and operations
 
-Complete the supplied deployment stubs to meet the [Module 3 requirements](../README.md#5-module-3-deployment-and-operations).
+This module provides the four-service Compose stack, nginx routing, live SQLite backups, offline restore and an end-to-end smoke test. See [RUNBOOK.md](RUNBOOK.md) for operating commands and [REFLECTION.md](../REFLECTION.md) for recorded acceptance results.
 
 | File | Required content |
 |---|---|
@@ -9,6 +9,8 @@ Complete the supplied deployment stubs to meet the [Module 3 requirements](../RE
 | `nginx.conf` | API and OCR routing, request-body limit, and proxy timeouts |
 | `.env.example` | Environment variable names and non-secret example values |
 | `scripts/backup.sh` | Database backup and retention of the seven most recent files |
+| `scripts/backup_db.py`, `scripts/restore_db.py` | Shared snapshot validation, online copying and guarded restore |
+| `scripts/restore.sh` | Refuse restore while API/nginx is running |
 | `scripts/smoke_test.sh` | One batch through import, OCR, both reviews, export, and delivery |
 | `RUNBOOK.md` | Tested startup, log access, OCR diagnosis, and restore instructions |
 
@@ -16,14 +18,14 @@ The Compose build context for the API is the repository root. Dockerfile `COPY` 
 
 ## Configure and start
 
-Run these commands from `q3_deploy/` after completing the deployment files:
+Run these commands from `q3_deploy/`:
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-Set the database and service addresses in `.env` for the implemented configuration. Keep `.env` out of Git. Record the configuration steps and startup checks in [RUNBOOK.md](RUNBOOK.md).
+The example uses a persistent SQLite volume and internal service addresses. Keep `.env` out of Git. Set `BASE` to the published nginx address when changing `PORT`; the discovery command is in the runbook.
 
 After startup, run the smoke test in another terminal from `q3_deploy/`:
 
