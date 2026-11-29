@@ -1,0 +1,159 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.13kB done
+#1 DONE 0.0s
+
+#2 [mock_onboarding internal] load build definition from Dockerfile
+#2 transferring dockerfile: 129B 0.0s done
+#2 DONE 0.0s
+
+#3 [mock_ocr internal] load build definition from Dockerfile
+#3 transferring dockerfile: 129B 0.0s done
+#3 DONE 0.0s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 687B 0.0s done
+#4 DONE 0.1s
+
+#5 [mock_ocr internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.1s
+
+#6 [mock_ocr internal] load .dockerignore
+#6 transferring context: 2B 0.0s done
+#6 DONE 0.0s
+
+#7 [mock_onboarding internal] load .dockerignore
+#7 transferring context: 2B 0.0s done
+#7 DONE 0.0s
+
+#8 [mock_ocr internal] load build context
+#8 transferring context: 4.42kB 0.0s done
+#8 DONE 0.0s
+
+#9 [mock_onboarding internal] load build context
+#9 transferring context: 3.93kB 0.0s done
+#9 DONE 0.0s
+
+#10 [mock_ocr 1/3] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#10 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#10 DONE 0.0s
+
+#11 [mock_onboarding 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [mock_ocr 3/3] COPY server.py .
+#12 CACHED
+
+#13 [mock_onboarding 3/3] COPY server.py .
+#13 CACHED
+
+#14 [mock_onboarding] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:2b3cc5eefe0437a95d7670e64315bc4749816ac2bb6846dd1acf330fca72f00b 0.0s done
+#14 exporting config sha256:337a198fbe62fffb329f4b9e25ae24ab85bcac297fa1c986090712b7b1ef7ea1 0.0s done
+#14 exporting attestation manifest sha256:8208242799ebf8b4bc9fabdb2fafe8918fd9f1c0b94bb3ddc57cdb42ff7d21f2
+#14 exporting attestation manifest sha256:8208242799ebf8b4bc9fabdb2fafe8918fd9f1c0b94bb3ddc57cdb42ff7d21f2 0.1s done
+#14 exporting manifest list sha256:8cbcb5eb152b6f7d89077fd1237f64e1d1645706502369519d69d6910a61c4b0 0.0s done
+#14 naming to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-mock_onboarding:latest done
+#14 unpacking to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-mock_onboarding:latest
+#14 unpacking to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-mock_onboarding:latest 0.0s done
+#14 DONE 0.3s
+
+#15 [mock_ocr] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:c8860937154b6a07af7eb40102531e3c7f6fa4a1b87ddbb67daac36549866225 0.0s done
+#15 exporting config sha256:e3b03213c2ebce010bf56accefea5d53a6f676ffeca99e78d25db82c00d48ccc 0.0s done
+#15 exporting attestation manifest sha256:844b0f4d2c49dab0d8451cc7cbe348c89ae3ed45e39fde7c5649e37fef94c621 0.1s done
+#15 exporting manifest list sha256:52b4bf26494ee4f59383f5bf22218a1f045ccc95f9587f8864a0a6a800bcd2a0 0.0s done
+#15 naming to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-mock_ocr:latest 0.0s done
+#15 unpacking to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-mock_ocr:latest 0.0s done
+#15 DONE 0.3s
+
+#16 [api internal] load metadata for docker.io/library/python:3.13-slim
+#16 ...
+
+#17 [mock_ocr] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [mock_onboarding] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#16 [api internal] load metadata for docker.io/library/python:3.13-slim
+#16 DONE 2.6s
+
+#19 [api 1/7] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#19 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#19 DONE 0.1s
+
+#20 [api internal] load build context
+#20 transferring context: 24B 3.7s
+#20 transferring context: 53.63kB 4.4s done
+#20 DONE 4.4s
+
+#21 [api 2/7] WORKDIR /app
+#21 CACHED
+
+#22 [api 3/7] COPY requirements.txt .
+#22 CACHED
+
+#23 [api 4/7] RUN python -m pip install --no-cache-dir -r requirements.txt
+#23 CACHED
+
+#24 [api 5/7] COPY q1_api/app/ ./app/
+#24 DONE 0.0s
+
+#25 [api 6/7] COPY q3_deploy/scripts/*_db.py ./scripts/
+#25 DONE 0.1s
+
+#26 [api 7/7] COPY data/account_applications.csv ./data/account_applications.csv
+#26 DONE 0.1s
+
+#27 [api] exporting to image
+#27 exporting layers
+#27 exporting layers 0.2s done
+#27 exporting manifest sha256:91f73e712c702a49c53df9ab28b7e7a885c7c05b14f9fa5ae4aa732c64eea969 0.0s done
+#27 exporting config sha256:be1dad914b16fe6026a13026f3827959bae973233488081f4c4596a9dcfc420d 0.0s done
+#27 exporting attestation manifest sha256:3545ac66248ebe23001a7359a0edf5929018656e19edb9c3692d91f26e7aa955 0.1s done
+#27 exporting manifest list sha256:3557591d73885e28e3264d1099f3bcbf52c793b607f245ed92e3c639d1f906c6 0.0s done
+#27 naming to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-api:latest 0.0s done
+#27 unpacking to docker.io/library/codex-q3-q3-runtime-vlpwyfmy-api:latest 0.1s done
+#27 DONE 0.6s
+
+#28 [api] resolving provenance for metadata file
+#28 DONE 0.0s
+ codex-q3-q3-runtime-vlpwyfmy-mock_onboarding  Built
+ codex-q3-q3-runtime-vlpwyfmy-api  Built
+ codex-q3-q3-runtime-vlpwyfmy-mock_ocr  Built
+ Network codex-q3-q3-runtime-vlpwyfmy_default  Creating
+ Network codex-q3-q3-runtime-vlpwyfmy_default  Created
+ Volume codex-q3-q3-runtime-vlpwyfmy_sqlite_data  Creating
+ Volume codex-q3-q3-runtime-vlpwyfmy_sqlite_data  Created
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Creating
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Creating
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Created
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Created
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Creating
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Created
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Creating
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Created
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Starting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Starting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Started
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Started
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Starting
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Started
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Starting
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Started
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Waiting
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_ocr-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-api-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-mock_onboarding-1  Healthy
+ Container codex-q3-q3-runtime-vlpwyfmy-nginx-1  Healthy

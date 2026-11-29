@@ -357,13 +357,16 @@ async def test_busy_result_writes_do_not_repeat_permanent_vendor_failure(tmp_pat
     calls = Counter()
     locked = asyncio.Event()
     holder = []
+    loop = asyncio.get_running_loop()
 
     def lock_database_once():
         if not holder:
-            connection = sqlite3.connect(tmp_path / "app.db")
+            # This external lock holder is deliberately released by the test's
+            # loop thread after the application DB operation runs in its thread.
+            connection = sqlite3.connect(tmp_path / "app.db", check_same_thread=False)
             connection.execute("BEGIN IMMEDIATE")
             holder.append(connection)
-            locked.set()
+            loop.call_soon_threadsafe(locked.set)
 
     original_audit = Worker.audit
 

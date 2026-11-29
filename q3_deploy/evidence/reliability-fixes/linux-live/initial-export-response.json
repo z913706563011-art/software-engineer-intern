@@ -1,0 +1,13 @@
+{
+  "created": true,
+  "export_id": "9727f81e98f54406b845b34ac59e7f84",
+  "batch_id": "dc950d8b5baa48dda817da192bb14051",
+  "file_name": "EXPORT-9727f81e98f54406b845b34ac59e7f84.csv",
+  "sha256": "7ccbcf516d2fdde324e784d908f6e864f75dbeb7d9b8f1e4ba96b061f9373c93",
+  "idempotency_key": "EXPORT-9727f81e98f54406b845b34ac59e7f84.csv",
+  "case_count": 36,
+  "delivery_status": "pending",
+  "receipt": null,
+  "failure_reason": null,
+  "attempts": 0
+}

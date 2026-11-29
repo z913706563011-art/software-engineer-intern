@@ -1,0 +1,22 @@
+{
+  "permanent_database_error": {
+    "permanent_error": "no such table",
+    "attempts_in_190ms": 4,
+    "stopped_by_probe_cancellation": true,
+    "original_error_propagated": false
+  },
+  "event_loop": {
+    "process_response": 503,
+    "timer_expected_ms": 20,
+    "timer_observed_ms": 1159.9,
+    "condition": "separate connection holds the SQLite writer lock"
+  },
+  "dead_worker": {
+    "controlled_worker_task_done": true,
+    "health": 200,
+    "readiness": 200,
+    "process_response": 202,
+    "remaining_pending": 1,
+    "exception_observed_only_when_lifespan_exits": true
+  }
+}

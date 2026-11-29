@@ -10,6 +10,8 @@ Run these commands from `q3_deploy/` with Docker Compose, Bash, and Python 3.
 
 Only nginx binds a host port. It allows 10 MiB per request body to accommodate CSV uploads and returns HTTP 413 above that limit. It waits 30 seconds between reads from an upstream. OCR and export processing are asynchronous API operations, so a slow external response does not hold the triggering API request open.
 
+Readiness also requires a running background executor. If `/api/health` is200 but `/api/ready` is503, inspect `docker compose logs --tail=100 api`. A `Background worker failed` or unexpected-stop message means new process/export/retry requests are refused. Fix the reported cause (for example, restore missing tables or make database storage writable), then run `docker compose restart api nginx` and `docker compose up -d --wait`. Do not restart the onboarding mock: its in-memory deduplication records must survive delivery retries. Check batch/export state after recovery; a503 during an in-flight write does not imply rollback. Temporary DB locks retry locally with the known result; permanent errors require this operator repair and restart.
+
 ## Logs and OCR recovery
 
 - Run `docker compose logs --tail=100 api mock_ocr mock_onboarding nginx`. Add `-f` to follow. Use the batch ID from import and the case ID from the case list to trace a failed case.

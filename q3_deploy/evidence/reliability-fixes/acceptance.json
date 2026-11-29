@@ -1,0 +1,287 @@
+{
+  "local_date": "2026-11-30",
+  "base_commit": "187de24888392a8342031265057758782150511f",
+  "source_snapshot": "d8a374cab38c6d1f23d9c844bce1dfe9a31c99e0",
+  "source_manifest": {
+    ".gitattributes": {
+      "mode": "100644",
+      "blob": "f605848f9dca552c3b6d2ed6a0ab975f41e687e3"
+    },
+    ".github/workflows/ci.yml": {
+      "mode": "100644",
+      "blob": "04b34d437d0b3372d635c88e332b5f4d9d576c86"
+    },
+    "data/account_applications.csv": {
+      "mode": "100644",
+      "blob": "020b42f487c0c3f9960f6e7fff7f2c3b9e232863"
+    },
+    "mock_ocr/Dockerfile": {
+      "mode": "100644",
+      "blob": "e49ef9fbd3b7d97b94d8f8616bf3b4de4c16abaa"
+    },
+    "mock_ocr/README.md": {
+      "mode": "100644",
+      "blob": "69906be85a22810041ffe4e11d1f17d6ece8ccbb"
+    },
+    "mock_ocr/server.py": {
+      "mode": "100644",
+      "blob": "4b636c3636abfb1f789c7896e422435c114bd60e"
+    },
+    "mock_onboarding/Dockerfile": {
+      "mode": "100644",
+      "blob": "6d041e12a4ec0dff92719eede36a38f79bb2adf4"
+    },
+    "mock_onboarding/README.md": {
+      "mode": "100644",
+      "blob": "658893d2c56f636c86580acf08abdbce27362574"
+    },
+    "mock_onboarding/server.py": {
+      "mode": "100644",
+      "blob": "8fecd66ae072fa1b03cececc2becd1911a9f239b"
+    },
+    "q1_api/README.md": {
+      "mode": "100644",
+      "blob": "beca5a19ebf2667c560127d0edc3725ee10c8c2e"
+    },
+    "q1_api/app/__init__.py": {
+      "mode": "100644",
+      "blob": "2575a18ec381169a2e3310474903a5ef54a15d4e"
+    },
+    "q1_api/app/batches.py": {
+      "mode": "100644",
+      "blob": "c388b022ef486946745fb21dd01d6f4200e731ea"
+    },
+    "q1_api/app/db.py": {
+      "mode": "100644",
+      "blob": "400a814ed0713c8a9f7b7308b7640eb95282ea37"
+    },
+    "q1_api/app/exports.py": {
+      "mode": "100644",
+      "blob": "a98ab4d4fe0190ad8fb6948cba5a550923f65ecc"
+    },
+    "q1_api/app/integrations.py": {
+      "mode": "100644",
+      "blob": "59ac0bc2caf5c250f416cacbd456c27efab22e84"
+    },
+    "q1_api/app/jobs.py": {
+      "mode": "100644",
+      "blob": "2dbd24c4dbe566ec2e9e271de18481f0b44b60e5"
+    },
+    "q1_api/app/main.py": {
+      "mode": "100644",
+      "blob": "ab257e72f41d54e38b532d15a6b1e5f393510cd4"
+    },
+    "q1_api/app/models.py": {
+      "mode": "100644",
+      "blob": "8c29e54eb425d611318cf66f6c647927da4c3642"
+    },
+    "q1_api/app/reviews.py": {
+      "mode": "100644",
+      "blob": "be3e5b7602f2c15a8d9a0d78d45c72dee36676c9"
+    },
+    "q1_api/pytest.ini": {
+      "mode": "100644",
+      "blob": "5202955d7efd2687510c524408dd35529ae80b59"
+    },
+    "q1_api/tests/live_acceptance.py": {
+      "mode": "100644",
+      "blob": "b7812b4d4f6a93de60f000f9b5fcc1a5746e801a"
+    },
+    "q1_api/tests/test_app.py": {
+      "mode": "100644",
+      "blob": "4093cfa774fccc70b3a7e63284c7ffaa5e0938e4"
+    },
+    "q1_api/tests/test_backup.py": {
+      "mode": "100644",
+      "blob": "b13a117cd67adce0d26ecde2eb6dc3bc3443a9ff"
+    },
+    "q1_api/tests/test_evidence.py": {
+      "mode": "100644",
+      "blob": "1d739e8bc0c594730e5b5e92cc4326402220aaf3"
+    },
+    "q1_api/tests/test_integrations.py": {
+      "mode": "100644",
+      "blob": "be3c33aa57bbb060869eb81eecd2fdb8e409e5de"
+    },
+    "q1_api/tests/test_restore.py": {
+      "mode": "100644",
+      "blob": "fd0d201ed94bafc7adf0453ae15a93293cbf6648"
+    },
+    "q1_api/tests/test_worker_reliability.py": {
+      "mode": "100644",
+      "blob": "baeffcfd72892b3eda1b5173cb6e3257a7b9863c"
+    },
+    "q1_api/tests/verify_evidence.py": {
+      "mode": "100644",
+      "blob": "c8ecba7e01e26db07b889a56d6d9ba473a65e34d"
+    },
+    "q2_integration/README.md": {
+      "mode": "100644",
+      "blob": "9ef7b7e42e869b50ac5ac6bda2d68fe59b79c380"
+    },
+    "q3_deploy/.env.example": {
+      "mode": "100644",
+      "blob": "39be5cc8be457debb293afda3a043cb59493bd2d"
+    },
+    "q3_deploy/Dockerfile": {
+      "mode": "100644",
+      "blob": "a97c5c83302a9ed9dd6eb949efacb577b435fbbb"
+    },
+    "q3_deploy/Dockerfile.dockerignore": {
+      "mode": "100644",
+      "blob": "bbf51a8be7acab8b434c87f6dd4c8a600de6ffb0"
+    },
+    "q3_deploy/README.md": {
+      "mode": "100644",
+      "blob": "94caf6ef23f658731b67d88d8f82bc9f52f9363e"
+    },
+    "q3_deploy/RUNBOOK.md": {
+      "mode": "100644",
+      "blob": "c98d0c4568fcb01d9e0682ecb290667851e1d84b"
+    },
+    "q3_deploy/docker-compose.yml": {
+      "mode": "100644",
+      "blob": "7316aef39cca78ef5dddf656966d4266be291e29"
+    },
+    "q3_deploy/nginx.conf": {
+      "mode": "100644",
+      "blob": "5741b5f2040a4826f3d3bc3cfb0bc245b47beb19"
+    },
+    "q3_deploy/scripts/backup.sh": {
+      "mode": "100755",
+      "blob": "926eba8f772aaddca330945278a996cb18d00a64"
+    },
+    "q3_deploy/scripts/backup_db.py": {
+      "mode": "100644",
+      "blob": "0e8ed5468ccbf2551f940f1e799a3d4b8e7028da"
+    },
+    "q3_deploy/scripts/restore.sh": {
+      "mode": "100644",
+      "blob": "67cd6d37df5edafdf684c5ee0cb525fb901f8026"
+    },
+    "q3_deploy/scripts/restore_db.py": {
+      "mode": "100644",
+      "blob": "8f1625c326fef11d9ddc96df24efeed309f12339"
+    },
+    "q3_deploy/scripts/smoke_test.sh": {
+      "mode": "100755",
+      "blob": "2511a8c816d0adcab925ed983287c9822c5d1cde"
+    },
+    "requirements.txt": {
+      "mode": "100644",
+      "blob": "7e7e78b38a383969d5159d937ba5190445c3e0b3"
+    }
+  },
+  "source_manifest_sha256": "31718b5572b613bdcbd2cef806e00f5ff96557c28a26958bdd19af55809c28d1",
+  "schema_unchanged": true,
+  "dependencies_unchanged": true,
+  "full_tests": {
+    "windows": {
+      "passed": 184,
+      "seconds": 49.66
+    },
+    "linux": {
+      "passed": 184,
+      "seconds": 19.25
+    }
+  },
+  "new_reliability_tests": 18,
+  "native_acceptance": {
+    "windows_live_checks": 5,
+    "windows_crosschecks": 8,
+    "linux_live_checks": 5,
+    "linux_crosschecks": 8,
+    "linux_crash_method": "SIGKILL",
+    "owned_processes_exited": true
+  },
+  "combined_gates": [
+    {
+      "check_id": "V01",
+      "passed": true
+    },
+    {
+      "check_id": "V02",
+      "passed": true
+    },
+    {
+      "check_id": "V03",
+      "passed": true
+    },
+    {
+      "check_id": "V04",
+      "passed": true
+    },
+    {
+      "check_id": "V05",
+      "passed": true
+    },
+    {
+      "check_id": "V06",
+      "passed": true
+    },
+    {
+      "check_id": "V07",
+      "passed": true
+    },
+    {
+      "check_id": "V08",
+      "passed": true
+    },
+    {
+      "check_id": "V10",
+      "passed": true
+    }
+  ],
+  "compose": {
+    "seeded_start": true,
+    "real_smoke": true,
+    "restart_persistence": true,
+    "nginx_routes": true,
+    "request_limit": 413,
+    "db_readiness_failure": 503,
+    "retained_backups": 7,
+    "invalid_restore_preserved_target": true,
+    "running_restore_rejected": true,
+    "valid_restore": true,
+    "post_snapshot_batch_removed": true
+  },
+  "cleanup": {
+    "status": "passed",
+    "main_exit": 0,
+    "cleanup_exit": 0,
+    "existing_containers_preserved": true,
+    "remaining_owned_containers": [],
+    "remaining_owned_volumes": []
+  },
+  "fault_probes_after": {
+    "permanent_database_error": {
+      "permanent_error": "no such table: missing_audit_table",
+      "attempts": 1,
+      "stopped_by_probe_cancellation": false,
+      "original_error_propagated": true
+    },
+    "event_loop": {
+      "process_response": 503,
+      "timer_expected_ms": 20,
+      "timer_observed_ms": 31.7,
+      "condition": "separate connection holds the SQLite writer lock"
+    },
+    "dead_worker": {
+      "controlled_worker_task_done": true,
+      "health": 200,
+      "readiness": 503,
+      "process_response": 503,
+      "remaining_pending": 1
+    }
+  },
+  "independent_review": {
+    "reviewer": "gpt-6.2-astra",
+    "important_findings": 2,
+    "addressed_with": "4 additional RED\u2192GREEN regressions and final184-test suites",
+    "second_review_run": false,
+    "documentation_note_corrected": true
+  },
+  "recovery_policy": "Temporary locks retain known result; permanent failure stops executor with503; operator repairs and restarts API.",
+  "remote_publication": "not performed",
+  "hosted_ci": "not run"
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 
 from .batches import save_import
-from .db import DatabaseBusy, RecordNotFound, transaction
+from .db import DatabaseBusy, DatabaseOperations, RecordNotFound, is_database_busy, transaction
 from .integrations import request_result, validate_ocr, validate_receipt
 
 
@@ -36,8 +36,9 @@ def enqueue_batch(batch_id, *, db_path):
 
 
 class Worker:
-    def __init__(self, db_path, settings, client):
+    def __init__(self, db_path, settings, client, *, database=None):
         self.db_path, self.settings, self.client = db_path, settings, client
+        self.database = database if database is not None else DatabaseOperations()
         self.wakeup = asyncio.Event()
 
     def recover(self):
@@ -79,11 +80,14 @@ class Worker:
 
     async def persist_result(self, operation):
         # Retain a received vendor outcome while SQLite is temporarily unavailable.
-        # Only actual cancellation/crash loses this in-memory result and needs replay.
+        # A stopped process/worker needs durable recovery and may replay an
+        # unpersisted response; delivery still uses its original bytes/key.
         while True:
             try:
-                return operation()
-            except (DatabaseBusy, sqlite3.OperationalError):
+                return await self.database.run(operation)
+            except (DatabaseBusy, sqlite3.OperationalError) as error:
+                if not is_database_busy(error):
+                    raise
                 logger.warning("Vendor result retained; waiting to persist its local state")
                 await asyncio.sleep(0.05)
 
@@ -126,11 +130,11 @@ class Worker:
             self.wakeup.clear()
             try:
                 if recovering:
-                    self.recover()
+                    await self.database.run(self.recover)
                     recovering = False
                 other_kind = "delivery" if next_kind == "ocr" else "ocr"
                 for kind in (next_kind, other_kind):
-                    row = self.claim(kind)
+                    row = await self.database.run(self.claim, kind)
                     if row:
                         if kind == "ocr":
                             await self.process_ocr(row)
@@ -140,7 +144,9 @@ class Worker:
                         break
                 else:
                     await self.wakeup.wait()
-            except (DatabaseBusy, sqlite3.Error):
+            except (DatabaseBusy, sqlite3.OperationalError) as error:
+                if not is_database_busy(error):
+                    raise
                 logger.exception("Background database access failed; work remains durable for recovery")
                 recovering = True
                 await asyncio.sleep(0.2)

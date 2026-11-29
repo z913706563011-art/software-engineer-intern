@@ -7,7 +7,8 @@ defines fixed paths and names in section 2.
 import os
 import sqlite3
 import asyncio
-from contextlib import asynccontextmanager, suppress
+import logging
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
@@ -15,12 +16,16 @@ from fastapi.responses import JSONResponse, Response
 import httpx
 
 from .batches import InvalidCsv, get_batch, import_batch, list_cases
-from .db import DEFAULT_DB_PATH, DatabaseBusy, RecordNotFound, init_db, transaction
+from .db import (DEFAULT_DB_PATH, DatabaseBusy, DatabaseOperations, DatabaseUnavailable,
+                 RecordNotFound, init_db, transaction)
 from .models import BatchView, CasePage, CaseStatus, CaseView, ImportResult, ReviewRequest
 from .reviews import ReviewConflict, review_case
 from .exports import ExportConflict, create_export, download_export, list_exports, retry_export
 from .integrations import Settings
 from .jobs import Worker, enqueue_batch, seed_sample
+
+
+logger = logging.getLogger("uvicorn.error")
 
 
 def create_app(db_path: str | None = None) -> FastAPI:
@@ -29,21 +34,64 @@ def create_app(db_path: str | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         settings = Settings.from_env()
-        init_db(database_path)
-        seed_sample(database_path, settings)
+        database = DatabaseOperations()
+        application.state.database = database
+        application.state.stopping = False
         async with httpx.AsyncClient(trust_env=False) as client:
-            worker = Worker(database_path, settings, client)
-            application.state.worker = worker
-            task = asyncio.create_task(worker.run())
+            task = None
             try:
+                await database.run(init_db, database_path)
+                await database.run(seed_sample, database_path, settings)
+                worker = Worker(database_path, settings, client, database=database)
+                application.state.worker = worker
+                task = asyncio.create_task(worker.run(), name="identity-worker")
+                application.state.worker_task = task
+
+                def observe_worker_exit(finished):
+                    error = None if finished.cancelled() else finished.exception()
+                    if error is not None:
+                        logger.error("Background worker failed; repair the cause and restart the API",
+                                     exc_info=(type(error), error, error.__traceback__))
+                    elif not application.state.stopping:
+                        logger.error("Background worker stopped unexpectedly; restart the API")
+
+                task.add_done_callback(observe_worker_exit)
                 yield
             finally:
-                task.cancel()
-                with suppress(asyncio.CancelledError):
-                    await task
+                application.state.stopping = True
+                if task is not None:
+                    task.cancel()
+                    await asyncio.gather(task, return_exceptions=True)
+                # Also drain DB operations owned by cancelled HTTP callers before
+                # completing lifespan shutdown or closing the outgoing client.
+                await database.close()
 
     api = FastAPI(title="Securities Account Identity Verification", lifespan=lifespan)
     api.state.db_path = database_path
+
+    def require_worker():
+        task = getattr(api.state, "worker_task", None)
+        database = getattr(api.state, "database", None)
+        if (getattr(api.state, "stopping", True) or task is None or task.done()
+                or database is None or database.is_cancelling(task)):
+            raise HTTPException(status_code=503, detail="Background processing unavailable; retry after recovery")
+
+    async def db_call(operation, *args, **kwargs):
+        database = getattr(api.state, "database", None)
+        if database is None or getattr(api.state, "stopping", True):
+            raise DatabaseUnavailable("Database operations are stopping")
+        return await database.run(operation, *args, **kwargs)
+
+    async def queue_write(operation, *args, **kwargs):
+        require_worker()
+        try:
+            result = await db_call(operation, *args, **kwargs)
+            require_worker()
+            return result
+        finally:
+            # The DB scope drains a transaction even if the HTTP caller left.
+            # Its durable work must still wake the executor after completion.
+            api.state.worker.notify()
 
     @api.exception_handler(RecordNotFound)
     async def not_found(_: Request, error: RecordNotFound):
@@ -52,6 +100,10 @@ def create_app(db_path: str | None = None) -> FastAPI:
     @api.exception_handler(DatabaseBusy)
     async def database_busy(_: Request, _error: DatabaseBusy):
         return JSONResponse(status_code=503, content={"detail": "Database busy, retry shortly"})
+
+    @api.exception_handler(DatabaseUnavailable)
+    async def database_stopping(_: Request, _error: DatabaseUnavailable):
+        return JSONResponse(status_code=503, content={"detail": "Database operations unavailable; retry after recovery"})
 
     @api.exception_handler(ReviewConflict)
     @api.exception_handler(ExportConflict)
@@ -63,66 +115,69 @@ def create_app(db_path: str | None = None) -> FastAPI:
         return {"status": "ok"}
 
     @api.get("/api/ready")
-    def ready():
-        try:
+    async def ready():
+        def check_database():
             with transaction(database_path) as connection:
                 connection.execute("SELECT 1 FROM batches LIMIT 1").fetchone()
+
+        try:
+            await db_call(check_database)
         except (DatabaseBusy, sqlite3.Error) as exc:
             raise HTTPException(status_code=503, detail="Database unavailable") from exc
+        require_worker()
         return {"status": "ready"}
 
     @api.post("/api/batches", status_code=201)
-    def post_batch(file: Annotated[UploadFile, File()]) -> ImportResult:
+    async def post_batch(file: Annotated[UploadFile, File()]) -> ImportResult:
         try:
-            return import_batch(file.file.read(), db_path=database_path)
+            return await db_call(lambda: import_batch(file.file.read(), db_path=database_path))
         except InvalidCsv as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @api.get("/api/batches/{batch_id}")
-    def batch_details(batch_id: str) -> BatchView:
-        return get_batch(batch_id, db_path=database_path)
+    async def batch_details(batch_id: str) -> BatchView:
+        return await db_call(get_batch, batch_id, db_path=database_path)
 
     @api.get("/api/batches/{batch_id}/cases")
-    def batch_cases(
+    async def batch_cases(
         batch_id: str,
         status: CaseStatus | None = None,
         page: Annotated[int, Query(ge=1)] = 1,
         page_size: Annotated[int, Query(ge=1, le=100)] = 20,
     ) -> CasePage:
-        return list_cases(
-            batch_id, status=status, page=page, page_size=page_size, db_path=database_path
+        return await db_call(
+            list_cases, batch_id, status=status, page=page, page_size=page_size, db_path=database_path
         )
 
     @api.post("/api/cases/{case_id}/review")
-    def post_review(case_id: str, request: ReviewRequest) -> CaseView:
-        return review_case(case_id, request.stage, request.decision, db_path=database_path)
+    async def post_review(case_id: str, request: ReviewRequest) -> CaseView:
+        return await db_call(review_case, case_id, request.stage, request.decision, db_path=database_path)
 
     @api.post("/api/batches/{batch_id}/process", status_code=202)
     async def process(batch_id: str):
-        queued = enqueue_batch(batch_id, db_path=database_path)
-        api.state.worker.notify()
-        return {**get_batch(batch_id, db_path=database_path).model_dump(mode="json"), **queued}
+        def queue_and_read():
+            queued = enqueue_batch(batch_id, db_path=database_path)
+            return {**get_batch(batch_id, db_path=database_path).model_dump(mode="json"), **queued}
+
+        return await queue_write(queue_and_read)
 
     @api.post("/api/batches/{batch_id}/export", status_code=202)
     async def export(batch_id: str):
-        exported = create_export(batch_id, db_path=database_path)
-        api.state.worker.notify()
+        exported = await queue_write(create_export, batch_id, db_path=database_path)
         return {"created": True, **exported} if exported else {"created": False, "export_id": None, "case_count": 0}
 
     @api.get("/api/batches/{batch_id}/exports")
-    def exports(batch_id: str):
-        return {"items": list_exports(batch_id, db_path=database_path)}
+    async def exports(batch_id: str):
+        return {"items": await db_call(list_exports, batch_id, db_path=database_path)}
 
     @api.get("/api/exports/{export_id}/download")
-    def download(export_id: str):
-        name, content = download_export(export_id, db_path=database_path)
+    async def download(export_id: str):
+        name, content = await db_call(download_export, export_id, db_path=database_path)
         return Response(content, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
     @api.post("/api/exports/{export_id}/retry", status_code=202)
     async def retry(export_id: str):
-        exported = retry_export(export_id, db_path=database_path)
-        api.state.worker.notify()
-        return exported
+        return await queue_write(retry_export, export_id, db_path=database_path)
 
     return api
 

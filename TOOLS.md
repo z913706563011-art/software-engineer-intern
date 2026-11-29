@@ -8,6 +8,7 @@
 | OpenAI Codex direct Q3 implementation | Container integration, guarded backup/restore, clean-checkout verification and logs | q3_deploy/; CI workflow; Q3 tests and evidence |
 | Codex reviewer gpt-6.2-astra | Read-only final Q3 review; two reproduced data-safety findings led to regression fixes | Snapshot validator and backup publication/retention |
 | GitHub connector and configured Git tooling | Verify account and repository metadata for CI handoff; publication separately authorized | Final handoff records |
+| OpenAI Codex reliability fixes and gpt-6.2-astra review | Failure-first fixes for worker supervision, permanent SQLite faults and cancellation-safe threaded DB work; one independent review and regression fix pass | q1_api/app/{db,jobs,main}.py; reliability tests; runbook and acceptance records |
 | Repository README and mock contracts | Authoritative API, state-machine, retry and submission requirements | Application, tests and deployment configuration |
 | Python sqlite3 documentation | Transaction and online backup API reference | Database and backup implementation |
 | HTTPX documentation | Explicit network timeout behavior | OCR and delivery clients |

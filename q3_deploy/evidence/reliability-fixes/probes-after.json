@@ -1,0 +1,21 @@
+{
+  "permanent_database_error": {
+    "permanent_error": "no such table: missing_audit_table",
+    "attempts": 1,
+    "stopped_by_probe_cancellation": false,
+    "original_error_propagated": true
+  },
+  "event_loop": {
+    "process_response": 503,
+    "timer_expected_ms": 20,
+    "timer_observed_ms": 31.7,
+    "condition": "separate connection holds the SQLite writer lock"
+  },
+  "dead_worker": {
+    "controlled_worker_task_done": true,
+    "health": 200,
+    "readiness": 503,
+    "process_response": 503,
+    "remaining_pending": 1
+  }
+}

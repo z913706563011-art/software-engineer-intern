@@ -34,9 +34,11 @@ A successful upload returns HTTP 201 with `batch_id`, `input_rows`, `accepted`, 
 | `GET /api/batches/{batch_id}/cases` | `items`, `total`, `page`, and `page_size`. Filter with an optional `status`. Results follow CSV order. Pages start at 1 and `page_size` defaults to 20 with a maximum of 100. |
 | `POST /api/cases/{case_id}/review` | Updated case for a JSON body such as `{"stage": 1, "decision": "approve"}` |
 | `GET /api/health` | HTTP 200 with `{"status":"ok"}` |
-| `GET /api/ready` | HTTP 200 with `{"status":"ready"}` when SQLite queries succeed, otherwise HTTP 503 |
+| `GET /api/ready` | HTTP 200 with `{"status":"ready"}` when SQLite queries succeed and the background executor is running, otherwise HTTP 503 |
 
 Each case includes `case_id`, `batch_id`, `status`, the six original CSV fields, and nullable `ocr_fields` and `ocr_failure_reason`. Stage 1 requires `ocr_done`. Stage 2 requires `stage1_approved`. Both stages accept `approve` or `reject`, and a rejection ends review. Unknown resources return HTTP 404. A decision that conflicts with the current status returns HTTP 409 with its reason.
+
+If the background executor fails, liveness and read operations remain available, while readiness and new process/export/retry requests return HTTP 503. Inspect the logged cause, repair the database or configuration, and restart the API as described in the runbook. A write already committed during an executor failure remains durable; inspect batch/export state after recovery rather than assuming that HTTP 503 rolled it back.
 
 ## Run tests
 

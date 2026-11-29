@@ -52,3 +52,10 @@
 - Adopted: fresh166-test run, native five-check recovery run, a clean-clone full Compose/backup/restore recheck, and nine combined cross-source gates. No production behavior changed.
 - Files: final-audit-20261129.json, development/reflection/tooling records and local handoff artifacts.
 - Hosted CI and publication remain unobserved until owner authorization and a successful run on the submitted SHA; candidate understanding and email submission are not inferred from AI activity.
+
+## Interaction 7: Fix the three reviewed reliability boundaries
+
+- Prompt: “先修改这三个问题”.
+- OpenAI Codex implemented fault-first regressions, SQLite transient classification, scoped threaded DB calls, cancellation/shutdown draining and worker health/admission supervision. No schema, dependency or export-identity changes.
+- One fresh gpt-6.2-astra review reproduced two cancellation/shutdown gaps. A single fix pass first reproduced four failures, then added application-owned operation tracking and cancellation visibility compatible with Python3.10 syntax. Existing recovery semantics remained tested; no second independent review was claimed.
+- Final verification:18 new reliability tests,184 total on Windows and Linux, real native crash recovery on both platforms, Compose smoke/backup/restore and nine combined independent-source gates. Operator repair/restart is explicit for permanent faults; hosted CI/publication remains pending.

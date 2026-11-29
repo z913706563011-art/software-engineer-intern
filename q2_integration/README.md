@@ -86,6 +86,21 @@ If a received outcome cannot immediately be written to SQLite, the executor
 retains it and retries the local write; a database lock does not cause another
 vendor request or reset the HTTP retry limit. The local wait is cancelable
 and completes once database access is restored.
+Only SQLite BUSY/LOCKED errors enter this local retry. Missing tables,
+read-only storage and other permanent failures stop the executor, are logged,
+and make readiness and further process/export/retry requests return503.
+Repair the cause and restart the API to recover durable work; do not restart
+the onboarding mock while testing unknown delivery recovery.
+
+Whole synchronous DB operations run in threads with connections created and
+closed inside those threads. Cancellation drains an already-submitted DB
+operation before returning, and a committed queue write still notifies the
+executor if the HTTP caller disconnects. An executor failure during a queue
+write returns503 while retaining committed work for recovery.
+Database operations share an application-owned scope. Shutdown refuses new
+operations and waits for outstanding writes, including those belonging to
+cancelled HTTP callers. A worker draining cancellation is already unavailable
+to readiness and queue admission before its task finishes.
 Unrequested batches are not automatically processed. Correct an unreadable
 image or resolve exhausted retries, then import the affected rows as a new
 batch; a permanent failure is not silently reset.
