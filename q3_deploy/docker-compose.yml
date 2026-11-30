@@ -9,6 +9,7 @@ services:
       - ONBOARDING_URL=${ONBOARDING_URL:-http://mock_onboarding:9200/ingest}
       - SEED_SAMPLE=${SEED_SAMPLE:-1}
       - SAMPLE_DATA_PATH=${SAMPLE_DATA_PATH:-/app/data/account_applications.csv}
+      - STAFF_IDENTITIES_JSON
       - OCR_CONNECT_TIMEOUT
       - OCR_READ_TIMEOUT
       - OCR_MAX_ATTEMPTS

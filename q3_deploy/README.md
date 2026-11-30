@@ -11,6 +11,9 @@ This module provides the four-service Compose stack, nginx routing, live SQLite 
 | `scripts/backup.sh` | Database backup and retention of the seven most recent files |
 | `scripts/backup_db.py`, `scripts/restore_db.py` | Shared snapshot validation, online copying and guarded restore |
 | `scripts/restore.sh` | Refuse restore while API/nginx is running |
+| `scripts/configure_staff.py`, `scripts/staff_config.py` | Generate and safely read local credentials without printing tokens |
+| `scripts/migrate.sh`, `scripts/migrate_db.py` | Convert a validated v1 snapshot to a new v2 copy without overwriting data |
+| `scripts/test_proxy_headers.sh` | Real nginx regression: retain API authentication and remove staff credentials from OCR |
 | `scripts/smoke_test.sh` | One batch through import, OCR, both reviews, export, and delivery |
 | `RUNBOOK.md` | Tested startup, log access, OCR diagnosis, and restore instructions |
 
@@ -22,7 +25,9 @@ Run these commands from `q3_deploy/`:
 
 ```bash
 cp .env.example .env
-docker compose up --build
+python3 scripts/configure_staff.py
+docker compose up --build -d --wait
+export BASE="http://$(docker compose port nginx 80)"
 ```
 
 The example uses a persistent SQLite volume and internal service addresses. Keep `.env` out of Git. Set `BASE` to the published nginx address when changing `PORT`; the discovery command is in the runbook.

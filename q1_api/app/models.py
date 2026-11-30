@@ -1,7 +1,7 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal, get_args
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 CaseStatus = Literal[
@@ -66,3 +66,30 @@ class ReviewRequest(BaseModel):
 
     stage: Annotated[int, Field(strict=True, ge=1, le=2)]
     decision: Literal["approve", "reject"]
+    reason: Annotated[str | None, Field(max_length=500)] = None
+
+    @model_validator(mode="after")
+    def rejection_has_reason(self):
+        self.reason = self.reason.strip() if self.reason is not None else None
+        if self.decision == "reject" and not self.reason:
+            raise ValueError("A nonempty reason is required for rejection")
+        return self
+
+
+class ReviewEvent(BaseModel):
+    event_id: str
+    case_id: str
+    actor_id: str
+    stage: Literal[1, 2]
+    decision: Literal["approve", "reject"]
+    from_status: CaseStatus
+    to_status: CaseStatus
+    reason: str | None
+    occurred_at: datetime
+    request_id: str
+
+
+class ReviewHistory(BaseModel):
+    case_id: str
+    history_complete: bool
+    items: list[ReviewEvent]

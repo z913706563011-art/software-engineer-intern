@@ -14,7 +14,11 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+sys.path.insert(0, str(Path("scripts").resolve()))
+from staff_config import load_staff_tokens
+
 BASE = os.environ.get("BASE", "http://localhost:8080").rstrip("/")
+TOKENS = load_staff_tokens(Path(".env"))
 
 
 def require(condition, message):
@@ -22,8 +26,10 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def request(path, data=None, content_type=None):
+def request(path, data=None, content_type=None, role="officer"):
     headers = {"Content-Type": content_type} if content_type else {}
+    if path not in ("/api/health", "/api/ready"):
+        headers["Authorization"] = "Bearer " + TOKENS[role]
     with urlopen(Request(BASE + path, data=data, headers=headers), timeout=8) as response:
         return response.read()
 
@@ -86,8 +92,12 @@ def run():
     for stage in (1, 2):
         print(f"Approving case {case_id} at stage {stage}")
         body = json.dumps({"stage": stage, "decision": "approve"}).encode()
-        reviewed = json.loads(request(f"/api/cases/{case_id}/review", body, "application/json"))
+        reviewed = json.loads(request(f"/api/cases/{case_id}/review", body, "application/json",
+                                      role="supervisor" if stage == 2 else "officer"))
         require(reviewed["status"] == f"stage{stage}_approved", f"Stage {stage} approval was not recorded")
+    audit = json.loads(request(f"/api/cases/{case_id}/reviews"))
+    require(audit["history_complete"] and len(audit["items"]) == 2, "Review audit history is incomplete")
+    require(audit["items"][0]["actor_id"] != audit["items"][1]["actor_id"], "Reviewers were not different people")
 
     print("Creating export and waiting for delivery")
     created = json.loads(request(batch_path + "/export", b""))

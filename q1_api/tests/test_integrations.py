@@ -12,6 +12,7 @@ import pytest
 
 from app.main import create_app
 from app.jobs import Worker
+from staff_helpers import headers
 
 
 HEADER = "case_ref,applicant_name,id_number,dob,issue_date,image_ref"
@@ -30,13 +31,14 @@ def settings(monkeypatch):
 @asynccontextmanager
 async def service(tmp_path, monkeypatch, vendor):
     async def send(transport, request):
+        assert "authorization" not in request.headers, "Staff credentials must never reach vendors"
         return await vendor(request)
 
     monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", send)
     api = create_app(str(tmp_path / "app.db"))
     async with api.router.lifespan_context(api):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api),
-                                     base_url="http://api") as client:
+                                     base_url="http://api", headers=headers()) as client:
             yield client
 
 
@@ -142,7 +144,8 @@ def receipt(request):
 
 async def approve(client, case_id, stages=(1, 2)):
     for stage in stages:
-        result = await client.post(f"/api/cases/{case_id}/review", json={"stage": stage, "decision": "approve"})
+        result = await client.post(f"/api/cases/{case_id}/review", json={"stage": stage, "decision": "approve"},
+                                   headers=headers("supervisor" if stage == 2 else "officer"))
         assert result.status_code == 200
 
 

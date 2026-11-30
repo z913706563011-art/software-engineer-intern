@@ -1,5 +1,65 @@
 # Software engineer intern take-home exercise
 
+## Implementation and reviewer entry
+
+Q1–Q4 are implemented locally: CSV validation and staged review, durable OCR
+and export delivery, Compose/backup/restore, and delivery documents. The
+original exercise remains below. Current validation and remaining hosted
+submission steps are recorded in [REFLECTION.md](REFLECTION.md) and
+[the latest acceptance record](q3_deploy/evidence/audit-handoff/acceptance.json).
+
+Start a **new checkout** with Docker Compose, Bash and Python 3:
+
+```bash
+cp q3_deploy/.env.example q3_deploy/.env
+python3 q3_deploy/scripts/configure_staff.py
+cd q3_deploy
+docker compose up --build -d --wait
+export BASE="http://$(docker compose port nginx 80)"
+bash scripts/smoke_test.sh
+```
+
+The setup command generates two different local staff identities and random
+tokens. It preserves existing valid credentials and other settings, and
+prints no tokens. `.env` and `.local/` are ignored by Git. The API container
+receives only token hashes; the host smoke client reads its tokens from
+`.env`. Never commit these files or copy example/test tokens into deployment.
+An existing v1 database needs the explicit [offline migration](q3_deploy/RUNBOOK.md#upgrade-a-v1-database).
+
+| Capability | Identity / behavior | Entry |
+|---|---|---|
+| Read, import, OCR, export, retry | Any configured staff identity | [Q1 API](q1_api/README.md), [Q2 integration](q2_integration/README.md) |
+| Stage 1 review | `officer` role | Authenticated actor saved with transition |
+| Stage 2 review | `supervisor` role and different `user_id` | A second role or rotated token cannot bypass separation |
+| Review history | `GET /api/cases/{case_id}/reviews` | Actor, UTC time, decision, reason, old/new status, request ID |
+| Liveness / readiness | Public `/api/health`, `/api/ready` | Readiness also requires a working executor |
+| Deploy / migrate / recover | Operator commands | [Runbook](q3_deploy/RUNBOOK.md) |
+
+All business endpoints require `Authorization: Bearer <local token>`.
+Invalid identity returns 401; wrong role or self-review returns 403;
+invalid state or an unknown legacy first reviewer returns 409. Rejections
+require a nonblank reason (up to 500 characters). State and append-only
+review events commit in one SQLite transaction. Imported old decisions are
+marked as incomplete history; reviewer identities/times are never invented.
+Known case document numbers and the caller's token are refused in review
+notes/request IDs; keep all other secrets out of free text as well.
+
+For a no-Docker demonstration, install `requirements.txt` and run
+`python q1_api/tests/live_acceptance.py --evidence-dir .local/demo-evidence`.
+This launches the API and both real mocks with ephemeral credentials/ports,
+tests forced process termination and delivery recovery, checks audit history,
+and stops its owned processes. For manual development see the module docs.
+Run unit tests with `python -m pytest q1_api/ -q`.
+
+The workflow tests Python 3.10/3.13, real SIGKILL recovery and authenticated
+Compose smoke. Local results and a hosted Actions result are tracked
+separately: publication and hosted CI on the final SHA are still pending.
+This is a single-worker prototype with operator-managed staff mapping;
+production identity provisioning and external tamper-resistant audit storage
+remain outside its scope.
+
+---
+
 Build an identity verification service for securities account applications with a FastAPI backend, external service integrations, and a container deployment.
 
 | Item | Requirement |

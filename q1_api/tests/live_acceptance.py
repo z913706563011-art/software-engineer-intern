@@ -2,10 +2,12 @@
 import argparse
 import csv
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
 import socket
+import secrets
 import sqlite3
 import subprocess
 import sys
@@ -60,7 +62,7 @@ def main():
     root = Path(__file__).resolve().parents[2]
     evidence = args.evidence_dir.resolve()
     evidence.mkdir(parents=True, exist_ok=True)
-    runtime = root / ".superpowers" / "sdd" / "intern-development" / "live-runtime" / uuid.uuid4().hex
+    runtime = root / ".local" / "live-runtime" / uuid.uuid4().hex
     runtime.mkdir(parents=True, exist_ok=True)
     clean_db, recovered_db = runtime / "clean.db", runtime / "recovered.db"
     processes, handles = [], []
@@ -103,14 +105,23 @@ def main():
         "ONBOARDING_CONNECT_TIMEOUT": "1", "ONBOARDING_READ_TIMEOUT": "3", "ONBOARDING_MAX_ATTEMPTS": "3", "ONBOARDING_BACKOFF": "0.05",
         "SEED_SAMPLE": "0",
     }
+    tokens = {role: secrets.token_urlsafe(32) for role in ("officer", "supervisor")}
+    identities = json.dumps([
+        {"user_id": "live-" + role, "roles": [role],
+         "token_sha256": hashlib.sha256(token.encode()).hexdigest()}
+        for role, token in tokens.items()
+    ])
+    supervisor_headers = {"Authorization": "Bearer " + tokens["supervisor"]}
     result["configuration"] = {**settings, "ocr_mock": {"fail": 0, "hang": 1, "delay_seconds": 0.1},
                                "onboarding_mock": {"fail": 0, "lost": 1, "delay_seconds": 10}}
     invalid_reviews = []
     try:
-        with httpx.Client(trust_env=False, timeout=10) as client:
+        with (httpx.Client(trust_env=False, timeout=10,
+                           headers={"Authorization": "Bearer " + tokens["officer"]}) as client,
+              httpx.Client(trust_env=False, timeout=10) as provider_client):
             def online(url):
                 try:
-                    return client.get(url).status_code == 200
+                    return provider_client.get(url).status_code == 200
                 except httpx.HTTPError:
                     return False
 
@@ -123,7 +134,7 @@ def main():
 
             def launch_api(name, db):
                 proc = start(name, [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(api_port)],
-                             root / "q1_api", {**settings, "DATABASE_PATH": str(db)})
+                             root / "q1_api", {**settings, "DATABASE_PATH": str(db), "STAFF_IDENTITIES_JSON": identities})
                 until(lambda: online(api_base + "/api/ready"), "API startup", 25)
                 return proc
 
@@ -149,13 +160,16 @@ def main():
 
             def invalid(db, case_id, stage, decision, testcase):
                 before = next(row["status"] for row in cases(db) if row["case_id"] == case_id)
-                response = client.post(api_base + f"/api/cases/{case_id}/review", json={"stage": stage, "decision": decision})
+                response = client.post(api_base + f"/api/cases/{case_id}/review",
+                                       json={"stage": stage, "decision": decision, "reason": "Acceptance rejection" if decision == "reject" else None},
+                                       headers=supervisor_headers if stage == 2 else None)
                 after = next(row["status"] for row in cases(db) if row["case_id"] == case_id)
                 invalid_reviews.append({"testcase": testcase, "stage": stage, "decision": decision,
                                         "before_status": before, "status_code": response.status_code, "after_status": after})
                 assert response.status_code == 409 and before == after
 
             baseline = launch_api("api-clean", clean_db)
+            assert provider_client.get(api_base + "/api/batches/unknown").status_code == 401
             clean_import = upload()
             clean_progress = process_batch(clean_import["batch_id"])
             clean_rows = until(lambda: finished(clean_db), "clean OCR completion")
@@ -171,7 +185,7 @@ def main():
             invalid(recovered_db, initial_rows[0]["case_id"], 1, "approve", "pending_review")
             process_batch(imported["batch_id"])
             ids = {row["case_id"] for row in initial_rows}
-            until(lambda: any(row["case_id"] in ids for row in client.get(ocr_base + "/debug/requests").json()), "a live OCR request")
+            until(lambda: any(row["case_id"] in ids for row in provider_client.get(ocr_base + "/debug/requests").json()), "a live OCR request")
             interrupted_snapshot = cases(recovered_db)
             assert any(row["status"] == "pending" for row in interrupted_snapshot)
             save(evidence / "interrupted-db-cases.json", interrupted_snapshot)
@@ -183,7 +197,7 @@ def main():
             recovery = {"clean": normalized(clean_rows), "recovered": normalized(recovered_rows)}
             assert recovery["clean"] == recovery["recovered"]
             save(evidence / "recovery-comparison.json", recovery)
-            save(evidence / "ocr-requests.json", client.get(ocr_base + "/debug/requests").json())
+            save(evidence / "ocr-requests.json", provider_client.get(ocr_base + "/debug/requests").json())
             record("real_worker_interruption_and_recovery", {"interrupted_pending": sum(row["status"] == "pending" for row in interrupted_snapshot)})
 
             good = [row for row in recovered_rows if row["status"] == "ocr_done"]
@@ -195,23 +209,29 @@ def main():
             invalid(recovered_db, good[0]["case_id"], 1, "approve", "repeat_stage1")
             for index, row in enumerate(good):
                 if index != 0:
-                    response = client.post(api_base + f"/api/cases/{row['case_id']}/review", json={"stage": 1, "decision": "reject" if index == 1 else "approve"})
+                    response = client.post(api_base + f"/api/cases/{row['case_id']}/review", json={"stage": 1, "decision": "reject" if index == 1 else "approve", "reason": "Acceptance stage 1 rejection" if index == 1 else None})
                     response.raise_for_status()
                 if index == 1:
                     invalid(recovered_db, row["case_id"], 2, "approve", "stage1_rejection_terminal")
                     continue
-                response = client.post(api_base + f"/api/cases/{row['case_id']}/review", json={"stage": 2, "decision": "reject" if index == 2 else "approve"})
+                response = client.post(api_base + f"/api/cases/{row['case_id']}/review", json={"stage": 2, "decision": "reject" if index == 2 else "approve", "reason": "Acceptance stage 2 rejection" if index == 2 else None}, headers=supervisor_headers)
                 response.raise_for_status()
                 if index == 2:
                     invalid(recovered_db, row["case_id"], 2, "approve", "stage2_rejection_terminal")
             expected_ids = [row["case_id"] for row in cases(recovered_db) if row["status"] == "stage2_approved"]
             assert len(expected_ids) == 36
-            record("both_review_stages_and_rejection_boundaries", {"approved": 36, "invalid_409_cases": len(invalid_reviews)})
+            histories = [client.get(api_base + f"/api/cases/{row['case_id']}/reviews").json() for row in good]
+            assert all(item["history_complete"] for item in histories)
+            events = [event for item in histories for event in item["items"]]
+            assert len(events) == 75
+            assert all(event["actor_id"] == ("live-officer" if event["stage"] == 1 else "live-supervisor") for event in events)
+            save(evidence / "review-audit.json", histories)
+            record("both_review_stages_and_rejection_boundaries", {"approved": 36, "invalid_409_cases": len(invalid_reviews), "authenticated_review_events": len(events)})
 
             response = client.post(api_base + f"/api/batches/{imported['batch_id']}/export")
             response.raise_for_status()
             save(evidence / "initial-export-response.json", response.json())
-            first_ingestion = until(lambda: client.get(onboarding_base + "/debug/deliveries").json(), "provider ingestion")
+            first_ingestion = until(lambda: provider_client.get(onboarding_base + "/debug/deliveries").json(), "provider ingestion")
             def export_snapshot():
                 with sqlite3.connect(recovered_db) as conn:
                     conn.row_factory = sqlite3.Row
@@ -226,6 +246,7 @@ def main():
             save(evidence / "delivery-at-interruption.json", {"before_stop": before_stop, "after_stop": after_stop})
             save(evidence / "delivery-before-restart.json", first_ingestion)
             launch_api("api-delivery-restart", recovered_db)
+            assert [client.get(api_base + f"/api/cases/{row['case_id']}/reviews").json() for row in good] == histories
 
             def exports():
                 response = client.get(api_base + f"/api/batches/{imported['batch_id']}/exports")
@@ -251,7 +272,7 @@ def main():
                 conn.row_factory = sqlite3.Row
                 db_ids = [row[0] for row in conn.execute("SELECT case_id FROM export_cases WHERE export_id=?", (delivered["export_id"],))]
                 audits = [dict(row) for row in conn.execute("SELECT * FROM integration_attempts ORDER BY id")]
-            provider = client.get(onboarding_base + "/debug/deliveries").json()
+            provider = provider_client.get(onboarding_base + "/debug/deliveries").json()
             assert len(provider) == 1
             final_rows = cases(recovered_db)
             api_batch = client.get(api_base + f"/api/batches/{imported['batch_id']}").json()

@@ -15,6 +15,7 @@ from app.db import init_db, transaction
 from app.exports import create_export
 from app.jobs import Worker
 from app.main import create_app
+from staff_helpers import headers
 
 
 CSV = b"case_ref,applicant_name,id_number,dob,issue_date,image_ref\nPROBE,Test,TEST-ID-1,1990-01-01,2020-01-01,probe.jpg\n"
@@ -32,7 +33,7 @@ async def api_client(tmp_path, monkeypatch):
     monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", vendor)
     app = create_app(str(tmp_path / "app.db"))
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers=headers()) as client:
             yield app, client
 
 
@@ -233,7 +234,7 @@ async def test_stopped_worker_is_not_ready_and_cannot_accept_more_work(tmp_path,
     await lifespan.__aenter__()
     exit_error = None
     try:
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers=headers()) as client:
             await asyncio.wait_for(started.wait(), 1)
             path = await upload(client)
             assert (await client.get("/api/ready")).status_code == 200
@@ -284,7 +285,7 @@ async def test_permanent_audit_fault_stops_until_database_repair_and_restart(tmp
     await lifespan.__aenter__()
     exit_error = None
     try:
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers=headers()) as client:
             path = await upload(client)
             assert (await client.post(path + "/process")).status_code == 202
             await asyncio.wait_for(entered.wait(), 2)
@@ -294,7 +295,9 @@ async def test_permanent_audit_fault_stops_until_database_repair_and_restart(tmp
             await asyncio.wait_for(asyncio.gather(tasks[0], return_exceptions=True), 2)
             failed_ready = await client.get("/api/ready")
             rejected = await client.post(path + "/process")
-            init_db(str(database))
+            with transaction(str(database), write=True) as connection:
+                connection.execute(next(statement for statement in database_module.SCHEMA
+                                        if "CREATE TABLE IF NOT EXISTS integration_attempts" in statement))
             repaired_ready = await client.get("/api/ready")
     finally:
         release.set()
@@ -307,7 +310,7 @@ async def test_permanent_audit_fault_stops_until_database_repair_and_restart(tmp
     assert exit_error is None
     restarted = create_app(str(database))
     async with restarted.router.lifespan_context(restarted):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=restarted), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=restarted), base_url="http://test", headers=headers()) as client:
             deadline = asyncio.get_running_loop().time() + 2
             while (await client.get(path)).json()["status_counts"]["ocr_failed"] != 1:
                 assert asyncio.get_running_loop().time() < deadline
@@ -357,7 +360,7 @@ async def test_shutdown_waits_for_cancelled_request_database_write(tmp_path, mon
     loop = asyncio.get_running_loop()
     request, shutdown = None, None
     try:
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test", headers=headers()) as client:
             path = await upload(client)
             if operation == "review":
                 with transaction(str(tmp_path / "app.db"), write=True) as connection:

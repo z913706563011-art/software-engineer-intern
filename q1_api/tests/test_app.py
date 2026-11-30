@@ -10,6 +10,7 @@ import httpx
 import pytest
 
 from app.main import create_app
+from staff_helpers import headers
 
 
 HEADER = "case_ref,applicant_name,id_number,dob,issue_date,image_ref"
@@ -22,7 +23,7 @@ async def client(tmp_path):
     api = create_app(str(tmp_path / "api.db"))
     async with api.router.lifespan_context(api):
         async with httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=api), base_url="http://test"
+            transport=httpx.ASGITransport(app=api), base_url="http://test", headers=headers()
         ) as client:
             yield client
 
@@ -245,8 +246,12 @@ def set_case_status(db_path, case_id, status, *, ocr_fields=None, failure_reason
 
 
 async def review(client, case_id, stage, decision):
+    body = {"stage": stage, "decision": decision}
+    if decision == "reject":
+        body["reason"] = "test rejection"
     return await client.post(
-        f"/api/cases/{case_id}/review", json={"stage": stage, "decision": decision}
+        f"/api/cases/{case_id}/review", json=body,
+        headers=headers("supervisor" if stage == 2 else "officer")
     )
 
 
@@ -278,7 +283,11 @@ async def test_review_rejections_are_terminal(
     client, tmp_path, imported_case, stage, initial_status, terminal_status
 ):
     case_id = imported_case["case_id"]
-    set_case_status(tmp_path / "api.db", case_id, initial_status)
+    if stage == 2:
+        set_case_status(tmp_path / "api.db", case_id, "ocr_done")
+        assert (await review(client, case_id, 1, "approve")).status_code == 200
+    else:
+        set_case_status(tmp_path / "api.db", case_id, initial_status)
 
     response = await review(client, case_id, stage, "reject")
     assert response.status_code == 200
@@ -355,11 +364,14 @@ async def test_review_of_unknown_case_returns_not_found(client):
     assert "case" in response.json()["detail"].lower()
 
 
-async def test_readiness_checks_schema_when_database_is_missing(client, tmp_path):
+async def test_readiness_checks_schema_when_required_table_is_missing(client, tmp_path):
     ready = await client.get("/api/ready")
     assert ready.status_code == 200
 
-    (tmp_path / "api.db").unlink()
+    # A worker may still hold a Windows file handle during startup. Inject
+    # the missing schema through SQLite instead of racing OS file deletion.
+    with closing(sqlite3.connect(tmp_path / "api.db")) as connection, connection:
+        connection.execute("ALTER TABLE batches RENAME TO unavailable_batches")
 
     unavailable = await client.get("/api/ready")
     assert unavailable.status_code == 503

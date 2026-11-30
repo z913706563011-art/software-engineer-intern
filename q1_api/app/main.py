@@ -11,18 +11,19 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 import httpx
 
 from .batches import InvalidCsv, get_batch, import_batch, list_cases
 from .db import (DEFAULT_DB_PATH, DatabaseBusy, DatabaseOperations, DatabaseUnavailable,
                  RecordNotFound, init_db, transaction)
-from .models import BatchView, CasePage, CaseStatus, CaseView, ImportResult, ReviewRequest
-from .reviews import ReviewConflict, review_case
+from .models import BatchView, CasePage, CaseStatus, CaseView, ImportResult, ReviewHistory, ReviewRequest
+from .reviews import ReviewConflict, ReviewInput, ReviewPermission, review_case, review_history
 from .exports import ExportConflict, create_export, download_export, list_exports, retry_export
 from .integrations import Settings
 from .jobs import Worker, enqueue_batch, seed_sample
+from .auth import Principal, StaffAuth, authenticate_staff, correlation_id, require_review_role
 
 
 logger = logging.getLogger("uvicorn.error")
@@ -33,6 +34,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
+        application.state.staff_auth = StaffAuth.from_env()
         settings = Settings.from_env()
         database = DatabaseOperations()
         application.state.database = database
@@ -68,6 +70,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
 
     api = FastAPI(title="Securities Account Identity Verification", lifespan=lifespan)
     api.state.db_path = database_path
+    staff = APIRouter(prefix="/api", dependencies=[Depends(authenticate_staff)])
 
     def require_worker():
         task = getattr(api.state, "worker_task", None)
@@ -110,6 +113,14 @@ def create_app(db_path: str | None = None) -> FastAPI:
     async def review_conflict(_: Request, error: ReviewConflict):
         return JSONResponse(status_code=409, content={"detail": str(error)})
 
+    @api.exception_handler(ReviewPermission)
+    async def review_forbidden(_: Request, error: ReviewPermission):
+        return JSONResponse(status_code=403, content={"detail": str(error)})
+
+    @api.exception_handler(ReviewInput)
+    async def invalid_review_text(_: Request, error: ReviewInput):
+        return JSONResponse(status_code=422, content={"detail": str(error)})
+
     @api.get("/api/health")
     def health():
         return {"status": "ok"}
@@ -127,18 +138,18 @@ def create_app(db_path: str | None = None) -> FastAPI:
         require_worker()
         return {"status": "ready"}
 
-    @api.post("/api/batches", status_code=201)
+    @staff.post("/batches", status_code=201)
     async def post_batch(file: Annotated[UploadFile, File()]) -> ImportResult:
         try:
             return await db_call(lambda: import_batch(file.file.read(), db_path=database_path))
         except InvalidCsv as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    @api.get("/api/batches/{batch_id}")
+    @staff.get("/batches/{batch_id}")
     async def batch_details(batch_id: str) -> BatchView:
         return await db_call(get_batch, batch_id, db_path=database_path)
 
-    @api.get("/api/batches/{batch_id}/cases")
+    @staff.get("/batches/{batch_id}/cases")
     async def batch_cases(
         batch_id: str,
         status: CaseStatus | None = None,
@@ -149,11 +160,25 @@ def create_app(db_path: str | None = None) -> FastAPI:
             list_cases, batch_id, status=status, page=page, page_size=page_size, db_path=database_path
         )
 
-    @api.post("/api/cases/{case_id}/review")
-    async def post_review(case_id: str, request: ReviewRequest) -> CaseView:
-        return await db_call(review_case, case_id, request.stage, request.decision, db_path=database_path)
+    @staff.post("/cases/{case_id}/review")
+    async def post_review(case_id: str, request: ReviewRequest,
+                          actor: Annotated[Principal, Depends(authenticate_staff)],
+                          http_request: Request, response: Response) -> CaseView:
+        require_review_role(actor, request.stage)
+        request_id = correlation_id(http_request.headers.get("X-Request-ID"))
+        current_token = http_request.headers["Authorization"].split(None, 1)[1]
+        if current_token in (request.reason or "") or current_token in request_id:
+            raise ReviewInput("Do not copy credentials into review notes or request IDs")
+        response.headers["X-Request-ID"] = request_id
+        return await db_call(review_case, case_id, request.stage, request.decision, actor=actor,
+                             reason=request.reason, request_id=request_id, db_path=database_path,
+                             request_id_from_client=http_request.headers.get("X-Request-ID") == request_id)
 
-    @api.post("/api/batches/{batch_id}/process", status_code=202)
+    @staff.get("/cases/{case_id}/reviews")
+    async def case_review_history(case_id: str) -> ReviewHistory:
+        return await db_call(review_history, case_id, db_path=database_path)
+
+    @staff.post("/batches/{batch_id}/process", status_code=202)
     async def process(batch_id: str):
         def queue_and_read():
             queued = enqueue_batch(batch_id, db_path=database_path)
@@ -161,24 +186,25 @@ def create_app(db_path: str | None = None) -> FastAPI:
 
         return await queue_write(queue_and_read)
 
-    @api.post("/api/batches/{batch_id}/export", status_code=202)
+    @staff.post("/batches/{batch_id}/export", status_code=202)
     async def export(batch_id: str):
         exported = await queue_write(create_export, batch_id, db_path=database_path)
         return {"created": True, **exported} if exported else {"created": False, "export_id": None, "case_count": 0}
 
-    @api.get("/api/batches/{batch_id}/exports")
+    @staff.get("/batches/{batch_id}/exports")
     async def exports(batch_id: str):
         return {"items": await db_call(list_exports, batch_id, db_path=database_path)}
 
-    @api.get("/api/exports/{export_id}/download")
+    @staff.get("/exports/{export_id}/download")
     async def download(export_id: str):
         name, content = await db_call(download_export, export_id, db_path=database_path)
         return Response(content, media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
-    @api.post("/api/exports/{export_id}/retry", status_code=202)
+    @staff.post("/exports/{export_id}/retry", status_code=202)
     async def retry(export_id: str):
         return await queue_write(retry_export, export_id, db_path=database_path)
 
+    api.include_router(staff)
     return api
 
 
