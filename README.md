@@ -8,6 +8,10 @@ original exercise remains below. Current validation and remaining hosted
 submission steps are recorded in [REFLECTION.md](REFLECTION.md) and
 [the latest acceptance record](q3_deploy/evidence/audit-handoff/acceptance.json).
 
+For step-by-step native Windows and WSL commands, use
+[Local run and verification](LOCAL_RUN.md). Before publishing, follow the
+[submission checklist and upload guide](SUBMISSION_GUIDE.md).
+
 Start a **new checkout** with Docker Compose, Bash and Python 3:
 
 ```bash

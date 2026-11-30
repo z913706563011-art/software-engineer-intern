@@ -1,138 +1,145 @@
-# 开发日志
+# Development log
 
-日期和时间使用 Asia/Shanghai。本日志记录实际实现、验证和设计取舍，未执行的检查不会标为通过。
+Dates and times use Asia/Shanghai. This log records implementation, verification and design decisions as they happened. A check that had not run is not described as passing. Earlier test counts are historical; the latest complete acceptance contains 242 tests.
 
-## 2026 年 11 月 27 日 环境就绪与开发启动
+## 2026-11-27 Environment ready and development started
 
-- 在独立检出中创建 `feat/identity-verification` 分支，保留既有环境配置。
-- Python 3.13.7 项目 venv、SQLite、WSL Docker 已配置；环境诊断通过，原有容器保持不变。
-- 开发前基线：`python -m pytest q1_api/ -q`，1 passed；该测试仅检查原有应用可导入。
-- 技术路线：FastAPI、标准库 SQLite、httpx；原始导入字段与 OCR 字段分开保存，任务和交付状态持久化。
-- 执行顺序：Q1 数据与审核 → Q2 OCR 与交付 → Q3 部署与备份 → 交叉验证、独立审查和交付文档。
-- 每个模块先记录失败测试，再实现并验证；完成审查后分别创建一个模块 commit。
-- 个人 fork、远程推送、实际 GitHub Actions 运行和邮件提交属于后续外部交付，尚未执行。
+- Created `feat/identity-verification` in an isolated checkout and retained the existing environment configuration.
+- Configured the project Python 3.13.7 virtual environment, SQLite and WSL Docker. Environment diagnostics passed and existing containers were preserved.
+- Baseline: `python -m pytest q1_api/ -q`, 1 passed. This test only checked that the original application was importable.
+- Chose FastAPI, standard-library SQLite and httpx. Original input fields and OCR fields are stored separately; work and delivery state are durable.
+- Planned order: Q1 data/review, Q2 OCR/delivery, Q3 deployment/backup, then cross-source verification, independent review and handoff documentation.
+- Each module used failure-first tests, implementation and verification, followed by review and a separate module commit.
+- A personal public fork, push, hosted Actions run and email submission remained external delivery steps that had not been performed.
 
-## 2026 年 11 月 27 日 Mock 合约实测
+## 2026-11-27 Mock contract measurements
 
-- 独立端口、独立进程，未修改 mock 源码或既有服务；OCR 使用原默认配置（FAIL_RATE=0.20、HANG_RATE=0.10、HANG_SECONDS=600、seed=42）。
-- 50 次可读图片请求、顺序发送且无重试：30 次成功（60%）、12 次 HTTP 500（24%）、8 次 hang（16%）。另 5 次 badscan 全部返回 422。
-- 0.5 秒诊断超时截获 8 次 timeout，逐一与 mock debug 的 hang 对应；42 次已响应可读请求 p50=1.819ms、p95=22.306ms。该诊断 timeout 用于测量，不是应用已配置值。
-- 应用拟采用 connect=2s、read=3s、最多 3 次、退避 0.5/1s；非延迟响应远低于 3 秒，仍需通过真实应用重试与恢复验收。
-- 开户强制故障试验：FAIL_RATE=0、LOST_RATE=1、LOST_SECONDS=0.8，首次 0.2 秒 timeout 时已有一条入库；原 key、原文件重试返回 deduplicated=true，仍仅一次入库，SHA-256 一致。这是故障注入验证，不是默认故障率测量。
-- 测量进程全部退出，原 mock 源文件哈希保持不变；完整记录会进入交付证据目录。
+- Used independent ports/processes without changing mock source or existing services. OCR retained default FAIL_RATE=0.20, HANG_RATE=0.10, HANG_SECONDS=600 and seed=42.
+- Sent 50 readable-image requests sequentially without retry: 30 successes (60%), 12 HTTP 500 responses (24%) and 8 hangs (16%). Five additional badscan requests all returned 422.
+- A 0.5-second diagnostic timeout caught all eight hangs, each matched to mock debug records. The 42 readable requests that responded had p50=1.819ms and p95=22.306ms. This timeout measured behavior; it was not the configured application timeout.
+- Proposed connect=2s, read=3s, at most three attempts and 0.5/1s backoff. Non-delayed responses were far below three seconds; application retry/recovery still required real verification.
+- Forced onboarding failure: FAIL_RATE=0, LOST_RATE=1, LOST_SECONDS=0.8. After the first 0.2-second timeout, one ingestion already existed. Retrying the same key/file returned deduplicated=true, kept one ingestion and matched SHA-256. This was fault injection, not default-failure-rate measurement.
+- All measurement processes exited and original mock source hashes remained unchanged. Full records were retained for delivery evidence.
 
-## 2026 年 11 月 27 日 17 时 Q1 实现与审查
+## 2026-11-27 17:00 Q1 implementation and review
 
-- 已实现 CSV 上传、逐行校验、批次详情、状态统计、分页筛选、两级审核、存活与数据库就绪接口。
-- 首轮批次测试 18 项因接口缺失返回 404 而失败；实现后通过。审核与就绪测试先失败再实现，追加严格日期与图片引用保真回归。
-- 样本实际导入 50 行，接受 43、拒绝 7；并发审核验证一次成功、另一次 HTTP 409。
-- 独立审查发现固定 FastAPI/multipart 版本需要 Python 3.11。保留当前 3.13 实测版本，并给 3.10 增加兼容约束分支；目标 3.10 依赖解析成功（这不是 3.10 运行时测试）。
-- 图片引用现按原值保存，避免空格裁剪改变 OCR 识别对象；回归用例先复现失败，再验证数据库和 API 返回一致。
-- 控制器复测：`python -m pytest q1_api/ -q`，94 passed in 3.22s；其中 39 项 Q1 测试、55 项独立证据校验器测试。`pip check` 无冲突。
-- 跨来源校验器已能读取实际 CSV、核对成员与字节摘要，并拒绝缺失证据、畸形输入和路径逃逸；真实应用证据尚待 Q2 完成后采集。
-- Q1 模块审查修正进行最终核对，提交后进入 Q2。
+- Implemented CSV upload, per-row validation, batch details/status counts, pagination/filtering, two-stage review, liveness and database readiness.
+- The first 18 batch tests failed with missing-endpoint 404 responses, then passed after implementation. Review/readiness tests also ran before implementation; strict calendar dates and exact image-reference preservation received regressions.
+- The sample imported 50 rows, accepted 43 and rejected seven. Concurrent review produced one success and one HTTP 409.
+- Independent review found the pinned FastAPI/multipart releases required Python 3.11. Retained the measured 3.13 versions and added compatible dependency constraints for 3.10. Dependency resolution succeeded; this was not yet a 3.10 runtime test.
+- Preserved original image references without trimming. A regression first reproduced the problem, then confirmed database/API values matched.
+- Controller verification: 94 passed in 3.22s, comprising 39 Q1 tests and 55 independent evidence-checker tests. `pip check` found no conflicts.
+- The evidence checker could read actual CSV, compare membership/byte digests, and reject missing evidence, malformed input and path escape. Real application evidence still depended on Q2.
+- Final review corrections were checked before committing Q1 and starting Q2.
 
-### Q1 模块提交
+### Q1 module commit
 
-- 独立复审确认图片引用与依赖兼容问题已处理，无新增阻塞项。
-- Q1 commit：`2496e35b6b94527c07fabc7631630c5078746cf6`，`feat(q1): implement batch validation and two-stage review`。
-- 接下来在同一个应用中实现持久化 OCR 任务、恢复、不变导出快照和开户交付；业务测试继续扩展。
-- 证据校验器的独立审查发现空拒绝原因、混合标识重复计数和 JSON 布尔值／数字相等导致的漏报，正在添加回归并修正；不把测试夹具通过当作真实证据验收。
+- Independent follow-up confirmed image-reference and dependency-compatibility corrections with no new blocking finding.
+- Commit: `2496e35b6b94527c07fabc7631630c5078746cf6`, `feat(q1): implement batch validation and two-stage review`.
+- The next work extended the same application with persisted OCR, recovery, immutable exports and onboarding delivery.
+- Evidence-checker review found missing empty-reason validation, duplicate counting across mixed identifiers and JSON boolean/number equality gaps. Regressions were added; fixture checks were not presented as real application acceptance.
 
-## 2026 年 11 月 27 日 Q2 中断后继续开发
+## 2026-11-27 Q2 resumed after interruption
 
-- 用户要求先完成 Q2。本轮直接接续现有分支，保留 Q1 commit 和中断前的 Q3 文件，没有重复配置环境。
-- 中断点只有 Q2 测试，生产实现尚未落地；首次运行确认 12 项失败，主要为缺少接口返回 404、未实现 seeding 和配置校验。
-- 新增 integrations.py、jobs.py、exports.py；扩展 SQLite 表、应用生命周期和接口。OCR 与交付任务持久化，网络请求期间不持有数据库写锁。
-- 导出在一个事务中保存固定 CSV 字节、案件成员、摘要和幂等键，再标记 exported；交付状态独立保存。超时、崩溃和重试沿用原文件与原 key。
-- 初次实现后 12 项集成测试通过。新增 URL／总截止时间回归先得到 3 项失败，再修复到 15 项通过；超大数值响应先复现 2 项 OverflowError，再修复到 17 项通过。
-- 真实进程试验发现证据校验器误拒绝 OCR 失败时的 null 字段；同时补上“两个 pending 快照不能证明恢复完成”的回归。2 项失败先复现，修复后校验器 83 项通过。
-- 最终全套回归：`python -m pytest q1_api/ -q`，139 passed in 41.88s，退出 0。
-- 真实 API 加两个原样 mock 的 5 项验收通过：正常 OCR、处理中强制停机恢复、两级审核与拒绝、交付中断恢复、再次导出不重复。
-- 正常与恢复后的 43 个案件业务状态及 OCR 字段一致。最终有 36 条 exported、各 1 条一审／二审拒绝、5 条不可读失败；6 种非法审核请求均返回 409。
-- 强化交付证据：服务端入库后，停机前后数据库均为 delivering 且回执为 NULL；重启取得 deduplicated 回执，debug 仍只有 1 条入库记录、attempts=2。
-- 实际 CSV、数据库成员、摘要、回执和 vendor debug 的 Q2 八项对账全部通过。备份 V10 明确留到 Q3，没有伪造或跳过后当作通过。
-- 所有本次临时进程已退出；Q2 正在独立审查，审查通过后创建单独模块提交。
+- Continued the existing branch at the user's request, retaining the Q1 commit and prepared Q3 files without repeating environment setup.
+- Only Q2 tests existed at the interruption point. The initial run reproduced 12 failures from missing endpoints, seeding and configuration validation.
+- Added integrations.py, jobs.py and exports.py; extended SQLite, lifespan and routes. OCR/delivery jobs are durable and network calls do not hold the SQLite write lock.
+- Export creation atomically saves fixed CSV bytes, membership, digest and key before marking cases exported. Delivery state is separate. Timeout/crash/retry reuse the saved file/key.
+- The first 12 integration tests passed. Three URL/deadline regressions failed before being fixed, reaching 15 passed; two oversized numeric-response regressions reproduced OverflowError before reaching 17 passed.
+- Real-process verification exposed legitimate null OCR fields in failed cases and a checker that could accept two unfinished pending snapshots as recovery. Two failures were reproduced before the evidence checker reached 83 passing tests.
+- Full regression: 139 passed in 41.88s, exit0.
+- Five real API-plus-two-mock checks passed: clean OCR, forced interruption/recovery, both review stages/rejections, interrupted delivery/recovery, and export deduplication.
+- Clean and recovered runs matched all 43 case states/OCR fields. Final results: 36 exported, one rejection at each review stage and five unreadable-image failures. Six invalid review paths returned 409.
+- Before and after forced interruption, delivery remained delivering with a NULL receipt. Restart obtained a deduplicated receipt; provider debug retained one ingestion, attempts=2.
+- All eight Q2 cross-source checks passed using actual CSV, database membership, digest, receipt and vendor debug. Backup gate V10 remained explicitly deferred to Q3.
+- All temporary processes exited. Independent Q2 review preceded the separate module commit.
 
-### Q2 独立审查与最终验收
+### Q2 independent review and final acceptance
 
-- 独立审查未发现 Critical 问题，指出 5 项 Important 边界；先用针对性回归复现为 6 failed、2 passed，再统一修正。
-- 已知供应商结果遇到 SQLite 锁时留在内存中，仅重试本地 audit／最终状态写入，不重发永久 422 或重置网络重试预算。
-- 使用 HTTPX 自身解析器校验地址；异常响应编码明确失败并继续后续案件；OCR 与交付队列交替执行，避免积压饿死交付。
-- 验收期望的 key、摘要、export_id 直接来自停机前后的 SQLite 快照，不再从回执自身取期望值。
-- 修正后 Q2 集成测试 23 passed in 18.56s；最终全套 145 passed in 34.49s，退出 0，pip check 无冲突。
-- 最终真实进程验收再次通过 5 项，自动八项对账全部通过；36 条导出、服务端 1 条入库、attempts=2，所有临时进程已退出。
-- 两项非阻塞审查建议留到 Q3：缩短普通 CSV 解析持有写锁的时间；Linux 验收辅助程序改用硬终止。当前 Windows 实测使用 taskkill /T /F，未声称 Linux 硬崩溃已验证。
-- 本轮只完成并提交 Q2；此前 Q3 文件保留，尚未完成最终组合部署和备份恢复验收。
-- 提交前逐字节核对发现 Git 行尾规范化会改变证据 CSV 的摘要；先复现索引／文件摘要不一致，再为证据 CSV 设置 -text 并重新暂存，保证跨平台检出仍保留原始交付字节。
+- Review found no Critical issue and five Important boundaries. Targeted regressions first produced 6 failed/2 passed, followed by one fix pass.
+- Known vendor outcomes stay in memory across temporary SQLite locks; only local audit/result persistence retries, without replaying permanent 422 responses or resetting network-attempt budgets.
+- Used HTTPX URL parsing, rejected malformed encodings while continuing later cases, and alternated OCR/delivery queues to avoid starvation.
+- Expected key/digest/export identity came from pre/post-interruption SQLite captures, rather than the receipt being tested.
+- After fixes: 23 Q2 tests passed in 18.56s; the full suite passed145 tests in34.49s, exit0; `pip check` was clean.
+- Final real-process run again passed five checks and eight comparisons:36 exported rows, one ingestion, attempts=2, and all owned processes stopped.
+- Deferred two nonblocking notes to Q3: move ordinary CSV parsing outside the write transaction and use hard termination in Linux acceptance. The Windows run used taskkill /T /F; Linux hard-crash behavior had not yet been claimed.
+- Q2 alone was completed/committed in this iteration. Prepared Q3 files were retained; combined deployment/restore acceptance was still pending.
+- Byte comparison before commit found Git line-ending normalization would change evidence CSV digests. Reproduced index/file mismatch, then set evidence CSV to -text and restaged to preserve delivery bytes across checkouts.
 
-## 2026 年 11 月 28 日 Q3 部署和运维验收启动
+## 2026-11-28 Q3 deployment and operations acceptance
 
-- 从 Q2 commit `380fee64cf130721271c3ea9e0581e713f289413` 继续，保留此前准备的 Q3 配置，现有三个 identity-api 容器未被改动。
-- 开发前基线 145 项测试通过。针对恢复保护和 CSV 锁时长新增 9 项回归，先复现失败，修正后 9 项通过。
-- 新增 restore_db.py 和 restore.sh：先验证快照完整性、全部应用表及列、外键关系，再打开目标库；API／nginx 仍运行时拒绝恢复。空文件、损坏文件、无关或不兼容数据库不能覆盖原有数据。
-- runbook 统一从实际 nginx 映射解析 BASE，适配自定义／动态端口；恢复逻辑独立为可执行脚本，避免文档内重复实现。
-- 普通 CSV 校验移到写事务外，seed 导入与 marker 仍保持原子；POSIX 真实进程辅助程序改为 SIGKILL，并记录实际中断方式。
-- 使用唯一 Compose 项目、独立端口和数据卷执行真实组合验收；构建、smoke、备份和恢复正在进行，未提前标为完成。
+- Continued from Q2 commit `380fee64cf130721271c3ea9e0581e713f289413` and retained prepared deployment files. The three existing identity-api containers were untouched.
+- Baseline145 tests passed. Nine new restore/CSV-lock regressions failed before being fixed and passing.
+- Added restore_db.py/restore.sh. Validate integrity, all application tables/columns and foreign keys before opening the target. Refuse restore while API/nginx run; empty, corrupt, unrelated or incompatible snapshots cannot replace valid data.
+- Discover BASE from nginx's actual published port. Keep executable restore behavior in the helper instead of duplicating code in the runbook.
+- Moved ordinary CSV validation outside the write transaction while keeping seed import/marker atomic. POSIX real-process acceptance now uses SIGKILL and records the crash method.
+- Ran an isolated Compose project, port and volume. Build/smoke/backup/restore were marked complete only after execution.
 
-### Q3 独立审查修正与最终验收
+### Q3 independent review and final acceptance
 
-- 新上下文独立审查发现两项数据保护缺口：额外必填列仍能通过恢复验证；空或无关数据库的备份可能触发旧快照清理。无 Critical／Minor；同时要求完成 REFLECTION 的备份列表。
-- 五种 schema 改动先复现误接受；新增备份辅助模块测试先失败，再将校验与备份抽为可测试函数。共享校验在恢复目标打开之前、备份发布及清理之前检查完整性、当前 schema 和外键。
-- 实际 readiness 故障演练暴露 SQLite 重命名后的标识符引号差异；新增回归先失败，再规范化这种格式差异，继续拒绝约束／默认值／唯一性／外键／额外触发器的变更。备份恢复 20 项测试通过。
-- 独立干净副本从 .env.example 准备配置，无开发数据库或 venv；Windows 复用外部已配置解释器，Linux 使用新构建镜像。最终根目录 pytest：Windows 166 passed in 62.16s；Linux 166 passed in 17.99s，均退出 0。
-- 干净副本原生非 Docker 联调 5 项通过、8 项对账通过；本轮 Linux SIGKILL 也有 5 项真实进程验收与 8 项对账证据，原有 Q2 的两项非阻塞建议均已处理。
-- 实际四服务 Compose build/up --wait 和默认故障 smoke 通过；样例一次 seed 43 条，导入 50 行接受 43／拒绝 7，默认故障最终 35 OCR 成功／8 失败；一条案件完成两级审核、导出并真实交付。
-- nginx 路由、10 MiB 超限返回 413、DB 不可访问时 ready=503／health=200、重启保留 86 案件及 2 批次均通过。
-- 在线备份执行 9 次；最后一次清理前 8 份、之后最新 7 份。另行 WAL 实写、并发备份、无关文件保护和源缺失失败保护均通过。
-- 运行中恢复被拒绝；空快照恢复失败后仍为 87 案件；有效恢复回到 86，逐条数据一致，快照后新增批次返回 404。所有破坏性演练仅操作独立临时卷。
-- 最终组合自动交叉验证 V01–V08、V10 共 9 项通过；V09 由实际 Compose／nginx／readiness 证据覆盖。V11 本地复现完成，远端 CI 仍待发布后的实际运行。
-- 独立验收项目已清理，无遗留所属容器／卷；原有三个 identity-api 容器保留。REFLECTION、TOOLS、AI_LOG 与本开发日志已更新，准备 Q3 单独模块提交。
+- Fresh review found two data-safety gaps: extra required columns passed restore validation, and an empty/unrelated source backup could trigger retention. There were no Critical/Minor findings; REFLECTION backup lists also needed updating.
+- Five schema mutations first reproduced false acceptance. Backup-helper tests also ran before the fix. Shared validation now checks integrity, canonical schema and references before target writes or backup publication/retention.
+- Readiness fault injection exposed harmless identifier quoting after a SQLite rename. A regression accepts that formatting while rejecting changed constraints/defaults/keys/extra triggers. All20 backup/restore tests passed.
+- A clean checkout generated local configuration without a development database/venv. Windows reused an external configured interpreter; Linux used a newly built image. Full tests:Windows166 passed in62.16s, Linux166 passed in17.99s, both exit0.
+- Clean native integration passed five checks/eight comparisons. Linux SIGKILL acceptance also passed five/eight; both prior Q2 nonblocking notes were addressed.
+- Four-service build/up --wait and default-fault smoke passed. Seeded43 cases once; smoke imported50 rows, accepted43/rejected7, finished35 OCR successes/eight failures, then reviewed/exported/delivered one case.
+- Verified nginx routing, HTTP413 above10MiB, ready503/health200 during DB failure, and restart preservation of86 cases/two batches.
+- Nine online backups retained seven newest files. Separate WAL writes, concurrent backup, unrelated-file preservation and missing-source failure checks passed.
+- Running restore was refused. Empty restore preserved87 live cases. Valid restore returned86 matching cases and removed the post-snapshot batch (404). Destructive exercises used only an isolated temporary volume.
+- Nine combined gates V01–V08/V10 passed. V09 used actual Compose/nginx/readiness evidence. V11 local reproduction passed; remote CI still required a later published run.
+- Owned containers/volumes were removed and the original three containers remained. REFLECTION, TOOLS, AI_LOG and this log were updated before the Q3 module commit.
 
-## 2026 年 11 月 29 日 Q1 至 Q3 复核与最终交付准备
+## 2026-11-29 Q1–Q3 recheck and final handoff preparation
 
-- 按用户要求先复核前三部分，再进入既定方案的交叉验收、CI 选做和提交准备；没有扩展新的外部 API 或前端。
-- 直接逐项核对题目、实现、测试、运行手册及已有独立审查记录；本轮未发现新的阻塞实现问题，未声称新增独立审查。
-- 当前 Q3 commit 的全量测试重新通过：166 passed in 37.59s，pip check 无冲突；原生 API 加两个 mock 的 5 项真实流程及 8 项对账通过，所有自建子进程退出。
-- 从当前 commit 的另一个干净 clone 准备 .env.example 配置，实际 Compose build/up、默认故障 smoke、重启、readiness 故障、9 次在线备份、七份保留和离线恢复均通过。
-- 组合独立来源重新对账 V01–V08、V10 九项通过；恢复前后的 86 个快照案件相同，无效恢复不改变原库，快照后新增批次按预期移除。
-- 临时 Compose 项目清理退出 0，无所属容器或数据卷遗留，原有三个 identity-api 容器保留。
-- 当前 138 个跟踪文件未包含 .env、运行库、venv 或临时凭据；常见私钥／令牌格式扫描未命中，该检查不代表穷尽所有秘密格式。
-- 已配置 push/PR 的 CI 工作流，已识别 GitHub 账号及计划公开 fork；实际公开发布和远端 CI 仍待明确授权，不把本地结果标成 hosted CI 成功。
-- 另行整理复核报告、交付状态、候选人讲解清单与本地邮件草稿；邮件未发送。
+- Reviewed the first three modules before cross-source/CI/submission preparation, without adding a new external API or frontend.
+- Compared requirements, code, runbook and existing review evidence directly. No new blocking finding appeared; this was not another independent review.
+- Fresh full run:166 passed in37.59s, `pip check` clean. Native API/two mocks passed five checks/eight comparisons; owned processes exited.
+- Another clean Q3 checkout generated configuration and passed Compose build/up, default-fault smoke, restart, readiness failure, nine backups/seven-file retention and offline restore.
+- Nine combined gates passed. All86 snapshot cases matched after restore; invalid restore left the original DB unchanged; the post-snapshot batch was removed.
+- Temporary project cleanup exited0 with no owned containers/volumes left, preserving the original three services.
+- The138 tracked files then contained no .env/runtime database/venv/temporary credentials. Common private-key/token-pattern scan found no matches; that was not a claim of exhaustive secret detection.
+- Push/PR workflow and intended GitHub identity/fork were identified. Hosted CI was not inferred from local results; publication still required concrete authorization.
+- Prepared the recheck report, delivery state, candidate explanation checklist and local email draft. No email was sent.
 
-## 2026 年 11 月 30 日 三项可靠性问题修复
+## 2026-11-30 Three reliability fixes
 
-- 用户明确授权先修三个已复现问题；沿用现有 feature 分支，不扩展外部 API、权限或审核审计功能，不执行远端发布。
-- 按故障定位及测试驱动流程：永久错误分类先 3 failed，再修复到包含原 Q2 的 26 passed；线程化／取消回归先 6 failed，再修复到 32 passed；执行器监督先 4 failed，再修复。接单期间执行器退出的竞争回归另先 1 failed，再通过。
-- SQLite BUSY/LOCKED 按错误码和精确兼容消息识别；缺表、只读、表名含 locked 的永久错误不再被当作临时锁循环重试。
-- 完整数据库操作在线程中建立、使用并关闭连接；应用级 DatabaseOperations 跟踪 worker 和请求的在途操作。取消先完成已提交事务，再传播取消；队列写在 finally 唤醒 worker，避免调用方断开造成任务滞留。
-- 应用记录 worker task，及时记录异常／意外退出；执行器退出、取消收尾或停机中时 readiness 和 process/export/retry 返回 503，liveness 保留 200。
-- 永久数据库故障使执行器停止，修复存储后由操作员重启 API 恢复持久任务；临时锁仍保留已知响应，只重试本地写入。导出原字节、成员及 key 保持不变。
-- 新上下文独立审查发现两个取消收尾边界：task 未 done 但正在取消仍误报可用，lifespan 结束早于被取消请求写入。先 4 failed，再通过应用级操作追踪及全局关闭排空修复；同时同步永久故障恢复注释。没有进行第二轮独立复审。
-- 最终 18 项新增可靠性回归通过；覆盖 process/export/retry、worker 数据库等待、永久错误、取消中的事务、关闭中的 process/review/upload 及修复后重启恢复。
-- 冻结源码的干净副本全量测试：Windows184 passed in49.66s；Linux184 passed in19.25s，均退出0。
-- Windows 原生和 Linux SIGKILL 真实流程各 5 项及 8 项交叉验证通过。实际 Compose build/up、默认故障 smoke、数据重启持久性、9 次备份、七份保留及有效／无效恢复再验通过；组合九项独立对账通过。
-- 相同隔离探针：永久错误仅尝试1次并向外传播；worker 停止后 ready/process=503、health=200；20ms定时器约31.7ms执行（修复前1159.9ms，为单次受控观测）。
-- 所有自建进程及容器／卷已清理，原有三个 identity-api 容器保留。schema 与依赖未改变，已更新 API 文档、恢复说明和操作手册，准备本地修复提交。
+- Implemented the three reproduced issues on the existing feature branch. This iteration added no review/authentication/schema feature and performed no remote publication.
+- Failure-first sequence: permanent-error classification3 failed, then26 passed including Q2; threaded/cancellation6 failed, then32 passed; executor supervision4 failed, then fixed. An admission-time worker-exit race separately failed once before passing.
+- Only SQLite BUSY/LOCKED retries, identified by error code or exact compatibility messages. Missing-table/readonly errors and table names containing locked are permanent failures.
+- Complete DB operations create/use/close connections in their owning threads. Application-owned tracking drains submitted work before propagating cancellation; queue writes notify in finally so caller disconnect cannot strand durable work.
+- Observe worker exceptions/unexpected exits. Readiness and process/export/retry return503 while stopped, cancelling or shutting down; liveness stays200.
+- Permanent storage errors stop the executor. The operator repairs/restarts the API; transient locks retry only local writes holding known responses. Export bytes/membership/key remain fixed.
+- Fresh review found two additional cancellation/shutdown gaps. Four tests failed before application-scoped operation tracking/draining fixed them. Recovery comments were updated; no second independent review was claimed.
+- All18 new reliability regressions passed, covering admission, worker waits, permanent errors, cancellation, shutdown writes and repair/restart.
+- Frozen clean-source tests:Windows184 passed in49.66s; Linux184 passed in19.25s, both exit0.
+- Each OS passed five real-process checks/eight cross-source comparisons; Compose smoke/restart/nine backups/seven retention/valid-invalid restore and nine combined gates passed again.
+- Controlled probe: permanent error attempted once and propagated; stopped worker yielded ready/process503 and health200. A20ms timer ran after31.7ms versus1159.9ms before the fix, a single observation rather than a production benchmark.
+- Owned processes/containers/volumes were cleaned, preserving the original three services. This iteration left schema/dependencies unchanged and updated API/recovery/runbook text before its local commit.
 
-## 2026-11-30 审核审计与交付补齐（实施中）
+## 2026-11-30 Audit and delivery improvements during implementation
 
-- 用户授权完成前四项改进。使用执行计划、失败先行验证和一次最终独立审查；在现有 feature 分支内实现，无远端发布。
-- 新增服务端凭据摘要映射，缺失或畸形配置拒绝启动；业务 API 统一 bearer 鉴权，health/ready 保持公开。一审 officer、二审 supervisor，同一稳定 user_id 禁止复审；双角色和换令牌不改变这一限制。
-- 审核状态与 review_events 在同一事务提交，保存 UTC 时间、actor、理由、状态迁移、请求 ID；失败不产生成功事件，历史接口显式标记旧历史缺口。
-- schema v2 严格识别旧版。迁移只读 v1 快照到新副本，保留原数据/导出字节/key，不覆盖目标、不伪造审批历史；身份不明的旧一审不能直接进入二审。
-- 身份测试22项、迁移10项、审核12项和配置4项均先观察失败再通过；补充令牌轮换、日志及供应商不带凭据的验证。独立 smoke 的环境令牌读取问题先1 failed，再5 passed。
-- Windows原生和Linux3.10/3.13真实强杀恢复均5项+8项交叉核验通过，每次保留75条真实审核事件；完整测试235项。容器默认故障 smoke、重启、9次备份保留7份、有效/无效恢复、旧库迁移及同人/未知身份约束已实测。
-- 干净Windows副本发现原有 readiness 测试删除运行中数据库的 WinError32 竞争；改为通过SQLite改表制造缺表故障，避免依赖删除文件时机。该项定向测试通过，全量复核正在进行。
-- 根README增加可运行入口并保留题目原文；同步模块文档、权限/迁移runbook和原方案复选框。CI扩展至Python3.10/3.13、真实SIGKILL和Compose实际smoke，生成本地随机凭据并总是清理所属资源。
-- 最终独立审查、冻结源码验收归档和本地提交尚在收尾。公开fork/push、hosted CI最终SHA成功及邮件未执行，不计作通过。
+- Implemented the approved first four improvements using failure-first verification and one final independent review, on the existing branch without publication.
+- Added configured staff credential hashes; missing/invalid mapping stops startup. Business routes require bearer authentication; health/readiness remain public. Officer handles stage1, supervisor handles stage2, and the stable user ID must differ even after token rotation or with both roles.
+- Review state and review_events commit together, including UTC time, actor, reason, transition and request ID. Failures do not create success events; legacy history gaps are explicit.
+- Schema v2 accepts only explicit migration of a validated v1 source to a new copy. Preserve data/export bytes/keys, refuse target overwrite and do not invent reviewers. Unknown legacy first reviewers cannot proceed directly to stage2.
+- Authentication22, migration10, review12 and setup4 tests each failed before implementation and passed afterward. Added rotation/log/vendor-credential checks. The standalone smoke environment-token issue failed once, then all five setup tests passed.
+- At this checkpoint, Windows and Linux3.10/3.13 native runs each passed five/eight with75 persisted audit events;235 tests passed. Compose default-fault smoke/restart/nine backups/seven retention/restore/migration were exercised.
+- Clean Windows verification exposed a pre-existing test race deleting an active SQLite file (WinError32). Changed its failure injection to a SQLite table rename; the targeted test passed while full verification continued.
+- Added a runnable root entry while preserving the exercise, synchronized module/runbook/progress documentation, and extended CI to both Python versions, SIGKILL and actual authenticated Compose smoke with generated local credentials and cleanup.
+- Independent review, frozen-source evidence and commits were still being finalized at this checkpoint. Public fork/push, hosted CI and email were not marked passing.
 
+## 2026-11-30 Final audit and delivery acceptance
 
-## 2026-11-30 本轮改进最终验收
+Source commit `7528dab5e71dedeaf7fe4714b80dafd0bb36f7ee` and frozen snapshot `b5446756e951c03bcf58ac609517698d28aec83b` have identical trees. Windows242/33.34s, Linux3.10 242/18.3s and Linux3.13 242/17.46s passed. Each passed five real hard-crash checks, eight comparisons and75 audit events. Clean Compose/final offline capture/independent rollback copy/valid-invalid restore/cleanup passed.
 
-源码提交 `7528dab5e71dedeaf7fe4714b80dafd0bb36f7ee`，冻结快照 `b5446756e951c03bcf58ac609517698d28aec83b`，两者源码树完全相同。Windows242/33.34s，Linux3.10共242/18.3s，Linux3.13共242/17.46s；各5项真实强杀恢复、8项交叉核验及75条审核事件通过。干净Compose、最终离线捕获、独立回滚副本、有效/无效恢复和清理通过。
+The single review's one Critical, five Important and regraded cleanup finding were fixed. Seven new regressions and the strengthened denial-log test failed before passing; static CI, failure-propagation and real-nginx probes also ran RED→GREEN. Full242-test suites passed on all three environments with no second independent review. An initial clean-container report incorrectly counted a concurrently finished temporary Linux test container as lost; final isolated verification passed with the three original services running.
 
-一次独立审查的1项Critical、5项Important及重定级的清理问题均已修复，新增7项回归及拒绝日志补充先失败后通过；CI静态/失败传播/真实nginx探针也先失败后通过。最终完整242测试均绿色，无第二轮独立审查。首次干净容器清理报告把同期正常退出的临时Linux容器误算为被删既有服务；最终冻结副本重新验收通过，原有三个服务保持运行。
+Updated entry/progress/permissions/privacy/upgrade/CI documentation and configured ignored local random credentials. Existing databases were not modified automatically. Public publication, hosted CI and email remained unperformed. See `q3_deploy/evidence/audit-handoff/acceptance.json`.
 
-入口文档、原方案、权限说明、隐私边界、升级步骤和CI完成更新；本地随机凭据已配置且忽略。没有改写原有数据库。远端发布/最终SHA的hosted CI与邮件仍未执行。见 q3_deploy/evidence/audit-handoff/acceptance.json 与outputs中的改进说明。
+## 2026-11-30 English submission and candidate replay handoff
+
+- The candidate chose to keep delivery local. No public fork/push, hosted CI run or email was performed.
+- Preserved the Chinese originals, existing private documents and the pre-translation tracked snapshot outside this repository with SHA-256 checks.
+- Translated the remaining three mixed-language documents and user-request excerpts. Earlier commits remain intact; historical results and recorded acceptance bytes were not rewritten.
+- Added English local-run and submission instructions, plus private Chinese operating references and an English email draft. The candidate's own rerun, code-understanding sign-off, hosted CI and email remain separate checklist items.
+- Documentation preflight verified26 original-reference file hashes plus the snapshot archive, zero Chinese matches in current submitted text/decoded JSON,46 unchanged runtime/test/configuration blobs and44 local document links. All15 PowerShell and five Bash snippets parsed successfully. Dependency consistency and stdlib-only credential setup/idempotency passed. No application tests were rerun for these documentation-only edits; the existing242-test acceptance applies to the unchanged runtime source. The candidate's own replay remains pending.

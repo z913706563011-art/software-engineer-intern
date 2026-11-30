@@ -1,4 +1,6 @@
-# SDD ledger — plan: outputs/审核审计与交付改进方案.md
+# SDD ledger — plan: the private authenticated-review and delivery implementation plan
+
+Editorial note: the private plan title above was translated for the English submission. Its Chinese original is retained outside the repository; chronological entries below are unchanged.
 
 Base2b01663b558845244d19b3f4616912ee82aceaa1; clean feature clone feat/identity-verification. User approved implementing the previous proposal's first four items. Prior explicit-publication authorization remains pending; no remote write allowed before concrete permission.
 Preflight: authPrincipal feeds auditactor; schemaV2 feeds migration and strict backup/restore; auth feeds all HTTP fixtures/smoke/native; docs+CI must use generated local keys. Same source application, no new top-level service.
