@@ -15,3 +15,6 @@
 | Docker documentation | Compose readiness dependencies and Linux Docker access | q3_deploy/docker-compose.yml; local environment configuration |
 
 Record AI interactions that influenced design or generated code in [AI_LOG.md](AI_LOG.md).
+
+
+The 2026-11-30 follow-up used OpenAI Codex for the authenticated audit/schema/config/CI implementation and one completed gpt-6.2-astra read-only review. actionlint1.7.12 was downloaded from its official release and SHA-256 checked for local workflow validation; it is not an application dependency. Real nginx and controlled shell failures verified the credential and CI exit/cleanup boundaries. See the latest AI_LOG entry and audit-handoff acceptance record.

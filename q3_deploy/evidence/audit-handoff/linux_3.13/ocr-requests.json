@@ -1,0 +1,611 @@
+[
+  {
+    "seq": 1,
+    "case_id": "08a41b6f89a940d5ac2eded7586b452e",
+    "image_ref": "id_scan_0001.jpg",
+    "outcome": "hang",
+    "ts": 1796001036.775
+  },
+  {
+    "seq": 2,
+    "case_id": "3b32e37fcde2433db7dd2c18e8b6d6e2",
+    "image_ref": "id_scan_0002.jpg",
+    "outcome": "hang",
+    "ts": 1796001036.982
+  },
+  {
+    "seq": 3,
+    "case_id": "96647759eef94470bcc15975d5ca6a5a",
+    "image_ref": "id_scan_0003.jpg",
+    "outcome": "hang",
+    "ts": 1796001037.185
+  },
+  {
+    "seq": 4,
+    "case_id": "744dc2e265eb468d8aa2040d03f98bd3",
+    "image_ref": "id_scan_0004.jpg",
+    "outcome": "hang",
+    "ts": 1796001037.39
+  },
+  {
+    "seq": 5,
+    "case_id": "28a65fbdf01e43c3a93c9807c5642568",
+    "image_ref": "id_scan_0006.jpg",
+    "outcome": "hang",
+    "ts": 1796001037.595
+  },
+  {
+    "seq": 6,
+    "case_id": "95f7fe1e18b24b43b895c4337a88d7b9",
+    "image_ref": "id_scan_0007.jpg",
+    "outcome": "hang",
+    "ts": 1796001037.805
+  },
+  {
+    "seq": 7,
+    "case_id": "ff5357b8dd604f0e85dca86d907315c9",
+    "image_ref": "id_scan_0008.jpg",
+    "outcome": "hang",
+    "ts": 1796001038.006
+  },
+  {
+    "seq": 8,
+    "case_id": "5c170913194345538e5af8043d212bb5",
+    "image_ref": "id_badscan_0009.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001038.201
+  },
+  {
+    "seq": 9,
+    "case_id": "61ec42c292cc4959bc83f0ea8027833f",
+    "image_ref": "id_scan_0010.jpg",
+    "outcome": "hang",
+    "ts": 1796001038.301
+  },
+  {
+    "seq": 10,
+    "case_id": "49745fe77f02411baf707e1e23e1e0bd",
+    "image_ref": "id_scan_0011.jpg",
+    "outcome": "hang",
+    "ts": 1796001038.493
+  },
+  {
+    "seq": 11,
+    "case_id": "dfce5b4c934c40f6a929c4bb8fa03fb0",
+    "image_ref": "id_scan_0013.jpg",
+    "outcome": "hang",
+    "ts": 1796001038.686
+  },
+  {
+    "seq": 12,
+    "case_id": "5e41f43dabd24e6fa23c22f6c778d97e",
+    "image_ref": "id_scan_0014.jpg",
+    "outcome": "hang",
+    "ts": 1796001038.885
+  },
+  {
+    "seq": 13,
+    "case_id": "f33788a7b6b34a079ede176b3a8e53cb",
+    "image_ref": "id_scan_0015.jpg",
+    "outcome": "hang",
+    "ts": 1796001039.087
+  },
+  {
+    "seq": 14,
+    "case_id": "49dfcaee058d436aafc8556e78ee540b",
+    "image_ref": "id_badscan_0016.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001039.307
+  },
+  {
+    "seq": 15,
+    "case_id": "eb1ee914fbad4444bf8ec7bc391365e5",
+    "image_ref": "id_scan_0019.jpg",
+    "outcome": "hang",
+    "ts": 1796001039.408
+  },
+  {
+    "seq": 16,
+    "case_id": "2e1f2c10fdd34f7f91ad243b2f4f621a",
+    "image_ref": "id_scan_0020.jpg",
+    "outcome": "hang",
+    "ts": 1796001039.603
+  },
+  {
+    "seq": 17,
+    "case_id": "20c7fd15877b416cb1a9f3b98afad85f",
+    "image_ref": "id_scan_0021.jpg",
+    "outcome": "hang",
+    "ts": 1796001039.797
+  },
+  {
+    "seq": 18,
+    "case_id": "de83aa223f054eac8298fcdff23eedef",
+    "image_ref": "id_scan_0022.jpg",
+    "outcome": "hang",
+    "ts": 1796001039.994
+  },
+  {
+    "seq": 19,
+    "case_id": "248bf9fbb18d4c098fe5d93bcdaa1a71",
+    "image_ref": "id_scan_0023.jpg",
+    "outcome": "hang",
+    "ts": 1796001040.188
+  },
+  {
+    "seq": 20,
+    "case_id": "3541af210cb94187989df29f890ce8d7",
+    "image_ref": "id_badscan_0024.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001040.38
+  },
+  {
+    "seq": 21,
+    "case_id": "b199aacf912e4e028f9aafdaaed73896",
+    "image_ref": "id_scan_0025.jpg",
+    "outcome": "hang",
+    "ts": 1796001040.473
+  },
+  {
+    "seq": 22,
+    "case_id": "5afc2360ac5d4d8bb39196ca453a900f",
+    "image_ref": "id_scan_0026.jpg",
+    "outcome": "hang",
+    "ts": 1796001040.677
+  },
+  {
+    "seq": 23,
+    "case_id": "bb79156df68c4075a3fefab973987fbc",
+    "image_ref": "id_scan_0028.jpg",
+    "outcome": "hang",
+    "ts": 1796001040.869
+  },
+  {
+    "seq": 24,
+    "case_id": "4dbe4f2d32404593b1b940620f80255f",
+    "image_ref": "id_scan_0029.jpg",
+    "outcome": "hang",
+    "ts": 1796001041.066
+  },
+  {
+    "seq": 25,
+    "case_id": "0e2f1c03d3ba4de7823bac8aae28633e",
+    "image_ref": "id_scan_0030.jpg",
+    "outcome": "hang",
+    "ts": 1796001041.258
+  },
+  {
+    "seq": 26,
+    "case_id": "520f57ce8d1d41a0b9f3241e3da1bd97",
+    "image_ref": "id_scan_0031.jpg",
+    "outcome": "hang",
+    "ts": 1796001041.452
+  },
+  {
+    "seq": 27,
+    "case_id": "473fa2bfa0314bb585768e5016ebd0c0",
+    "image_ref": "id_scan_0032.jpg",
+    "outcome": "hang",
+    "ts": 1796001041.649
+  },
+  {
+    "seq": 28,
+    "case_id": "98de3923faf64007a8f53282dcf94649",
+    "image_ref": "id_scan_0033.jpg",
+    "outcome": "hang",
+    "ts": 1796001041.837
+  },
+  {
+    "seq": 29,
+    "case_id": "d9a3c9d8b69d4eb88560b7faf67e0ee3",
+    "image_ref": "id_scan_0034.jpg",
+    "outcome": "hang",
+    "ts": 1796001042.028
+  },
+  {
+    "seq": 30,
+    "case_id": "2f0c6b1693274364af3acc7ec6d5bb12",
+    "image_ref": "id_scan_0035.jpg",
+    "outcome": "hang",
+    "ts": 1796001042.218
+  },
+  {
+    "seq": 31,
+    "case_id": "be5d55f018294147b020b2f0b2f959c0",
+    "image_ref": "id_scan_0036.jpg",
+    "outcome": "hang",
+    "ts": 1796001042.431
+  },
+  {
+    "seq": 32,
+    "case_id": "90b64e0ca570414385cc3d6bd9353cf5",
+    "image_ref": "id_badscan_0037.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001042.624
+  },
+  {
+    "seq": 33,
+    "case_id": "ce5b9ae1007d4b0d827a4b9924d6e326",
+    "image_ref": "id_scan_0038.jpg",
+    "outcome": "hang",
+    "ts": 1796001042.732
+  },
+  {
+    "seq": 34,
+    "case_id": "ae0b23d3b97c46cda2ae53919b564984",
+    "image_ref": "id_scan_0039.jpg",
+    "outcome": "hang",
+    "ts": 1796001042.939
+  },
+  {
+    "seq": 35,
+    "case_id": "8e4c6d19a1934d4ebcd93ece8919392a",
+    "image_ref": "id_scan_0041.jpg",
+    "outcome": "hang",
+    "ts": 1796001043.139
+  },
+  {
+    "seq": 36,
+    "case_id": "f512c4564ac5481897e9af2eb61f1cc1",
+    "image_ref": "id_scan_0042.jpg",
+    "outcome": "hang",
+    "ts": 1796001043.355
+  },
+  {
+    "seq": 37,
+    "case_id": "39ed005d8a334cb7be7bf8d8802fd143",
+    "image_ref": "id_scan_0043.jpg",
+    "outcome": "hang",
+    "ts": 1796001043.552
+  },
+  {
+    "seq": 38,
+    "case_id": "947ce1b5f6cf43b884949e8e7e8ec640",
+    "image_ref": "id_badscan_0044.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001043.755
+  },
+  {
+    "seq": 39,
+    "case_id": "79ce50f5136f469480aafad07a67a334",
+    "image_ref": "id_scan_0045.jpg",
+    "outcome": "hang",
+    "ts": 1796001043.863
+  },
+  {
+    "seq": 40,
+    "case_id": "8a19c389403e4b7883f1c08f07f46908",
+    "image_ref": "id_scan_0046.jpg",
+    "outcome": "hang",
+    "ts": 1796001044.072
+  },
+  {
+    "seq": 41,
+    "case_id": "11a3b6e1b1c6438293dbf719257fab68",
+    "image_ref": "id_scan_0048.jpg",
+    "outcome": "hang",
+    "ts": 1796001044.292
+  },
+  {
+    "seq": 42,
+    "case_id": "d4be48bcc7b14b848a60ba66e2773f44",
+    "image_ref": "id_scan_0049.jpg",
+    "outcome": "hang",
+    "ts": 1796001044.525
+  },
+  {
+    "seq": 43,
+    "case_id": "c1b814efff354ccb8f2bf352e23b406b",
+    "image_ref": "id_scan_0050.jpg",
+    "outcome": "hang",
+    "ts": 1796001044.74
+  },
+  {
+    "seq": 44,
+    "case_id": "8e303964f52c41bca891a1be74d8235e",
+    "image_ref": "id_scan_0001.jpg",
+    "outcome": "hang",
+    "ts": 1796001046.226
+  },
+  {
+    "seq": 45,
+    "case_id": "8e303964f52c41bca891a1be74d8235e",
+    "image_ref": "id_scan_0001.jpg",
+    "outcome": "hang",
+    "ts": 1796001047.32
+  },
+  {
+    "seq": 46,
+    "case_id": "858f5f0f416740e9ab9660a40aed2a86",
+    "image_ref": "id_scan_0002.jpg",
+    "outcome": "hang",
+    "ts": 1796001047.53
+  },
+  {
+    "seq": 47,
+    "case_id": "370081e8bc3e4d37a29e6bf7e8c07598",
+    "image_ref": "id_scan_0003.jpg",
+    "outcome": "hang",
+    "ts": 1796001047.738
+  },
+  {
+    "seq": 48,
+    "case_id": "07f51b4359824c25930dc00a498ab5e0",
+    "image_ref": "id_scan_0004.jpg",
+    "outcome": "hang",
+    "ts": 1796001047.945
+  },
+  {
+    "seq": 49,
+    "case_id": "83309d32fbd44f27a775301099b41de4",
+    "image_ref": "id_scan_0006.jpg",
+    "outcome": "hang",
+    "ts": 1796001048.158
+  },
+  {
+    "seq": 50,
+    "case_id": "688b00be20e64f5c94cc0f8c33868c73",
+    "image_ref": "id_scan_0007.jpg",
+    "outcome": "hang",
+    "ts": 1796001048.466
+  },
+  {
+    "seq": 51,
+    "case_id": "24dbf461a986485ea9b7524e0d48b712",
+    "image_ref": "id_scan_0008.jpg",
+    "outcome": "hang",
+    "ts": 1796001048.668
+  },
+  {
+    "seq": 52,
+    "case_id": "77d4be5b22154fff9f8fb3a39c0260b5",
+    "image_ref": "id_badscan_0009.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001048.862
+  },
+  {
+    "seq": 53,
+    "case_id": "7d546e462efd4248842f0d186d8d74b2",
+    "image_ref": "id_scan_0010.jpg",
+    "outcome": "hang",
+    "ts": 1796001048.967
+  },
+  {
+    "seq": 54,
+    "case_id": "a70e5da84ca24aa489088a6467c92b26",
+    "image_ref": "id_scan_0011.jpg",
+    "outcome": "hang",
+    "ts": 1796001049.178
+  },
+  {
+    "seq": 55,
+    "case_id": "3773a2042288405995b1185c766dae35",
+    "image_ref": "id_scan_0013.jpg",
+    "outcome": "hang",
+    "ts": 1796001049.374
+  },
+  {
+    "seq": 56,
+    "case_id": "1c34ed0294ad481cad7fa1863e38d3b5",
+    "image_ref": "id_scan_0014.jpg",
+    "outcome": "hang",
+    "ts": 1796001049.586
+  },
+  {
+    "seq": 57,
+    "case_id": "62659307593348d79d67c74c2bb711f4",
+    "image_ref": "id_scan_0015.jpg",
+    "outcome": "hang",
+    "ts": 1796001049.777
+  },
+  {
+    "seq": 58,
+    "case_id": "079aeb1ecb894991b429cde8aab9b090",
+    "image_ref": "id_badscan_0016.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001049.981
+  },
+  {
+    "seq": 59,
+    "case_id": "fe1f96d5f5734a8fb8c82b751bedc034",
+    "image_ref": "id_scan_0019.jpg",
+    "outcome": "hang",
+    "ts": 1796001050.069
+  },
+  {
+    "seq": 60,
+    "case_id": "c43e52436c6940558eee839d9dba935d",
+    "image_ref": "id_scan_0020.jpg",
+    "outcome": "hang",
+    "ts": 1796001050.27
+  },
+  {
+    "seq": 61,
+    "case_id": "d675d99beaa74818a81a4b0f21ace759",
+    "image_ref": "id_scan_0021.jpg",
+    "outcome": "hang",
+    "ts": 1796001050.476
+  },
+  {
+    "seq": 62,
+    "case_id": "f32873af00c941d89a37351b67aa1116",
+    "image_ref": "id_scan_0022.jpg",
+    "outcome": "hang",
+    "ts": 1796001050.687
+  },
+  {
+    "seq": 63,
+    "case_id": "6a1048f7f3624332a29b3a7a9dc4e06c",
+    "image_ref": "id_scan_0023.jpg",
+    "outcome": "hang",
+    "ts": 1796001050.901
+  },
+  {
+    "seq": 64,
+    "case_id": "f0ff25aa0ecb4a96917b236a8b3818a1",
+    "image_ref": "id_badscan_0024.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001051.12
+  },
+  {
+    "seq": 65,
+    "case_id": "38af97c6d2224d5aba74b4d35bb6c785",
+    "image_ref": "id_scan_0025.jpg",
+    "outcome": "hang",
+    "ts": 1796001051.227
+  },
+  {
+    "seq": 66,
+    "case_id": "fb5aa9d6916d44d8afcca1ef28eb308f",
+    "image_ref": "id_scan_0026.jpg",
+    "outcome": "hang",
+    "ts": 1796001051.443
+  },
+  {
+    "seq": 67,
+    "case_id": "e67fdafc9f154a93882f92c483ae1523",
+    "image_ref": "id_scan_0028.jpg",
+    "outcome": "hang",
+    "ts": 1796001051.652
+  },
+  {
+    "seq": 68,
+    "case_id": "8826440c7b554fc58cf9a23f345bb010",
+    "image_ref": "id_scan_0029.jpg",
+    "outcome": "hang",
+    "ts": 1796001051.854
+  },
+  {
+    "seq": 69,
+    "case_id": "29c4151674ac4765bdf398adecbb9b4c",
+    "image_ref": "id_scan_0030.jpg",
+    "outcome": "hang",
+    "ts": 1796001052.082
+  },
+  {
+    "seq": 70,
+    "case_id": "c536b68c579d482da03cf71b9105c852",
+    "image_ref": "id_scan_0031.jpg",
+    "outcome": "hang",
+    "ts": 1796001052.296
+  },
+  {
+    "seq": 71,
+    "case_id": "d95bd1d8a15f44d7b79301c31dd23c27",
+    "image_ref": "id_scan_0032.jpg",
+    "outcome": "hang",
+    "ts": 1796001052.511
+  },
+  {
+    "seq": 72,
+    "case_id": "52a6a3184b04490ba67800f7ba369f4d",
+    "image_ref": "id_scan_0033.jpg",
+    "outcome": "hang",
+    "ts": 1796001052.718
+  },
+  {
+    "seq": 73,
+    "case_id": "ba887444185643fa86691728574307ef",
+    "image_ref": "id_scan_0034.jpg",
+    "outcome": "hang",
+    "ts": 1796001052.914
+  },
+  {
+    "seq": 74,
+    "case_id": "24924d4b4d724ca0baa4fedf8fe8a65c",
+    "image_ref": "id_scan_0035.jpg",
+    "outcome": "hang",
+    "ts": 1796001053.106
+  },
+  {
+    "seq": 75,
+    "case_id": "319d1be368d340c5acd65891c46b06e8",
+    "image_ref": "id_scan_0036.jpg",
+    "outcome": "hang",
+    "ts": 1796001053.294
+  },
+  {
+    "seq": 76,
+    "case_id": "601b1b334cd646f9bed074b7626c48ca",
+    "image_ref": "id_badscan_0037.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001053.482
+  },
+  {
+    "seq": 77,
+    "case_id": "3892363b3ed54b2c8832ca32c0064a3c",
+    "image_ref": "id_scan_0038.jpg",
+    "outcome": "hang",
+    "ts": 1796001053.573
+  },
+  {
+    "seq": 78,
+    "case_id": "0123b2b5c82e42618fee2cb8dbf9d557",
+    "image_ref": "id_scan_0039.jpg",
+    "outcome": "hang",
+    "ts": 1796001053.779
+  },
+  {
+    "seq": 79,
+    "case_id": "28a4882fd415472e945f7213ea680760",
+    "image_ref": "id_scan_0041.jpg",
+    "outcome": "hang",
+    "ts": 1796001053.975
+  },
+  {
+    "seq": 80,
+    "case_id": "bfeb10b1f44b4c7db3882c14fa2af4a5",
+    "image_ref": "id_scan_0042.jpg",
+    "outcome": "hang",
+    "ts": 1796001054.188
+  },
+  {
+    "seq": 81,
+    "case_id": "95723ee9e54a4ebb84b78cb585c0a19b",
+    "image_ref": "id_scan_0043.jpg",
+    "outcome": "hang",
+    "ts": 1796001054.393
+  },
+  {
+    "seq": 82,
+    "case_id": "52c0fdfc9af244f49cfbf16df94c8778",
+    "image_ref": "id_badscan_0044.jpg",
+    "outcome": "unreadable",
+    "ts": 1796001054.588
+  },
+  {
+    "seq": 83,
+    "case_id": "656cb8d584f044ffa91f1f14f8aba58f",
+    "image_ref": "id_scan_0045.jpg",
+    "outcome": "hang",
+    "ts": 1796001054.684
+  },
+  {
+    "seq": 84,
+    "case_id": "6d795db3a0744593bf3e9927b64de51a",
+    "image_ref": "id_scan_0046.jpg",
+    "outcome": "hang",
+    "ts": 1796001054.889
+  },
+  {
+    "seq": 85,
+    "case_id": "2376410a7c1048738524c07e172ae11a",
+    "image_ref": "id_scan_0048.jpg",
+    "outcome": "hang",
+    "ts": 1796001055.092
+  },
+  {
+    "seq": 86,
+    "case_id": "570998e5073b4167b9f645f74c58a258",
+    "image_ref": "id_scan_0049.jpg",
+    "outcome": "hang",
+    "ts": 1796001055.307
+  },
+  {
+    "seq": 87,
+    "case_id": "92acae1f2c3a4742921bd2da068d5071",
+    "image_ref": "id_scan_0050.jpg",
+    "outcome": "hang",
+    "ts": 1796001055.511
+  }
+]

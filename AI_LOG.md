@@ -59,3 +59,10 @@
 - OpenAI Codex implemented fault-first regressions, SQLite transient classification, scoped threaded DB calls, cancellation/shutdown draining and worker health/admission supervision. No schema, dependency or export-identity changes.
 - One fresh gpt-6.2-astra review reproduced two cancellation/shutdown gaps. A single fix pass first reproduced four failures, then added application-owned operation tracking and cancellation visibility compatible with Python3.10 syntax. Existing recovery semantics remained tested; no second independent review was claimed.
 - Final verification:18 new reliability tests,184 total on Windows and Linux, real native crash recovery on both platforms, Compose smoke/backup/restore and nine combined independent-source gates. Operator repair/restart is explicit for permanent faults; hosted CI/publication remains pending.
+
+
+## Interaction 8: Implement the first four business/delivery improvements
+
+- User prompt: “帮我做好你说的前四个”. OpenAI Codex implemented staff authentication, stable-ID dual review, transactional audit history, explicit v1 snapshot migration/final cutover capture, documentation progress and enhanced CI. Local credentials are random, ignored and never printed.
+- One completed read-only gpt-6.2-astra report identified cutover data loss, invalid CI context, masked pipeline failure, proxy credential forwarding, SQLite replacement and sensitive audit text. Cleanup was regraded Important. A single failure-first fix pass plus full242 tests on three environments and real process/Compose checks verified the fixes. An interrupted fallback reviewer was stopped without a report; no second independent review is claimed.
+- The author corrected a Windows test's live-file deletion race, documented prototype/privacy limits, assembled final evidence and preserved the feature branch. No public fork/push, hosted CI success, candidate understanding or email submission is inferred from this work.

@@ -1,0 +1,25 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________________ test_failed_authentication_does_not_log_token ________________
+
+secured = (<fastapi.applications.FastAPI object at 0x00000200A74CFED0>, <httpx.AsyncClient object at 0x00000200A762B250>)
+caplog = <_pytest.logging.LogCaptureFixture object at 0x00000200A7627770>
+
+    async def test_failed_authentication_does_not_log_token(secured, caplog):
+        app, client = secured
+        secret = "untrusted-token-must-not-appear-in-logs"
+        with caplog.at_level("WARNING"):
+            result = await client.get("/api/batches/unknown", headers={"Authorization": "Bearer " + secret, "X-Request-ID": secret})
+        assert result.status_code == 401
+>       assert secret not in caplog.text
+E       assert 'untrusted-t...pear-in-logs' not in 'WARNING  uv...atch_id}"}\n'
+E         
+E         'untrusted-token-must-not-appear-in-logs' is contained here:
+E           est_id": "untrusted-token-must-not-appear-in-logs", "route": "/api/batches/{batch_id}"}
+
+q1_api\tests\test_staff_auth.py:50: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  uvicorn.error:auth.py:28 {"event": "staff_auth_denied", "request_id": "untrusted-token-must-not-appear-in-logs", "route": "/api/batches/{batch_id}"}
+=========================== short test summary info ===========================
+FAILED q1_api\tests\test_staff_auth.py::test_failed_authentication_does_not_log_token
+1 failed in 0.90s

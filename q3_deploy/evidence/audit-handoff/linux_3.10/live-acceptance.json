@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "name": "clean_real_ocr_run",
+      "passed": true,
+      "details": {
+        "response_seconds": 0.055430594002245925,
+        "progress": {
+          "batch_id": "0bc0508cbcf044a0b8c3cd6b2a2d032b",
+          "input_rows": 50,
+          "accepted": 43,
+          "rejected": 7,
+          "errors": [
+            {
+              "line": 6,
+              "case_ref": "APPL-2026-0005",
+              "field": "dob",
+              "reason": "Use a valid date in YYYY-MM-DD format"
+            },
+            {
+              "line": 13,
+              "case_ref": "APPL-2026-0012",
+              "field": "applicant_name",
+              "reason": "A value is required"
+            },
+            {
+              "line": 18,
+              "case_ref": "APPL-2026-0007",
+              "field": "case_ref",
+              "reason": "Duplicate case_ref in this batch"
+            },
+            {
+              "line": 19,
+              "case_ref": "APPL-2026-0018",
+              "field": "dob",
+              "reason": "Use a valid date in YYYY-MM-DD format"
+            },
+            {
+              "line": 28,
+              "case_ref": "APPL-2026-0027",
+              "field": "dob",
+              "reason": "Use a valid date in YYYY-MM-DD format"
+            },
+            {
+              "line": 41,
+              "case_ref": "APPL-2026-0040",
+              "field": "applicant_name",
+              "reason": "A value is required"
+            },
+            {
+              "line": 48,
+              "case_ref": "APPL-2026-0031",
+              "field": "case_ref",
+              "reason": "Duplicate case_ref in this batch"
+            }
+          ],
+          "status_counts": {
+            "pending": 43,
+            "ocr_done": 0,
+            "ocr_failed": 0,
+            "stage1_approved": 0,
+            "stage1_rejected": 0,
+            "stage2_approved": 0,
+            "stage2_rejected": 0,
+            "exported": 0
+          },
+          "total_cases": 43
+        }
+      }
+    },
+    {
+      "name": "real_worker_interruption_and_recovery",
+      "passed": true,
+      "details": {
+        "interrupted_pending": 43
+      }
+    },
+    {
+      "name": "both_review_stages_and_rejection_boundaries",
+      "passed": true,
+      "details": {
+        "approved": 36,
+        "invalid_409_cases": 6,
+        "authenticated_review_events": 75
+      }
+    },
+    {
+      "name": "lost_response_plus_app_restart_keeps_export_identity",
+      "passed": true,
+      "details": {
+        "export_id": "c082ab5efccb45db9c5f462664817a6c",
+        "batch_id": "0720ec651f5a4824bce9b586b2c6fce5",
+        "file_name": "EXPORT-c082ab5efccb45db9c5f462664817a6c.csv",
+        "sha256": "23e9caa5f8a814608857dcbe6ba3a9043abd630fd0c621deabfaa849575b002a",
+        "idempotency_key": "EXPORT-c082ab5efccb45db9c5f462664817a6c.csv",
+        "case_count": 36,
+        "delivery_status": "delivered",
+        "receipt": {
+          "delivery_id": "DLV-0001",
+          "idempotency_key": "EXPORT-c082ab5efccb45db9c5f462664817a6c.csv",
+          "file_name": "EXPORT-c082ab5efccb45db9c5f462664817a6c.csv",
+          "sha256": "23e9caa5f8a814608857dcbe6ba3a9043abd630fd0c621deabfaa849575b002a",
+          "ingested_at": 1796001075,
+          "attempts": 2,
+          "deduplicated": true
+        },
+        "failure_reason": null,
+        "attempts": 1
+      }
+    },
+    {
+      "name": "second_export_excludes_exported_cases",
+      "passed": true,
+      "details": {
+        "created": false,
+        "export_id": null,
+        "case_count": 0
+      }
+    }
+  ],
+  "configuration": {
+    "OCR_URL": "http://127.0.0.1:57493/ocr/parse",
+    "ONBOARDING_URL": "http://127.0.0.1:60729/ingest",
+    "OCR_CONNECT_TIMEOUT": "1",
+    "OCR_READ_TIMEOUT": "0.5",
+    "OCR_MAX_ATTEMPTS": "3",
+    "OCR_BACKOFF": "0.05",
+    "ONBOARDING_CONNECT_TIMEOUT": "1",
+    "ONBOARDING_READ_TIMEOUT": "3",
+    "ONBOARDING_MAX_ATTEMPTS": "3",
+    "ONBOARDING_BACKOFF": "0.05",
+    "SEED_SAMPLE": "0",
+    "ocr_mock": {
+      "fail": 0,
+      "hang": 1,
+      "delay_seconds": 0.1
+    },
+    "onboarding_mock": {
+      "fail": 0,
+      "lost": 1,
+      "delay_seconds": 10
+    }
+  },
+  "passed": true,
+  "crash_method": "SIGKILL",
+  "cross_source_checks": 8,
+  "owned_processes_exited": true
+}

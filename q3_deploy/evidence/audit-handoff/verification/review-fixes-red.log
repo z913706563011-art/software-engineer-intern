@@ -1,0 +1,173 @@
+..........FFFFFF...F..........                                           [100%]
+================================== FAILURES ===================================
+__ test_sqlite_conflict_replacement_cannot_displace_an_audit_event[event_id] __
+
+case_api = (<fastapi.applications.FastAPI object at 0x0000026286598690>, <httpx.AsyncClient object at 0x00000262865CC590>, 'c50c7e4bb973419c9531c6bfc802c456')
+collision = 'event_id'
+
+    @pytest.mark.parametrize("collision", ["event_id", "case_stage"])
+    async def test_sqlite_conflict_replacement_cannot_displace_an_audit_event(case_api, collision):
+        app, client, case_id = case_api
+        assert (await review(client, case_id, 1)).status_code == 200
+        original = (await history(client, case_id))["items"][0]
+        replacement = dict(original, actor_id="forged")
+        if collision == "event_id":
+            replacement["stage"] = 2
+        else:
+            replacement["event_id"] = "new-event-same-case-and-stage"
+>       with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IntegrityError
+
+q1_api\tests\test_review_audit.py:137: Failed
+_ test_sqlite_conflict_replacement_cannot_displace_an_audit_event[case_stage] _
+
+case_api = (<fastapi.applications.FastAPI object at 0x000002628659A710>, <httpx.AsyncClient object at 0x00000262866653D0>, '6523ec9d456149dbb3fc229969dd66e9')
+collision = 'case_stage'
+
+    @pytest.mark.parametrize("collision", ["event_id", "case_stage"])
+    async def test_sqlite_conflict_replacement_cannot_displace_an_audit_event(case_api, collision):
+        app, client, case_id = case_api
+        assert (await review(client, case_id, 1)).status_code == 200
+        original = (await history(client, case_id))["items"][0]
+        replacement = dict(original, actor_id="forged")
+        if collision == "event_id":
+            replacement["stage"] = 2
+        else:
+            replacement["event_id"] = "new-event-same-case-and-stage"
+>       with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IntegrityError
+
+q1_api\tests\test_review_audit.py:137: Failed
+_ test_sensitive_review_text_is_rejected_without_state_or_audit_change[reason] _
+
+case_api = (<fastapi.applications.FastAPI object at 0x0000026286690B90>, <httpx.AsyncClient object at 0x0000026286680DD0>, '065a1c1387e747b38fe3a4d0649cde27')
+placement = 'reason'
+
+    @pytest.mark.parametrize("placement", ["reason", "request_id", "copied_ocr_reason", "current_token"])
+    async def test_sensitive_review_text_is_rejected_without_state_or_audit_change(case_api, placement):
+        app, client, case_id = case_api
+        note = "Name mismatch; copied CSV row: R,Test,TEST-ID-1,1990-01-01,2020-01-01,image.jpg"
+        request_headers = {**headers(), "X-Request-ID": "privacy-probe"}
+        if placement == "request_id":
+            note = "Name mismatch"
+            request_headers["X-Request-ID"] = "copied-TEST-ID-1"
+        elif placement == "copied_ocr_reason":
+            with transaction(app.state.db_path, write=True) as connection:
+                connection.execute("UPDATE cases SET ocr_fields=?", (json.dumps({"id_number": "TEST-ID-OCR-123"}),))
+            note = "OCR mismatch TEST-ID-OCR-123"
+        elif placement == "current_token":
+            note = "Copied authorization: " + TOKENS["officer"]
+        response = await client.post(f"/api/cases/{case_id}/review", json={"stage": 1, "decision": "reject", "reason": note}, headers=request_headers)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+q1_api\tests\test_review_audit.py:159: AssertionError
+_ test_sensitive_review_text_is_rejected_without_state_or_audit_change[request_id] _
+
+case_api = (<fastapi.applications.FastAPI object at 0x0000026286692E90>, <httpx.AsyncClient object at 0x0000026286728890>, '07d0af1d00d1419bac469332efece2bc')
+placement = 'request_id'
+
+    @pytest.mark.parametrize("placement", ["reason", "request_id", "copied_ocr_reason", "current_token"])
+    async def test_sensitive_review_text_is_rejected_without_state_or_audit_change(case_api, placement):
+        app, client, case_id = case_api
+        note = "Name mismatch; copied CSV row: R,Test,TEST-ID-1,1990-01-01,2020-01-01,image.jpg"
+        request_headers = {**headers(), "X-Request-ID": "privacy-probe"}
+        if placement == "request_id":
+            note = "Name mismatch"
+            request_headers["X-Request-ID"] = "copied-TEST-ID-1"
+        elif placement == "copied_ocr_reason":
+            with transaction(app.state.db_path, write=True) as connection:
+                connection.execute("UPDATE cases SET ocr_fields=?", (json.dumps({"id_number": "TEST-ID-OCR-123"}),))
+            note = "OCR mismatch TEST-ID-OCR-123"
+        elif placement == "current_token":
+            note = "Copied authorization: " + TOKENS["officer"]
+        response = await client.post(f"/api/cases/{case_id}/review", json={"stage": 1, "decision": "reject", "reason": note}, headers=request_headers)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+q1_api\tests\test_review_audit.py:159: AssertionError
+_ test_sensitive_review_text_is_rejected_without_state_or_audit_change[copied_ocr_reason] _
+
+case_api = (<fastapi.applications.FastAPI object at 0x0000026286720CD0>, <httpx.AsyncClient object at 0x000002628672BD10>, 'acd21cd92ba5494cb27e98759788cbbf')
+placement = 'copied_ocr_reason'
+
+    @pytest.mark.parametrize("placement", ["reason", "request_id", "copied_ocr_reason", "current_token"])
+    async def test_sensitive_review_text_is_rejected_without_state_or_audit_change(case_api, placement):
+        app, client, case_id = case_api
+        note = "Name mismatch; copied CSV row: R,Test,TEST-ID-1,1990-01-01,2020-01-01,image.jpg"
+        request_headers = {**headers(), "X-Request-ID": "privacy-probe"}
+        if placement == "request_id":
+            note = "Name mismatch"
+            request_headers["X-Request-ID"] = "copied-TEST-ID-1"
+        elif placement == "copied_ocr_reason":
+            with transaction(app.state.db_path, write=True) as connection:
+                connection.execute("UPDATE cases SET ocr_fields=?", (json.dumps({"id_number": "TEST-ID-OCR-123"}),))
+            note = "OCR mismatch TEST-ID-OCR-123"
+        elif placement == "current_token":
+            note = "Copied authorization: " + TOKENS["officer"]
+        response = await client.post(f"/api/cases/{case_id}/review", json={"stage": 1, "decision": "reject", "reason": note}, headers=request_headers)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+q1_api\tests\test_review_audit.py:159: AssertionError
+_ test_sensitive_review_text_is_rejected_without_state_or_audit_change[current_token] _
+
+case_api = (<fastapi.applications.FastAPI object at 0x0000026286722AD0>, <httpx.AsyncClient object at 0x000002628679C710>, '7e84afdfd31d483b8e037fc4372b3d2d')
+placement = 'current_token'
+
+    @pytest.mark.parametrize("placement", ["reason", "request_id", "copied_ocr_reason", "current_token"])
+    async def test_sensitive_review_text_is_rejected_without_state_or_audit_change(case_api, placement):
+        app, client, case_id = case_api
+        note = "Name mismatch; copied CSV row: R,Test,TEST-ID-1,1990-01-01,2020-01-01,image.jpg"
+        request_headers = {**headers(), "X-Request-ID": "privacy-probe"}
+        if placement == "request_id":
+            note = "Name mismatch"
+            request_headers["X-Request-ID"] = "copied-TEST-ID-1"
+        elif placement == "copied_ocr_reason":
+            with transaction(app.state.db_path, write=True) as connection:
+                connection.execute("UPDATE cases SET ocr_fields=?", (json.dumps({"id_number": "TEST-ID-OCR-123"}),))
+            note = "OCR mismatch TEST-ID-OCR-123"
+        elif placement == "current_token":
+            note = "Copied authorization: " + TOKENS["officer"]
+        response = await client.post(f"/api/cases/{case_id}/review", json={"stage": 1, "decision": "reject", "reason": note}, headers=request_headers)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+q1_api\tests\test_review_audit.py:159: AssertionError
+_ test_final_offline_capture_preserves_writes_since_an_earlier_online_backup __
+
+tmp_path = WindowsPath('C:/Users/hildalynn/AppData/Local/Temp/pytest-of-hildalynn/pytest-69/test_final_offline_capture_pre0')
+
+    def test_final_offline_capture_preserves_writes_since_an_earlier_online_backup(tmp_path):
+        script = ROOT / "q3_deploy/scripts/migrate_db.py"
+        spec = importlib.util.spec_from_file_location("cutover_under_test", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        source, earlier, final, upgraded = (tmp_path / name for name in ("live.db", "earlier.db", "final.db", "v2.db"))
+        legacy(source)
+        with closing(sqlite3.connect(source)) as live, closing(sqlite3.connect(earlier)) as saved:
+            live.backup(saved)
+        with closing(sqlite3.connect(source)) as live, live:
+            live.execute("INSERT INTO metadata VALUES('last_committed_receipt','must-survive')")
+        capture = getattr(module, "capture_legacy_snapshot", None)
+>       assert callable(capture), "Upgrade must capture a final offline v1 snapshot after writers are stopped"
+E       AssertionError: Upgrade must capture a final offline v1 snapshot after writers are stopped
+E       assert False
+E        +  where False = callable(None)
+
+q1_api\tests\test_schema_migration.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED q1_api\tests\test_review_audit.py::test_sqlite_conflict_replacement_cannot_displace_an_audit_event[event_id]
+FAILED q1_api\tests\test_review_audit.py::test_sqlite_conflict_replacement_cannot_displace_an_audit_event[case_stage]
+FAILED q1_api\tests\test_review_audit.py::test_sensitive_review_text_is_rejected_without_state_or_audit_change[reason]
+FAILED q1_api\tests\test_review_audit.py::test_sensitive_review_text_is_rejected_without_state_or_audit_change[request_id]
+FAILED q1_api\tests\test_review_audit.py::test_sensitive_review_text_is_rejected_without_state_or_audit_change[copied_ocr_reason]
+FAILED q1_api\tests\test_review_audit.py::test_sensitive_review_text_is_rejected_without_state_or_audit_change[current_token]
+FAILED q1_api\tests\test_schema_migration.py::test_final_offline_capture_preserves_writes_since_an_earlier_online_backup
+7 failed, 23 passed in 6.25s

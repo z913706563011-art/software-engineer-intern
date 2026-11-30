@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "main_exit": 0,
+  "cleanup_exit": 0,
+  "existing_containers_preserved": true,
+  "remaining_owned_containers": [],
+  "remaining_owned_volumes": []
+}

@@ -1,0 +1,16 @@
+{
+  "public_probes": 200,
+  "unauthenticated_business": 401,
+  "nginx_body_limit": 413,
+  "authenticated_smoke": true,
+  "audit_retained_after_restart": true,
+  "backup_count": 7,
+  "invalid_restore_unchanged": true,
+  "valid_restore_identical": true,
+  "migration_source_unchanged": true,
+  "migration_no_overwrite": true,
+  "final_commit_captured": true,
+  "independent_rollback_copy": true,
+  "legacy_history_not_invented": true,
+  "legacy_second_review": 409
+}

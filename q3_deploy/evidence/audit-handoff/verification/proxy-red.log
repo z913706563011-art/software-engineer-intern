@@ -1,0 +1,8 @@
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+Digest: sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+Status: Downloaded newer image for python:3.13-slim
+{"api_authorization_forwarded": true, "ocr_authorization_removed": false}
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+AssertionError: Staff credentials crossed the OCR proxy boundary

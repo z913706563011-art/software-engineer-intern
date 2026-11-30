@@ -1,0 +1,1988 @@
+{
+  "import_result": {
+    "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+    "input_rows": 50,
+    "accepted": 43,
+    "rejected": 7,
+    "errors": [
+      {
+        "line": 6,
+        "case_ref": "APPL-2026-0005",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 13,
+        "case_ref": "APPL-2026-0012",
+        "field": "applicant_name",
+        "reason": "A value is required"
+      },
+      {
+        "line": 18,
+        "case_ref": "APPL-2026-0007",
+        "field": "case_ref",
+        "reason": "Duplicate case_ref in this batch"
+      },
+      {
+        "line": 19,
+        "case_ref": "APPL-2026-0018",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 28,
+        "case_ref": "APPL-2026-0027",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 41,
+        "case_ref": "APPL-2026-0040",
+        "field": "applicant_name",
+        "reason": "A value is required"
+      },
+      {
+        "line": 48,
+        "case_ref": "APPL-2026-0031",
+        "field": "case_ref",
+        "reason": "Duplicate case_ref in this batch"
+      }
+    ]
+  },
+  "api_batch": {
+    "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+    "input_rows": 50,
+    "accepted": 43,
+    "rejected": 7,
+    "errors": [
+      {
+        "line": 6,
+        "case_ref": "APPL-2026-0005",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 13,
+        "case_ref": "APPL-2026-0012",
+        "field": "applicant_name",
+        "reason": "A value is required"
+      },
+      {
+        "line": 18,
+        "case_ref": "APPL-2026-0007",
+        "field": "case_ref",
+        "reason": "Duplicate case_ref in this batch"
+      },
+      {
+        "line": 19,
+        "case_ref": "APPL-2026-0018",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 28,
+        "case_ref": "APPL-2026-0027",
+        "field": "dob",
+        "reason": "Use a valid date in YYYY-MM-DD format"
+      },
+      {
+        "line": 41,
+        "case_ref": "APPL-2026-0040",
+        "field": "applicant_name",
+        "reason": "A value is required"
+      },
+      {
+        "line": 48,
+        "case_ref": "APPL-2026-0031",
+        "field": "case_ref",
+        "reason": "Duplicate case_ref in this batch"
+      }
+    ],
+    "status_counts": {
+      "pending": 0,
+      "ocr_done": 0,
+      "ocr_failed": 5,
+      "stage1_approved": 0,
+      "stage1_rejected": 1,
+      "stage2_approved": 0,
+      "stage2_rejected": 1,
+      "exported": 36
+    },
+    "total_cases": 43
+  },
+  "db_cases": [
+    {
+      "case_id": "62befdb23f864a6f8706c54fd955faab",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 2,
+      "case_ref": "APPL-2026-0001",
+      "applicant_name": "Test Applicant 001",
+      "id_number": "TEST-ID-000001",
+      "dob": "1961-02-02",
+      "issue_date": "2021-02-02",
+      "image_ref": "id_scan_0001.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-830454",
+        "full_name": "Test Applicant 0454",
+        "dob": "1969-11-19",
+        "issue_date": "2020-06-06",
+        "confidence": 0.94
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "204ec262a306447cb63e07b85f1f661d",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 3,
+      "case_ref": "APPL-2026-0002",
+      "applicant_name": "Test Applicant 002",
+      "id_number": "TEST-ID-000002",
+      "dob": "1962-03-03",
+      "issue_date": "2022-03-03",
+      "image_ref": "id_scan_0002.jpg",
+      "status": "stage1_rejected",
+      "ocr_fields": {
+        "id_number": "TEST-ID-776170",
+        "full_name": "Test Applicant 6170",
+        "dob": "1955-10-12",
+        "issue_date": "2017-10-20",
+        "confidence": 0.9
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "2840a80e4d23444181b3ec08fdb884b8",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 4,
+      "case_ref": "APPL-2026-0003",
+      "applicant_name": "Test Applicant 003",
+      "id_number": "TEST-ID-000003",
+      "dob": "1963-04-04",
+      "issue_date": "2023-04-04",
+      "image_ref": "id_scan_0003.jpg",
+      "status": "stage2_rejected",
+      "ocr_fields": {
+        "id_number": "TEST-ID-225059",
+        "full_name": "Test Applicant 5059",
+        "dob": "1959-09-02",
+        "issue_date": "2024-02-05",
+        "confidence": 0.99
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "7049ae91450049b190bd161ac42a57db",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 5,
+      "case_ref": "APPL-2026-0004",
+      "applicant_name": "Test Applicant 004",
+      "id_number": "TEST-ID-000004",
+      "dob": "1964-05-05",
+      "issue_date": "2024-05-05",
+      "image_ref": "id_scan_0004.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-755606",
+        "full_name": "Test Applicant 5606",
+        "dob": "1956-10-02",
+        "issue_date": "2024-12-25",
+        "confidence": 0.86
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "92d7792b62634341abf34e671e526c16",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 7,
+      "case_ref": "APPL-2026-0006",
+      "applicant_name": "Test Applicant 006",
+      "id_number": "TEST-ID-000006",
+      "dob": "1966-07-07",
+      "issue_date": "2020-07-07",
+      "image_ref": "id_scan_0006.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-145515",
+        "full_name": "Test Applicant 5515",
+        "dob": "1975-10-09",
+        "issue_date": "2024-10-21",
+        "confidence": 0.95
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "43a3d7633bff4a1c98f80c65a96fe95f",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 8,
+      "case_ref": "APPL-2026-0007",
+      "applicant_name": "Test Applicant 007",
+      "id_number": "TEST-ID-000007",
+      "dob": "1967-08-08",
+      "issue_date": "2021-08-08",
+      "image_ref": "id_scan_0007.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-737121",
+        "full_name": "Test Applicant 7121",
+        "dob": "1966-09-09",
+        "issue_date": "2020-09-09",
+        "confidence": 0.81
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "2eb36f428924423cae1ef04099fa69ad",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 9,
+      "case_ref": "APPL-2026-0008",
+      "applicant_name": "Test Applicant 008",
+      "id_number": "TEST-ID-000008",
+      "dob": "1968-09-09",
+      "issue_date": "2022-09-09",
+      "image_ref": "id_scan_0008.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-702482",
+        "full_name": "Test Applicant 2482",
+        "dob": "1977-12-01",
+        "issue_date": "2018-11-10",
+        "confidence": 0.82
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ae501c3ea7a54de4b3993b81e09116d1",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 10,
+      "case_ref": "APPL-2026-0009",
+      "applicant_name": "Test Applicant 009",
+      "id_number": "TEST-ID-000009",
+      "dob": "1969-10-10",
+      "issue_date": "2023-10-10",
+      "image_ref": "id_badscan_0009.jpg",
+      "status": "ocr_failed",
+      "ocr_fields": null,
+      "ocr_failure_reason": "cannot read identity-card fields from 'id_badscan_0009.jpg' (scan quality)"
+    },
+    {
+      "case_id": "147818d1e1c8478f84c268c166fc0462",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 11,
+      "case_ref": "APPL-2026-0010",
+      "applicant_name": "Test Applicant 010",
+      "id_number": "TEST-ID-000010",
+      "dob": "1970-11-11",
+      "issue_date": "2024-11-11",
+      "image_ref": "id_scan_0010.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-227483",
+        "full_name": "Test Applicant 7483",
+        "dob": "1998-08-13",
+        "issue_date": "2025-11-21",
+        "confidence": 0.83
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "50105b23061944caadd1a8c9c21ad725",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 12,
+      "case_ref": "APPL-2026-0011",
+      "applicant_name": "Test Applicant 011",
+      "id_number": "TEST-ID-000011",
+      "dob": "1971-12-12",
+      "issue_date": "2025-12-12",
+      "image_ref": "id_scan_0011.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-680675",
+        "full_name": "Test Applicant 0675",
+        "dob": "1995-12-24",
+        "issue_date": "2023-06-25",
+        "confidence": 0.95
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "499450d9d322443bb5337a76f7409c82",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 14,
+      "case_ref": "APPL-2026-0013",
+      "applicant_name": "Test Applicant 013",
+      "id_number": "TEST-ID-000013",
+      "dob": "1973-02-14",
+      "issue_date": "2021-02-14",
+      "image_ref": "id_scan_0013.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-521539",
+        "full_name": "Test Applicant 1539",
+        "dob": "1979-05-14",
+        "issue_date": "2019-08-26",
+        "confidence": 0.99
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "352bc991117841109e5146a643cd4a08",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 15,
+      "case_ref": "APPL-2026-0014",
+      "applicant_name": "Test Applicant 014",
+      "id_number": "TEST-ID-000014",
+      "dob": "1974-03-15",
+      "issue_date": "2022-03-15",
+      "image_ref": "id_scan_0014.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-111864",
+        "full_name": "Test Applicant 1864",
+        "dob": "1984-06-08",
+        "issue_date": "2025-08-03",
+        "confidence": 0.84
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "9edd3d161b284a0fa53bf8248dc4a6f7",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 16,
+      "case_ref": "APPL-2026-0015",
+      "applicant_name": "Test Applicant 015",
+      "id_number": "TEST-ID-000015",
+      "dob": "1975-04-16",
+      "issue_date": "2023-04-16",
+      "image_ref": "id_scan_0015.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-603457",
+        "full_name": "Test Applicant 3457",
+        "dob": "1997-09-07",
+        "issue_date": "2025-12-03",
+        "confidence": 0.97
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ed8856298da04a47bcb05cd6f77b0f4a",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 17,
+      "case_ref": "APPL-2026-0016",
+      "applicant_name": "Test Applicant 016",
+      "id_number": "TEST-ID-000016",
+      "dob": "1976-05-17",
+      "issue_date": "2024-05-17",
+      "image_ref": "id_badscan_0016.jpg",
+      "status": "ocr_failed",
+      "ocr_fields": null,
+      "ocr_failure_reason": "cannot read identity-card fields from 'id_badscan_0016.jpg' (scan quality)"
+    },
+    {
+      "case_id": "0ea72837f9af450ba9574b0f40e985fa",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 20,
+      "case_ref": "APPL-2026-0019",
+      "applicant_name": "Test Applicant 019",
+      "id_number": "TEST-ID-000019",
+      "dob": "1979-08-20",
+      "issue_date": "2021-08-20",
+      "image_ref": "id_scan_0019.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-432969",
+        "full_name": "Test Applicant 2969",
+        "dob": "1969-04-02",
+        "issue_date": "2017-06-19",
+        "confidence": 0.89
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "e3936366542a4daa88fb57e2276ba461",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 21,
+      "case_ref": "APPL-2026-0020",
+      "applicant_name": "Test Applicant 020",
+      "id_number": "TEST-ID-000020",
+      "dob": "1980-09-21",
+      "issue_date": "2022-09-21",
+      "image_ref": "id_scan_0020.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-185514",
+        "full_name": "Test Applicant 5514",
+        "dob": "1969-06-12",
+        "issue_date": "2016-02-11",
+        "confidence": 0.94
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "214b9991db9e4d95955763e79e2bf507",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 22,
+      "case_ref": "APPL-2026-0021",
+      "applicant_name": "Test Applicant 021",
+      "id_number": "TEST-ID-000021",
+      "dob": "1981-10-22",
+      "issue_date": "2023-10-22",
+      "image_ref": "id_scan_0021.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-494261",
+        "full_name": "Test Applicant 4261",
+        "dob": "1971-05-15",
+        "issue_date": "2021-01-03",
+        "confidence": 0.81
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "b813c9a030764ff3b6145bafaff19a4b",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 23,
+      "case_ref": "APPL-2026-0022",
+      "applicant_name": "Test Applicant 022",
+      "id_number": "TEST-ID-000022",
+      "dob": "1982-11-23",
+      "issue_date": "2024-11-23",
+      "image_ref": "id_scan_0022.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-276929",
+        "full_name": "Test Applicant 6929",
+        "dob": "1989-02-02",
+        "issue_date": "2019-10-14",
+        "confidence": 0.89
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "a702953192fe47e582b5db80d7560f24",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 24,
+      "case_ref": "APPL-2026-0023",
+      "applicant_name": "Test Applicant 023",
+      "id_number": "TEST-ID-000023",
+      "dob": "1983-12-24",
+      "issue_date": "2025-12-24",
+      "image_ref": "id_scan_0023.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-347166",
+        "full_name": "Test Applicant 7166",
+        "dob": "1981-06-20",
+        "issue_date": "2019-03-15",
+        "confidence": 0.86
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "f3b1cc6a930e4fa783fda72625ecce6a",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 25,
+      "case_ref": "APPL-2026-0024",
+      "applicant_name": "Test Applicant 024",
+      "id_number": "TEST-ID-000024",
+      "dob": "1984-01-25",
+      "issue_date": "2020-01-25",
+      "image_ref": "id_badscan_0024.jpg",
+      "status": "ocr_failed",
+      "ocr_fields": null,
+      "ocr_failure_reason": "cannot read identity-card fields from 'id_badscan_0024.jpg' (scan quality)"
+    },
+    {
+      "case_id": "e4142088f24f49f5bf764d72c51c1e72",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 26,
+      "case_ref": "APPL-2026-0025",
+      "applicant_name": "Test Applicant 025",
+      "id_number": "TEST-ID-000025",
+      "dob": "1985-02-26",
+      "issue_date": "2021-02-26",
+      "image_ref": "id_scan_0025.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-208784",
+        "full_name": "Test Applicant 8784",
+        "dob": "1974-11-09",
+        "issue_date": "2021-10-04",
+        "confidence": 0.84
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "a0cad1f35ca2449d8026666de8a3765c",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 27,
+      "case_ref": "APPL-2026-0026",
+      "applicant_name": "Test Applicant 026",
+      "id_number": "TEST-ID-000026",
+      "dob": "1986-03-27",
+      "issue_date": "2022-03-27",
+      "image_ref": "id_scan_0026.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-159667",
+        "full_name": "Test Applicant 9667",
+        "dob": "1997-10-17",
+        "issue_date": "2022-09-24",
+        "confidence": 0.87
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ff53174cfe5249b2ab128ffc4231d667",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 29,
+      "case_ref": "APPL-2026-0028",
+      "applicant_name": "Test Applicant 028",
+      "id_number": "TEST-ID-000028",
+      "dob": "1988-05-01",
+      "issue_date": "2024-05-01",
+      "image_ref": "id_scan_0028.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-638069",
+        "full_name": "Test Applicant 8069",
+        "dob": "1959-09-01",
+        "issue_date": "2017-06-16",
+        "confidence": 0.89
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "01d7025c636347f8b37fcbec03ec3ffd",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 30,
+      "case_ref": "APPL-2026-0029",
+      "applicant_name": "Test Applicant 029",
+      "id_number": "TEST-ID-000029",
+      "dob": "1989-06-02",
+      "issue_date": "2025-06-02",
+      "image_ref": "id_scan_0029.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-236932",
+        "full_name": "Test Applicant 6932",
+        "dob": "1997-06-12",
+        "issue_date": "2022-01-12",
+        "confidence": 0.92
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ea569063c1e44538b24608e1d5781ce1",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 31,
+      "case_ref": "APPL-2026-0030",
+      "applicant_name": "Test Applicant 030",
+      "id_number": "TEST-ID-000030",
+      "dob": "1990-07-03",
+      "issue_date": "2020-07-03",
+      "image_ref": "id_scan_0030.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-111168",
+        "full_name": "Test Applicant 1168",
+        "dob": "1963-04-20",
+        "issue_date": "2018-04-11",
+        "confidence": 0.88
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "78de2d1765f54702a8272b6c31a803ac",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 32,
+      "case_ref": "APPL-2026-0031",
+      "applicant_name": "Test Applicant 031",
+      "id_number": "TEST-ID-000031",
+      "dob": "1991-08-04",
+      "issue_date": "2021-08-04",
+      "image_ref": "id_scan_0031.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-343207",
+        "full_name": "Test Applicant 3207",
+        "dob": "1982-09-08",
+        "issue_date": "2020-07-20",
+        "confidence": 0.87
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "e08e183e17d142eeba56c91b7887bb8d",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 33,
+      "case_ref": "APPL-2026-0032",
+      "applicant_name": "Test Applicant 032",
+      "id_number": "TEST-ID-000032",
+      "dob": "1992-09-05",
+      "issue_date": "2022-09-05",
+      "image_ref": "id_scan_0032.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-459438",
+        "full_name": "Test Applicant 9438",
+        "dob": "1978-08-14",
+        "issue_date": "2021-09-20",
+        "confidence": 0.98
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "d707f96545124234af722e19d3f5c898",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 34,
+      "case_ref": "APPL-2026-0033",
+      "applicant_name": "Test Applicant 033",
+      "id_number": "TEST-ID-000033",
+      "dob": "1993-10-06",
+      "issue_date": "2023-10-06",
+      "image_ref": "id_scan_0033.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-350275",
+        "full_name": "Test Applicant 0275",
+        "dob": "1985-01-13",
+        "issue_date": "2019-05-19",
+        "confidence": 0.95
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "840eab42bab44c8f807a603d5022b74c",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 35,
+      "case_ref": "APPL-2026-0034",
+      "applicant_name": "Test Applicant 034",
+      "id_number": "TEST-ID-000034",
+      "dob": "1994-11-07",
+      "issue_date": "2024-11-07",
+      "image_ref": "id_scan_0034.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-613507",
+        "full_name": "Test Applicant 3507",
+        "dob": "1967-07-13",
+        "issue_date": "2022-11-01",
+        "confidence": 0.87
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "e8b7dd5153de4aee8df006a23b5db503",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 36,
+      "case_ref": "APPL-2026-0035",
+      "applicant_name": "Test Applicant 035",
+      "id_number": "TEST-ID-000035",
+      "dob": "1960-12-08",
+      "issue_date": "2025-12-08",
+      "image_ref": "id_scan_0035.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-196179",
+        "full_name": "Test Applicant 6179",
+        "dob": "1969-11-15",
+        "issue_date": "2025-04-08",
+        "confidence": 0.99
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "0b265925271a4c2bbbcc826c079441e7",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 37,
+      "case_ref": "APPL-2026-0036",
+      "applicant_name": "Test Applicant 036",
+      "id_number": "TEST-ID-000036",
+      "dob": "1961-01-09",
+      "issue_date": "2020-01-09",
+      "image_ref": "id_scan_0036.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-526186",
+        "full_name": "Test Applicant 6186",
+        "dob": "1991-09-07",
+        "issue_date": "2024-02-26",
+        "confidence": 0.86
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "5018a3e2a88c4f3cb6b15fa5d294806b",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 38,
+      "case_ref": "APPL-2026-0037",
+      "applicant_name": "Test Applicant 037",
+      "id_number": "TEST-ID-000037",
+      "dob": "1962-02-10",
+      "issue_date": "2021-02-10",
+      "image_ref": "id_badscan_0037.jpg",
+      "status": "ocr_failed",
+      "ocr_fields": null,
+      "ocr_failure_reason": "cannot read identity-card fields from 'id_badscan_0037.jpg' (scan quality)"
+    },
+    {
+      "case_id": "26e21f8f9569469284ed5ee7553ff6e8",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 39,
+      "case_ref": "APPL-2026-0038",
+      "applicant_name": "Test Applicant 038",
+      "id_number": "TEST-ID-000038",
+      "dob": "1963-03-11",
+      "issue_date": "2022-03-11",
+      "image_ref": "id_scan_0038.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-314238",
+        "full_name": "Test Applicant 4238",
+        "dob": "1993-07-07",
+        "issue_date": "2019-01-14",
+        "confidence": 0.98
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "f232ba76d5054e92bb6e63e1b8ab6dec",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 40,
+      "case_ref": "APPL-2026-0039",
+      "applicant_name": "Test Applicant 039",
+      "id_number": "TEST-ID-000039",
+      "dob": "1964-04-12",
+      "issue_date": "2023-04-12",
+      "image_ref": "id_scan_0039.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-510345",
+        "full_name": "Test Applicant 0345",
+        "dob": "1990-04-22",
+        "issue_date": "2022-04-14",
+        "confidence": 0.85
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "fcef1eedcbba43aeb39a5cc575e98f78",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 42,
+      "case_ref": "APPL-2026-0041",
+      "applicant_name": "Test Applicant 041",
+      "id_number": "TEST-ID-000041",
+      "dob": "1966-06-14",
+      "issue_date": "2025-06-14",
+      "image_ref": "id_scan_0041.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-263910",
+        "full_name": "Test Applicant 3910",
+        "dob": "1975-06-19",
+        "issue_date": "2018-04-03",
+        "confidence": 0.9
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "5443a9c705c2467f9fda6b3907076bfb",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 43,
+      "case_ref": "APPL-2026-0042",
+      "applicant_name": "Test Applicant 042",
+      "id_number": "TEST-ID-000042",
+      "dob": "1967-07-15",
+      "issue_date": "2020-07-15",
+      "image_ref": "id_scan_0042.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-599193",
+        "full_name": "Test Applicant 9193",
+        "dob": "1963-11-13",
+        "issue_date": "2024-08-03",
+        "confidence": 0.93
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "d6dc4e0dd8db42b08f9fa4966e21d5dd",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 44,
+      "case_ref": "APPL-2026-0043",
+      "applicant_name": "Test Applicant 043",
+      "id_number": "TEST-ID-000043",
+      "dob": "1968-08-16",
+      "issue_date": "2021-08-16",
+      "image_ref": "id_scan_0043.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-686132",
+        "full_name": "Test Applicant 6132",
+        "dob": "1962-01-04",
+        "issue_date": "2022-08-28",
+        "confidence": 0.92
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ca3b219679c1458ab6e1a84c23387137",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 45,
+      "case_ref": "APPL-2026-0044",
+      "applicant_name": "Test Applicant 044",
+      "id_number": "TEST-ID-000044",
+      "dob": "1969-09-17",
+      "issue_date": "2022-09-17",
+      "image_ref": "id_badscan_0044.jpg",
+      "status": "ocr_failed",
+      "ocr_fields": null,
+      "ocr_failure_reason": "cannot read identity-card fields from 'id_badscan_0044.jpg' (scan quality)"
+    },
+    {
+      "case_id": "86bc986c746d4395b9d8f5d1e529201f",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 46,
+      "case_ref": "APPL-2026-0045",
+      "applicant_name": "Test Applicant 045",
+      "id_number": "TEST-ID-000045",
+      "dob": "1970-10-18",
+      "issue_date": "2023-10-18",
+      "image_ref": "id_scan_0045.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-530481",
+        "full_name": "Test Applicant 0481",
+        "dob": "1966-01-19",
+        "issue_date": "2021-11-16",
+        "confidence": 0.81
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "e77e56bae3ca49f586d6ac4be574cdd1",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 47,
+      "case_ref": "APPL-2026-0046",
+      "applicant_name": "Test Applicant 046",
+      "id_number": "TEST-ID-000046",
+      "dob": "1971-11-19",
+      "issue_date": "2024-11-19",
+      "image_ref": "id_scan_0046.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-910827",
+        "full_name": "Test Applicant 0827",
+        "dob": "1972-07-27",
+        "issue_date": "2023-06-03",
+        "confidence": 0.87
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "ed502768e8c143a7ac6e7e1d17ee6cd9",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 49,
+      "case_ref": "APPL-2026-0048",
+      "applicant_name": "Test Applicant 048",
+      "id_number": "TEST-ID-000048",
+      "dob": "1973-01-21",
+      "issue_date": "2020-01-21",
+      "image_ref": "id_scan_0048.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-549255",
+        "full_name": "Test Applicant 9255",
+        "dob": "1975-02-18",
+        "issue_date": "2022-08-24",
+        "confidence": 0.95
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "b38ec17843624e4984ee69af24065a65",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 50,
+      "case_ref": "APPL-2026-0049",
+      "applicant_name": "Test Applicant 049",
+      "id_number": "TEST-ID-000049",
+      "dob": "1974-02-22",
+      "issue_date": "2021-02-22",
+      "image_ref": "id_scan_0049.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-275351",
+        "full_name": "Test Applicant 5351",
+        "dob": "1986-06-01",
+        "issue_date": "2017-11-22",
+        "confidence": 0.91
+      },
+      "ocr_failure_reason": null
+    },
+    {
+      "case_id": "86aaa89e3838411bbdf19d79f7227075",
+      "batch_id": "ecaed7e208a3452a9b55cbb34a73bd7d",
+      "source_line": 51,
+      "case_ref": "APPL-2026-0050",
+      "applicant_name": "Test Applicant 050",
+      "id_number": "TEST-ID-000050",
+      "dob": "1975-03-23",
+      "issue_date": "2022-03-23",
+      "image_ref": "id_scan_0050.jpg",
+      "status": "exported",
+      "ocr_fields": {
+        "id_number": "TEST-ID-331246",
+        "full_name": "Test Applicant 1246",
+        "dob": "1991-12-16",
+        "issue_date": "2024-11-20",
+        "confidence": 0.86
+      },
+      "ocr_failure_reason": null
+    }
+  ],
+  "invalid_reviews": [
+    {
+      "testcase": "pending_review",
+      "stage": 1,
+      "decision": "approve",
+      "before_status": "pending",
+      "status_code": 409,
+      "after_status": "pending"
+    },
+    {
+      "testcase": "failed_ocr_review",
+      "stage": 1,
+      "decision": "approve",
+      "before_status": "ocr_failed",
+      "status_code": 409,
+      "after_status": "ocr_failed"
+    },
+    {
+      "testcase": "skip_stage1",
+      "stage": 2,
+      "decision": "approve",
+      "before_status": "ocr_done",
+      "status_code": 409,
+      "after_status": "ocr_done"
+    },
+    {
+      "testcase": "repeat_stage1",
+      "stage": 1,
+      "decision": "approve",
+      "before_status": "stage1_approved",
+      "status_code": 409,
+      "after_status": "stage1_approved"
+    },
+    {
+      "testcase": "stage1_rejection_terminal",
+      "stage": 2,
+      "decision": "approve",
+      "before_status": "stage1_rejected",
+      "status_code": 409,
+      "after_status": "stage1_rejected"
+    },
+    {
+      "testcase": "stage2_rejection_terminal",
+      "stage": 2,
+      "decision": "approve",
+      "before_status": "stage2_rejected",
+      "status_code": 409,
+      "after_status": "stage2_rejected"
+    }
+  ],
+  "recovery": {
+    "clean": [
+      {
+        "case_ref": "APPL-2026-0001",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-830454",
+          "full_name": "Test Applicant 0454",
+          "dob": "1969-11-19",
+          "issue_date": "2020-06-06",
+          "confidence": 0.94
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0002",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-776170",
+          "full_name": "Test Applicant 6170",
+          "dob": "1955-10-12",
+          "issue_date": "2017-10-20",
+          "confidence": 0.9
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0003",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-225059",
+          "full_name": "Test Applicant 5059",
+          "dob": "1959-09-02",
+          "issue_date": "2024-02-05",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0004",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-755606",
+          "full_name": "Test Applicant 5606",
+          "dob": "1956-10-02",
+          "issue_date": "2024-12-25",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0006",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-145515",
+          "full_name": "Test Applicant 5515",
+          "dob": "1975-10-09",
+          "issue_date": "2024-10-21",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0007",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-737121",
+          "full_name": "Test Applicant 7121",
+          "dob": "1966-09-09",
+          "issue_date": "2020-09-09",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0008",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-702482",
+          "full_name": "Test Applicant 2482",
+          "dob": "1977-12-01",
+          "issue_date": "2018-11-10",
+          "confidence": 0.82
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0009",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0010",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-227483",
+          "full_name": "Test Applicant 7483",
+          "dob": "1998-08-13",
+          "issue_date": "2025-11-21",
+          "confidence": 0.83
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0011",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-680675",
+          "full_name": "Test Applicant 0675",
+          "dob": "1995-12-24",
+          "issue_date": "2023-06-25",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0013",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-521539",
+          "full_name": "Test Applicant 1539",
+          "dob": "1979-05-14",
+          "issue_date": "2019-08-26",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0014",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-111864",
+          "full_name": "Test Applicant 1864",
+          "dob": "1984-06-08",
+          "issue_date": "2025-08-03",
+          "confidence": 0.84
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0015",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-603457",
+          "full_name": "Test Applicant 3457",
+          "dob": "1997-09-07",
+          "issue_date": "2025-12-03",
+          "confidence": 0.97
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0016",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0019",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-432969",
+          "full_name": "Test Applicant 2969",
+          "dob": "1969-04-02",
+          "issue_date": "2017-06-19",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0020",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-185514",
+          "full_name": "Test Applicant 5514",
+          "dob": "1969-06-12",
+          "issue_date": "2016-02-11",
+          "confidence": 0.94
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0021",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-494261",
+          "full_name": "Test Applicant 4261",
+          "dob": "1971-05-15",
+          "issue_date": "2021-01-03",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0022",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-276929",
+          "full_name": "Test Applicant 6929",
+          "dob": "1989-02-02",
+          "issue_date": "2019-10-14",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0023",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-347166",
+          "full_name": "Test Applicant 7166",
+          "dob": "1981-06-20",
+          "issue_date": "2019-03-15",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0024",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0025",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-208784",
+          "full_name": "Test Applicant 8784",
+          "dob": "1974-11-09",
+          "issue_date": "2021-10-04",
+          "confidence": 0.84
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0026",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-159667",
+          "full_name": "Test Applicant 9667",
+          "dob": "1997-10-17",
+          "issue_date": "2022-09-24",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0028",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-638069",
+          "full_name": "Test Applicant 8069",
+          "dob": "1959-09-01",
+          "issue_date": "2017-06-16",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0029",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-236932",
+          "full_name": "Test Applicant 6932",
+          "dob": "1997-06-12",
+          "issue_date": "2022-01-12",
+          "confidence": 0.92
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0030",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-111168",
+          "full_name": "Test Applicant 1168",
+          "dob": "1963-04-20",
+          "issue_date": "2018-04-11",
+          "confidence": 0.88
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0031",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-343207",
+          "full_name": "Test Applicant 3207",
+          "dob": "1982-09-08",
+          "issue_date": "2020-07-20",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0032",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-459438",
+          "full_name": "Test Applicant 9438",
+          "dob": "1978-08-14",
+          "issue_date": "2021-09-20",
+          "confidence": 0.98
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0033",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-350275",
+          "full_name": "Test Applicant 0275",
+          "dob": "1985-01-13",
+          "issue_date": "2019-05-19",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0034",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-613507",
+          "full_name": "Test Applicant 3507",
+          "dob": "1967-07-13",
+          "issue_date": "2022-11-01",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0035",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-196179",
+          "full_name": "Test Applicant 6179",
+          "dob": "1969-11-15",
+          "issue_date": "2025-04-08",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0036",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-526186",
+          "full_name": "Test Applicant 6186",
+          "dob": "1991-09-07",
+          "issue_date": "2024-02-26",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0037",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0038",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-314238",
+          "full_name": "Test Applicant 4238",
+          "dob": "1993-07-07",
+          "issue_date": "2019-01-14",
+          "confidence": 0.98
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0039",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-510345",
+          "full_name": "Test Applicant 0345",
+          "dob": "1990-04-22",
+          "issue_date": "2022-04-14",
+          "confidence": 0.85
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0041",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-263910",
+          "full_name": "Test Applicant 3910",
+          "dob": "1975-06-19",
+          "issue_date": "2018-04-03",
+          "confidence": 0.9
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0042",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-599193",
+          "full_name": "Test Applicant 9193",
+          "dob": "1963-11-13",
+          "issue_date": "2024-08-03",
+          "confidence": 0.93
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0043",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-686132",
+          "full_name": "Test Applicant 6132",
+          "dob": "1962-01-04",
+          "issue_date": "2022-08-28",
+          "confidence": 0.92
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0044",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0045",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-530481",
+          "full_name": "Test Applicant 0481",
+          "dob": "1966-01-19",
+          "issue_date": "2021-11-16",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0046",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-910827",
+          "full_name": "Test Applicant 0827",
+          "dob": "1972-07-27",
+          "issue_date": "2023-06-03",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0048",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-549255",
+          "full_name": "Test Applicant 9255",
+          "dob": "1975-02-18",
+          "issue_date": "2022-08-24",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0049",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-275351",
+          "full_name": "Test Applicant 5351",
+          "dob": "1986-06-01",
+          "issue_date": "2017-11-22",
+          "confidence": 0.91
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0050",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-331246",
+          "full_name": "Test Applicant 1246",
+          "dob": "1991-12-16",
+          "issue_date": "2024-11-20",
+          "confidence": 0.86
+        }
+      }
+    ],
+    "recovered": [
+      {
+        "case_ref": "APPL-2026-0001",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-830454",
+          "full_name": "Test Applicant 0454",
+          "dob": "1969-11-19",
+          "issue_date": "2020-06-06",
+          "confidence": 0.94
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0002",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-776170",
+          "full_name": "Test Applicant 6170",
+          "dob": "1955-10-12",
+          "issue_date": "2017-10-20",
+          "confidence": 0.9
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0003",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-225059",
+          "full_name": "Test Applicant 5059",
+          "dob": "1959-09-02",
+          "issue_date": "2024-02-05",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0004",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-755606",
+          "full_name": "Test Applicant 5606",
+          "dob": "1956-10-02",
+          "issue_date": "2024-12-25",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0006",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-145515",
+          "full_name": "Test Applicant 5515",
+          "dob": "1975-10-09",
+          "issue_date": "2024-10-21",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0007",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-737121",
+          "full_name": "Test Applicant 7121",
+          "dob": "1966-09-09",
+          "issue_date": "2020-09-09",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0008",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-702482",
+          "full_name": "Test Applicant 2482",
+          "dob": "1977-12-01",
+          "issue_date": "2018-11-10",
+          "confidence": 0.82
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0009",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0010",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-227483",
+          "full_name": "Test Applicant 7483",
+          "dob": "1998-08-13",
+          "issue_date": "2025-11-21",
+          "confidence": 0.83
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0011",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-680675",
+          "full_name": "Test Applicant 0675",
+          "dob": "1995-12-24",
+          "issue_date": "2023-06-25",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0013",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-521539",
+          "full_name": "Test Applicant 1539",
+          "dob": "1979-05-14",
+          "issue_date": "2019-08-26",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0014",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-111864",
+          "full_name": "Test Applicant 1864",
+          "dob": "1984-06-08",
+          "issue_date": "2025-08-03",
+          "confidence": 0.84
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0015",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-603457",
+          "full_name": "Test Applicant 3457",
+          "dob": "1997-09-07",
+          "issue_date": "2025-12-03",
+          "confidence": 0.97
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0016",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0019",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-432969",
+          "full_name": "Test Applicant 2969",
+          "dob": "1969-04-02",
+          "issue_date": "2017-06-19",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0020",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-185514",
+          "full_name": "Test Applicant 5514",
+          "dob": "1969-06-12",
+          "issue_date": "2016-02-11",
+          "confidence": 0.94
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0021",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-494261",
+          "full_name": "Test Applicant 4261",
+          "dob": "1971-05-15",
+          "issue_date": "2021-01-03",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0022",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-276929",
+          "full_name": "Test Applicant 6929",
+          "dob": "1989-02-02",
+          "issue_date": "2019-10-14",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0023",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-347166",
+          "full_name": "Test Applicant 7166",
+          "dob": "1981-06-20",
+          "issue_date": "2019-03-15",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0024",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0025",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-208784",
+          "full_name": "Test Applicant 8784",
+          "dob": "1974-11-09",
+          "issue_date": "2021-10-04",
+          "confidence": 0.84
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0026",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-159667",
+          "full_name": "Test Applicant 9667",
+          "dob": "1997-10-17",
+          "issue_date": "2022-09-24",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0028",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-638069",
+          "full_name": "Test Applicant 8069",
+          "dob": "1959-09-01",
+          "issue_date": "2017-06-16",
+          "confidence": 0.89
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0029",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-236932",
+          "full_name": "Test Applicant 6932",
+          "dob": "1997-06-12",
+          "issue_date": "2022-01-12",
+          "confidence": 0.92
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0030",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-111168",
+          "full_name": "Test Applicant 1168",
+          "dob": "1963-04-20",
+          "issue_date": "2018-04-11",
+          "confidence": 0.88
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0031",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-343207",
+          "full_name": "Test Applicant 3207",
+          "dob": "1982-09-08",
+          "issue_date": "2020-07-20",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0032",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-459438",
+          "full_name": "Test Applicant 9438",
+          "dob": "1978-08-14",
+          "issue_date": "2021-09-20",
+          "confidence": 0.98
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0033",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-350275",
+          "full_name": "Test Applicant 0275",
+          "dob": "1985-01-13",
+          "issue_date": "2019-05-19",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0034",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-613507",
+          "full_name": "Test Applicant 3507",
+          "dob": "1967-07-13",
+          "issue_date": "2022-11-01",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0035",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-196179",
+          "full_name": "Test Applicant 6179",
+          "dob": "1969-11-15",
+          "issue_date": "2025-04-08",
+          "confidence": 0.99
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0036",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-526186",
+          "full_name": "Test Applicant 6186",
+          "dob": "1991-09-07",
+          "issue_date": "2024-02-26",
+          "confidence": 0.86
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0037",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0038",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-314238",
+          "full_name": "Test Applicant 4238",
+          "dob": "1993-07-07",
+          "issue_date": "2019-01-14",
+          "confidence": 0.98
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0039",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-510345",
+          "full_name": "Test Applicant 0345",
+          "dob": "1990-04-22",
+          "issue_date": "2022-04-14",
+          "confidence": 0.85
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0041",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-263910",
+          "full_name": "Test Applicant 3910",
+          "dob": "1975-06-19",
+          "issue_date": "2018-04-03",
+          "confidence": 0.9
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0042",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-599193",
+          "full_name": "Test Applicant 9193",
+          "dob": "1963-11-13",
+          "issue_date": "2024-08-03",
+          "confidence": 0.93
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0043",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-686132",
+          "full_name": "Test Applicant 6132",
+          "dob": "1962-01-04",
+          "issue_date": "2022-08-28",
+          "confidence": 0.92
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0044",
+        "status": "ocr_failed",
+        "ocr_fields": null
+      },
+      {
+        "case_ref": "APPL-2026-0045",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-530481",
+          "full_name": "Test Applicant 0481",
+          "dob": "1966-01-19",
+          "issue_date": "2021-11-16",
+          "confidence": 0.81
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0046",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-910827",
+          "full_name": "Test Applicant 0827",
+          "dob": "1972-07-27",
+          "issue_date": "2023-06-03",
+          "confidence": 0.87
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0048",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-549255",
+          "full_name": "Test Applicant 9255",
+          "dob": "1975-02-18",
+          "issue_date": "2022-08-24",
+          "confidence": 0.95
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0049",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-275351",
+          "full_name": "Test Applicant 5351",
+          "dob": "1986-06-01",
+          "issue_date": "2017-11-22",
+          "confidence": 0.91
+        }
+      },
+      {
+        "case_ref": "APPL-2026-0050",
+        "status": "ocr_done",
+        "ocr_fields": {
+          "id_number": "TEST-ID-331246",
+          "full_name": "Test Applicant 1246",
+          "dob": "1991-12-16",
+          "issue_date": "2024-11-20",
+          "confidence": 0.86
+        }
+      }
+    ]
+  },
+  "export": {
+    "export_id": "fc3f47dabb934722b48f12a9fb745219",
+    "expected_case_ids": [
+      "62befdb23f864a6f8706c54fd955faab",
+      "7049ae91450049b190bd161ac42a57db",
+      "92d7792b62634341abf34e671e526c16",
+      "43a3d7633bff4a1c98f80c65a96fe95f",
+      "2eb36f428924423cae1ef04099fa69ad",
+      "147818d1e1c8478f84c268c166fc0462",
+      "50105b23061944caadd1a8c9c21ad725",
+      "499450d9d322443bb5337a76f7409c82",
+      "352bc991117841109e5146a643cd4a08",
+      "9edd3d161b284a0fa53bf8248dc4a6f7",
+      "0ea72837f9af450ba9574b0f40e985fa",
+      "e3936366542a4daa88fb57e2276ba461",
+      "214b9991db9e4d95955763e79e2bf507",
+      "b813c9a030764ff3b6145bafaff19a4b",
+      "a702953192fe47e582b5db80d7560f24",
+      "e4142088f24f49f5bf764d72c51c1e72",
+      "a0cad1f35ca2449d8026666de8a3765c",
+      "ff53174cfe5249b2ab128ffc4231d667",
+      "01d7025c636347f8b37fcbec03ec3ffd",
+      "ea569063c1e44538b24608e1d5781ce1",
+      "78de2d1765f54702a8272b6c31a803ac",
+      "e08e183e17d142eeba56c91b7887bb8d",
+      "d707f96545124234af722e19d3f5c898",
+      "840eab42bab44c8f807a603d5022b74c",
+      "e8b7dd5153de4aee8df006a23b5db503",
+      "0b265925271a4c2bbbcc826c079441e7",
+      "26e21f8f9569469284ed5ee7553ff6e8",
+      "f232ba76d5054e92bb6e63e1b8ab6dec",
+      "fcef1eedcbba43aeb39a5cc575e98f78",
+      "5443a9c705c2467f9fda6b3907076bfb",
+      "d6dc4e0dd8db42b08f9fa4966e21d5dd",
+      "86bc986c746d4395b9d8f5d1e529201f",
+      "e77e56bae3ca49f586d6ac4be574cdd1",
+      "ed502768e8c143a7ac6e7e1d17ee6cd9",
+      "b38ec17843624e4984ee69af24065a65",
+      "86aaa89e3838411bbdf19d79f7227075"
+    ],
+    "db_case_ids": [
+      "01d7025c636347f8b37fcbec03ec3ffd",
+      "0b265925271a4c2bbbcc826c079441e7",
+      "0ea72837f9af450ba9574b0f40e985fa",
+      "147818d1e1c8478f84c268c166fc0462",
+      "214b9991db9e4d95955763e79e2bf507",
+      "26e21f8f9569469284ed5ee7553ff6e8",
+      "2eb36f428924423cae1ef04099fa69ad",
+      "352bc991117841109e5146a643cd4a08",
+      "43a3d7633bff4a1c98f80c65a96fe95f",
+      "499450d9d322443bb5337a76f7409c82",
+      "50105b23061944caadd1a8c9c21ad725",
+      "5443a9c705c2467f9fda6b3907076bfb",
+      "62befdb23f864a6f8706c54fd955faab",
+      "7049ae91450049b190bd161ac42a57db",
+      "78de2d1765f54702a8272b6c31a803ac",
+      "840eab42bab44c8f807a603d5022b74c",
+      "86aaa89e3838411bbdf19d79f7227075",
+      "86bc986c746d4395b9d8f5d1e529201f",
+      "92d7792b62634341abf34e671e526c16",
+      "9edd3d161b284a0fa53bf8248dc4a6f7",
+      "a0cad1f35ca2449d8026666de8a3765c",
+      "a702953192fe47e582b5db80d7560f24",
+      "b38ec17843624e4984ee69af24065a65",
+      "b813c9a030764ff3b6145bafaff19a4b",
+      "d6dc4e0dd8db42b08f9fa4966e21d5dd",
+      "d707f96545124234af722e19d3f5c898",
+      "e08e183e17d142eeba56c91b7887bb8d",
+      "e3936366542a4daa88fb57e2276ba461",
+      "e4142088f24f49f5bf764d72c51c1e72",
+      "e77e56bae3ca49f586d6ac4be574cdd1",
+      "e8b7dd5153de4aee8df006a23b5db503",
+      "ea569063c1e44538b24608e1d5781ce1",
+      "ed502768e8c143a7ac6e7e1d17ee6cd9",
+      "f232ba76d5054e92bb6e63e1b8ab6dec",
+      "fcef1eedcbba43aeb39a5cc575e98f78",
+      "ff53174cfe5249b2ab128ffc4231d667"
+    ],
+    "csv_file": "export.csv",
+    "sha256": "6445c40ad779728e79b2ad0669111caad0158f8ccc0d2b1f059de77ec46c9b28",
+    "idempotency_key": "EXPORT-fc3f47dabb934722b48f12a9fb745219.csv",
+    "receipt": {
+      "delivery_id": "DLV-0001",
+      "idempotency_key": "EXPORT-fc3f47dabb934722b48f12a9fb745219.csv",
+      "file_name": "EXPORT-fc3f47dabb934722b48f12a9fb745219.csv",
+      "sha256": "6445c40ad779728e79b2ad0669111caad0158f8ccc0d2b1f059de77ec46c9b28",
+      "ingested_at": 1796001065,
+      "attempts": 2,
+      "deduplicated": true
+    },
+    "debug_deliveries": [
+      {
+        "delivery_id": "DLV-0001",
+        "idempotency_key": "EXPORT-fc3f47dabb934722b48f12a9fb745219.csv",
+        "file_name": "EXPORT-fc3f47dabb934722b48f12a9fb745219.csv",
+        "sha256": "6445c40ad779728e79b2ad0669111caad0158f8ccc0d2b1f059de77ec46c9b28",
+        "ingested_at": 1796001065,
+        "attempts": 2
+      }
+    ]
+  }
+}

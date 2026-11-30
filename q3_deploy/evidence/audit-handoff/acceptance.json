@@ -1,0 +1,296 @@
+{
+  "local_date": "2026-11-30",
+  "source_commit": "7528dab5e71dedeaf7fe4714b80dafd0bb36f7ee",
+  "verified_snapshot": "b5446756e951c03bcf58ac609517698d28aec83b",
+  "identical_source_tree": true,
+  "source_manifest": {
+    ".github/workflows/ci.yml": {
+      "mode": "100644",
+      "blob": "26ac19ab906a6ed62c81e49cfae58e7cf43eb6d4"
+    },
+    "data/account_applications.csv": {
+      "mode": "100644",
+      "blob": "020b42f487c0c3f9960f6e7fff7f2c3b9e232863"
+    },
+    "mock_ocr/server.py": {
+      "mode": "100644",
+      "blob": "4b636c3636abfb1f789c7896e422435c114bd60e"
+    },
+    "mock_onboarding/server.py": {
+      "mode": "100644",
+      "blob": "8fecd66ae072fa1b03cececc2becd1911a9f239b"
+    },
+    "q1_api/app/__init__.py": {
+      "mode": "100644",
+      "blob": "2575a18ec381169a2e3310474903a5ef54a15d4e"
+    },
+    "q1_api/app/auth.py": {
+      "mode": "100644",
+      "blob": "a4b2a383fb3f75e935f920144e2afd2172331fe0"
+    },
+    "q1_api/app/batches.py": {
+      "mode": "100644",
+      "blob": "c388b022ef486946745fb21dd01d6f4200e731ea"
+    },
+    "q1_api/app/db.py": {
+      "mode": "100644",
+      "blob": "a2c3f886a93060c735e2636ddfa631b055db63ef"
+    },
+    "q1_api/app/exports.py": {
+      "mode": "100644",
+      "blob": "a98ab4d4fe0190ad8fb6948cba5a550923f65ecc"
+    },
+    "q1_api/app/integrations.py": {
+      "mode": "100644",
+      "blob": "59ac0bc2caf5c250f416cacbd456c27efab22e84"
+    },
+    "q1_api/app/jobs.py": {
+      "mode": "100644",
+      "blob": "2dbd24c4dbe566ec2e9e271de18481f0b44b60e5"
+    },
+    "q1_api/app/main.py": {
+      "mode": "100644",
+      "blob": "cf4da92bb256e701e65f117c1e923942a4d66dd9"
+    },
+    "q1_api/app/models.py": {
+      "mode": "100644",
+      "blob": "f2f9e78bfa278777846475631d60286e30b12592"
+    },
+    "q1_api/app/reviews.py": {
+      "mode": "100644",
+      "blob": "3ae75a5784fa05ad4f2ac2954c359cee2684c623"
+    },
+    "q1_api/app/schema.py": {
+      "mode": "100644",
+      "blob": "afa859a2c54dd31a15db84fc914b4de6d2e92350"
+    },
+    "q1_api/app/staff_settings.py": {
+      "mode": "100644",
+      "blob": "0dac5ae3941fded7872364105804f35823afb021"
+    },
+    "q1_api/tests/conftest.py": {
+      "mode": "100644",
+      "blob": "e521c8c5600e8dc4592b4f807832c57cb1b8b4df"
+    },
+    "q1_api/tests/fixtures/schema_v1.sql": {
+      "mode": "100644",
+      "blob": "8b972b0e256456c4fe88afee241a6c8b41adaa8c"
+    },
+    "q1_api/tests/live_acceptance.py": {
+      "mode": "100644",
+      "blob": "d29426fbebcc644fbb05edb8d2ebe2e597b006c5"
+    },
+    "q1_api/tests/staff_helpers.py": {
+      "mode": "100644",
+      "blob": "163d6f467c84398a82868bcfd79b479067e58f62"
+    },
+    "q1_api/tests/test_app.py": {
+      "mode": "100644",
+      "blob": "1417ac9290d141f7c6c00bc8fbeac6643fa5530e"
+    },
+    "q1_api/tests/test_backup.py": {
+      "mode": "100644",
+      "blob": "b13a117cd67adce0d26ecde2eb6dc3bc3443a9ff"
+    },
+    "q1_api/tests/test_evidence.py": {
+      "mode": "100644",
+      "blob": "1d739e8bc0c594730e5b5e92cc4326402220aaf3"
+    },
+    "q1_api/tests/test_integrations.py": {
+      "mode": "100644",
+      "blob": "28a0d8d96ada4df25653e1b8ff686c4939e4e624"
+    },
+    "q1_api/tests/test_restore.py": {
+      "mode": "100644",
+      "blob": "fd0d201ed94bafc7adf0453ae15a93293cbf6648"
+    },
+    "q1_api/tests/test_review_audit.py": {
+      "mode": "100644",
+      "blob": "4fe072688275de9fd849a5f9d528705b1d978ab4"
+    },
+    "q1_api/tests/test_schema_migration.py": {
+      "mode": "100644",
+      "blob": "ed38b3c66f375e76f1dfb196ff4f79c1983edac5"
+    },
+    "q1_api/tests/test_staff_auth.py": {
+      "mode": "100644",
+      "blob": "28301d2bd6ff14c83a53274ecc5fd8b418ce18de"
+    },
+    "q1_api/tests/test_staff_setup.py": {
+      "mode": "100644",
+      "blob": "f7f162b7f5c4416a174540a643d7dcc200ef2454"
+    },
+    "q1_api/tests/test_worker_reliability.py": {
+      "mode": "100644",
+      "blob": "a1691ca9beb53f1fec4256a6f755d02ad054fe40"
+    },
+    "q1_api/tests/verify_evidence.py": {
+      "mode": "100644",
+      "blob": "c8ecba7e01e26db07b889a56d6d9ba473a65e34d"
+    },
+    "q3_deploy/Dockerfile": {
+      "mode": "100644",
+      "blob": "a97c5c83302a9ed9dd6eb949efacb577b435fbbb"
+    },
+    "q3_deploy/Dockerfile.dockerignore": {
+      "mode": "100644",
+      "blob": "bbf51a8be7acab8b434c87f6dd4c8a600de6ffb0"
+    },
+    "q3_deploy/docker-compose.yml": {
+      "mode": "100644",
+      "blob": "7999b6cdb35fc4a7093656c0ae4ff3a1849ffb07"
+    },
+    "q3_deploy/nginx.conf": {
+      "mode": "100644",
+      "blob": "c2862dd267ca2b57f30a5ef86ef897a6bb9502da"
+    },
+    "q3_deploy/scripts/backup.sh": {
+      "mode": "100755",
+      "blob": "926eba8f772aaddca330945278a996cb18d00a64"
+    },
+    "q3_deploy/scripts/backup_db.py": {
+      "mode": "100644",
+      "blob": "0e8ed5468ccbf2551f940f1e799a3d4b8e7028da"
+    },
+    "q3_deploy/scripts/configure_staff.py": {
+      "mode": "100644",
+      "blob": "b1cc8894e153e1b9c6a6691ed3eeea3c854cd301"
+    },
+    "q3_deploy/scripts/migrate.sh": {
+      "mode": "100644",
+      "blob": "d01411300c1e6cc13c0c481db71bfb47961ef4a0"
+    },
+    "q3_deploy/scripts/migrate_db.py": {
+      "mode": "100644",
+      "blob": "3a8ecfb7304b8512aeebbd3332318cc8ebf0f9f0"
+    },
+    "q3_deploy/scripts/restore.sh": {
+      "mode": "100644",
+      "blob": "67cd6d37df5edafdf684c5ee0cb525fb901f8026"
+    },
+    "q3_deploy/scripts/restore_db.py": {
+      "mode": "100644",
+      "blob": "19f0b65ad8be688093d4b9865ef592299483dabc"
+    },
+    "q3_deploy/scripts/smoke_test.sh": {
+      "mode": "100755",
+      "blob": "48d1f21ee411b14bffff16c8210b154eaa6b151a"
+    },
+    "q3_deploy/scripts/staff_config.py": {
+      "mode": "100644",
+      "blob": "8676c6f668189df617beb50f6ffb4a428e03f946"
+    },
+    "q3_deploy/scripts/test_proxy_headers.sh": {
+      "mode": "100644",
+      "blob": "21af17133971f30cd3de5085718838c9db6cfb7a"
+    },
+    "requirements.txt": {
+      "mode": "100644",
+      "blob": "7e7e78b38a383969d5159d937ba5190445c3e0b3"
+    }
+  },
+  "tests": {
+    "windows": {
+      "passed": 242,
+      "seconds": 33.34
+    },
+    "linux_3.10": {
+      "passed": 242,
+      "seconds": 18.3
+    },
+    "linux_3.13": {
+      "passed": 242,
+      "seconds": 17.46
+    }
+  },
+  "native": {
+    "windows": {
+      "checks": 5,
+      "cross_source_checks": 8,
+      "review_events": 75,
+      "crash_method": "taskkill /T /F",
+      "owned_processes_exited": true
+    },
+    "linux_3.10": {
+      "checks": 5,
+      "cross_source_checks": 8,
+      "review_events": 75,
+      "crash_method": "SIGKILL",
+      "owned_processes_exited": true
+    },
+    "linux_3.13": {
+      "checks": 5,
+      "cross_source_checks": 8,
+      "review_events": 75,
+      "crash_method": "SIGKILL",
+      "owned_processes_exited": true
+    }
+  },
+  "compose": {
+    "passed": true,
+    "main_exit": 0,
+    "cleanup_exit": 0,
+    "existing_containers_preserved": true,
+    "remaining_owned_containers": [],
+    "remaining_owned_volumes": []
+  },
+  "operations": {
+    "public_probes": 200,
+    "unauthenticated_business": 401,
+    "nginx_body_limit": 413,
+    "authenticated_smoke": true,
+    "audit_retained_after_restart": true,
+    "backup_count": 7,
+    "invalid_restore_unchanged": true,
+    "valid_restore_identical": true,
+    "migration_source_unchanged": true,
+    "migration_no_overwrite": true,
+    "final_commit_captured": true,
+    "independent_rollback_copy": true,
+    "legacy_history_not_invented": true,
+    "legacy_second_review": 409
+  },
+  "ci_local": {
+    "actionlint": "1.7.12 exit0",
+    "negative_smoke_exit": 37,
+    "cleanup_after_log_failure": true,
+    "proxy_credentials_removed": true
+  },
+  "independent_review": {
+    "independent_reports": 1,
+    "reviewer": "gpt-6.2-astra",
+    "initial_verdict": "with fixes",
+    "critical_fixed": [
+      "Stop/drain both writers, capture final v1 state and retain an independent rollback copy before cutover"
+    ],
+    "important_fixed": [
+      "Valid Actions context for runner paths",
+      "Explicit bash pipefail propagates smoke failure",
+      "Strip staff Authorization at OCR proxy",
+      "Block INSERT OR REPLACE collisions on both event identities",
+      "Reject known source/OCR ID and current token in permanent review fields",
+      "Separate always cleanup from fallible log collection (regraded from Minor)"
+    ],
+    "additional_verified_fix": "Unauthenticated denial logs use server-generated request IDs, never supplied free text",
+    "failure_first": "7 new audit/capture regressions plus existing denial-log test observed failing; all pass, full242 suites green; actionlint/pipeline/proxy negative probes reproduced before fixes",
+    "second_review": false,
+    "deferred_minors": [],
+    "declined_rulings": [
+      "Hosted publication requires concrete authorization; hosted CI remains pending.",
+      "Final evidence/log assembly was verified by the author after review; no second independent sign-off is claimed.",
+      "Enterprise identity provisioning and a privileged DB administrator remain outside this operator-managed prototype; not production SSO or external immutable storage.",
+      "Original direct OCR proxy remains available on loopback; staff credentials are stripped there."
+    ]
+  },
+  "credentials": "Random local credentials configured; API receives only hashes; ignored files are not archived.",
+  "schema": {
+    "current": 2,
+    "migration": "explicit final offline v1 copy; original data/bytes/key retained; unknown historical actors never invented"
+  },
+  "remote": {
+    "public_fork_created": false,
+    "pushed": false,
+    "hosted_ci": "not run; pending explicit public publication authorization",
+    "email_sent": false
+  }
+}

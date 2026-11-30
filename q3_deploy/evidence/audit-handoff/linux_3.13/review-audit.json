@@ -1,0 +1,1130 @@
+[
+  {
+    "case_id": "8e303964f52c41bca891a1be74d8235e",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "a12a504660484bfbacdc43f9ab8fd8b6",
+        "case_id": "8e303964f52c41bca891a1be74d8235e",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:55.972187Z",
+        "request_id": "df749b54da2c42f1af9c023e397baa0e"
+      },
+      {
+        "event_id": "b47c4f7295d542e386b613f440bda9a7",
+        "case_id": "8e303964f52c41bca891a1be74d8235e",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.049848Z",
+        "request_id": "19af42a899574cd6968d407062b443b0"
+      }
+    ]
+  },
+  {
+    "case_id": "858f5f0f416740e9ab9660a40aed2a86",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "48852cdfb61742518a9d676d2e82a644",
+        "case_id": "858f5f0f416740e9ab9660a40aed2a86",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "reject",
+        "from_status": "ocr_done",
+        "to_status": "stage1_rejected",
+        "reason": "Acceptance stage 1 rejection",
+        "occurred_at": "2026-11-30T01:10:56.094206Z",
+        "request_id": "be91a8f6b6bb485abca6f8c756442686"
+      }
+    ]
+  },
+  {
+    "case_id": "370081e8bc3e4d37a29e6bf7e8c07598",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "85491eea7fce4fc283c9a6e53582d038",
+        "case_id": "370081e8bc3e4d37a29e6bf7e8c07598",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.164404Z",
+        "request_id": "82dbfd1a07c242e4be0a940cbf33fc53"
+      },
+      {
+        "event_id": "08e595bd77a94a62b6920fcb25500628",
+        "case_id": "370081e8bc3e4d37a29e6bf7e8c07598",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "reject",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_rejected",
+        "reason": "Acceptance stage 2 rejection",
+        "occurred_at": "2026-11-30T01:10:56.204762Z",
+        "request_id": "b09bd679683e40c383844e2c47582a73"
+      }
+    ]
+  },
+  {
+    "case_id": "07f51b4359824c25930dc00a498ab5e0",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "6b55c7c72a6748928998c1e73105526f",
+        "case_id": "07f51b4359824c25930dc00a498ab5e0",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.275555Z",
+        "request_id": "7327bbad5483433c8beb2c494e8af682"
+      },
+      {
+        "event_id": "5cfa5b324f224ca3b23532b52fed722c",
+        "case_id": "07f51b4359824c25930dc00a498ab5e0",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.318997Z",
+        "request_id": "f493ee9d73f44f65837a9b5ad23bfeba"
+      }
+    ]
+  },
+  {
+    "case_id": "83309d32fbd44f27a775301099b41de4",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "40676166d4d94229bf05b9c9934bb3a6",
+        "case_id": "83309d32fbd44f27a775301099b41de4",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.360970Z",
+        "request_id": "9131eef741f948c79778721557bca2e5"
+      },
+      {
+        "event_id": "6740766121ae46399a5b23fa57f0cbc3",
+        "case_id": "83309d32fbd44f27a775301099b41de4",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.401817Z",
+        "request_id": "a7c0920f308f4f2c91b098220a964de9"
+      }
+    ]
+  },
+  {
+    "case_id": "688b00be20e64f5c94cc0f8c33868c73",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "78e1e8777ab24863bee543cbde1ef39a",
+        "case_id": "688b00be20e64f5c94cc0f8c33868c73",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.447686Z",
+        "request_id": "6564d4696b424662af246ecef308c9bd"
+      },
+      {
+        "event_id": "199f1c0c9ab04d1f99236ad885e2fba6",
+        "case_id": "688b00be20e64f5c94cc0f8c33868c73",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.499330Z",
+        "request_id": "87ee9610b4604e2ca133ce30cfb832d7"
+      }
+    ]
+  },
+  {
+    "case_id": "24dbf461a986485ea9b7524e0d48b712",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "ad29fe6c4f154794830187559ff40581",
+        "case_id": "24dbf461a986485ea9b7524e0d48b712",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.547943Z",
+        "request_id": "819faf68f0a24e92aab349e324194592"
+      },
+      {
+        "event_id": "16c17c04bb61486b921411f6e6fa2d28",
+        "case_id": "24dbf461a986485ea9b7524e0d48b712",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.594556Z",
+        "request_id": "828f9e4c52494d5e982e95e9a964ea93"
+      }
+    ]
+  },
+  {
+    "case_id": "7d546e462efd4248842f0d186d8d74b2",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "3fe779f05abb44b5bdbea4ee46e56c9a",
+        "case_id": "7d546e462efd4248842f0d186d8d74b2",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.634135Z",
+        "request_id": "af9dd6c70b9a4adcb330d995dfd13cd4"
+      },
+      {
+        "event_id": "d49ce3e7ff1648f5a89d61b8f3a7b263",
+        "case_id": "7d546e462efd4248842f0d186d8d74b2",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.679287Z",
+        "request_id": "16e39945d4f24d209760a905ff285c3b"
+      }
+    ]
+  },
+  {
+    "case_id": "a70e5da84ca24aa489088a6467c92b26",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "4b1d30371fc74074bc829e56c26c0bed",
+        "case_id": "a70e5da84ca24aa489088a6467c92b26",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.726773Z",
+        "request_id": "cd5ebdb3d38048bfacfbaaf1829abd04"
+      },
+      {
+        "event_id": "7ff1232f1a2546cfbaae55cb228266c9",
+        "case_id": "a70e5da84ca24aa489088a6467c92b26",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.774631Z",
+        "request_id": "33a85d26fc274afabe5de148f7ad656e"
+      }
+    ]
+  },
+  {
+    "case_id": "3773a2042288405995b1185c766dae35",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "5d3bbb1111f44a348afee5204c35fe2f",
+        "case_id": "3773a2042288405995b1185c766dae35",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.821387Z",
+        "request_id": "b3d480c231cc4bb9b604846f04edcedf"
+      },
+      {
+        "event_id": "ed06ac09f2ff46338aea2d534d157ee2",
+        "case_id": "3773a2042288405995b1185c766dae35",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.870239Z",
+        "request_id": "495e8fad412f4dfc8c5c833e87044ff0"
+      }
+    ]
+  },
+  {
+    "case_id": "1c34ed0294ad481cad7fa1863e38d3b5",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "779fd6d492f6440b9521dd182261d2fa",
+        "case_id": "1c34ed0294ad481cad7fa1863e38d3b5",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.911789Z",
+        "request_id": "53461ac93d3a46e1b4ed700a7ab056ec"
+      },
+      {
+        "event_id": "b2f9956fe58643c4a146084762dcbb17",
+        "case_id": "1c34ed0294ad481cad7fa1863e38d3b5",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.955211Z",
+        "request_id": "85e3b179e50345a29084c7e28d21db13"
+      }
+    ]
+  },
+  {
+    "case_id": "62659307593348d79d67c74c2bb711f4",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "938f74e47ef34b3095c0f69fe3bbc9ee",
+        "case_id": "62659307593348d79d67c74c2bb711f4",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:56.994589Z",
+        "request_id": "2c7df92ad0314c5b9d424de8a7558c60"
+      },
+      {
+        "event_id": "ca54daeb61aa430d921d68d6bfd1b5ba",
+        "case_id": "62659307593348d79d67c74c2bb711f4",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.041171Z",
+        "request_id": "8802e05e5ba94e7e9c413ae2c13da748"
+      }
+    ]
+  },
+  {
+    "case_id": "fe1f96d5f5734a8fb8c82b751bedc034",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "80d40692a71341988a42f90a7d9cd698",
+        "case_id": "fe1f96d5f5734a8fb8c82b751bedc034",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.084704Z",
+        "request_id": "6fe179cb83aa41b79bb65689ce29514c"
+      },
+      {
+        "event_id": "b5a5358fe28e4bfba4b5b6ca32210fc6",
+        "case_id": "fe1f96d5f5734a8fb8c82b751bedc034",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.128617Z",
+        "request_id": "1ea3ec26660e4e409f2975288c41dded"
+      }
+    ]
+  },
+  {
+    "case_id": "c43e52436c6940558eee839d9dba935d",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "d21806aea14d4672ad66d0ebdb1ce7ad",
+        "case_id": "c43e52436c6940558eee839d9dba935d",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.170710Z",
+        "request_id": "1d83189b387740f0b9e948d21aba1f3d"
+      },
+      {
+        "event_id": "cd7394b8c18c47899a686ecb0a723c14",
+        "case_id": "c43e52436c6940558eee839d9dba935d",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.217653Z",
+        "request_id": "03e0b2008c0f4163bb9c1517e982e4fc"
+      }
+    ]
+  },
+  {
+    "case_id": "d675d99beaa74818a81a4b0f21ace759",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "fce71e508dbf4176a591a1841318e5f2",
+        "case_id": "d675d99beaa74818a81a4b0f21ace759",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.264865Z",
+        "request_id": "ae480cc330a946fa8dfb58cb9b1e6ebb"
+      },
+      {
+        "event_id": "9c47237ae33a42778cf584644527dc77",
+        "case_id": "d675d99beaa74818a81a4b0f21ace759",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.313152Z",
+        "request_id": "9725e56108d64852889a0f825c6a3712"
+      }
+    ]
+  },
+  {
+    "case_id": "f32873af00c941d89a37351b67aa1116",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "37ab10037bdb4499b67c66c9f863a942",
+        "case_id": "f32873af00c941d89a37351b67aa1116",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.355965Z",
+        "request_id": "0d0134e6624940e88684b2648f854aa3"
+      },
+      {
+        "event_id": "baad41b967b74b00bba597f291325be8",
+        "case_id": "f32873af00c941d89a37351b67aa1116",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.398203Z",
+        "request_id": "896fadeafeb0404d86e73c85df9b7fe6"
+      }
+    ]
+  },
+  {
+    "case_id": "6a1048f7f3624332a29b3a7a9dc4e06c",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "1f30cafd23134e7d9c58c97911d54ec3",
+        "case_id": "6a1048f7f3624332a29b3a7a9dc4e06c",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.442937Z",
+        "request_id": "57a14c28a90f464781c9136be4eb3c02"
+      },
+      {
+        "event_id": "2eaad541a9434700b55fcba8cdf772ed",
+        "case_id": "6a1048f7f3624332a29b3a7a9dc4e06c",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.488966Z",
+        "request_id": "5069d96fbf2043c0a1defe1afac505eb"
+      }
+    ]
+  },
+  {
+    "case_id": "38af97c6d2224d5aba74b4d35bb6c785",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "b861966297f54f1faafa068e5ea988f9",
+        "case_id": "38af97c6d2224d5aba74b4d35bb6c785",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.537800Z",
+        "request_id": "bf5fc8015064458983bfe2e2cfc84762"
+      },
+      {
+        "event_id": "2550ae6628374d31a84b85e663c76a02",
+        "case_id": "38af97c6d2224d5aba74b4d35bb6c785",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.584282Z",
+        "request_id": "db603b435df64f51a9d50590d080b874"
+      }
+    ]
+  },
+  {
+    "case_id": "fb5aa9d6916d44d8afcca1ef28eb308f",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "e4bdb8b5d09b470aada82e229c9c2b7e",
+        "case_id": "fb5aa9d6916d44d8afcca1ef28eb308f",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.633270Z",
+        "request_id": "d4d6d39ca4964a799bb10eb40f7131c5"
+      },
+      {
+        "event_id": "67cb73111afc483c810027f35d3fe875",
+        "case_id": "fb5aa9d6916d44d8afcca1ef28eb308f",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.679320Z",
+        "request_id": "6f6a5efb8c6243a8a66d7a76bff31f89"
+      }
+    ]
+  },
+  {
+    "case_id": "e67fdafc9f154a93882f92c483ae1523",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "a88ffbcb3ccc4971b46648c324d9053f",
+        "case_id": "e67fdafc9f154a93882f92c483ae1523",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.728604Z",
+        "request_id": "581e052f070d4b4f8f32e6164b22506e"
+      },
+      {
+        "event_id": "ea9577943d504b52baaeb539c1c86a5c",
+        "case_id": "e67fdafc9f154a93882f92c483ae1523",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.774046Z",
+        "request_id": "46b0d679138d4da9b14082995b9d4cab"
+      }
+    ]
+  },
+  {
+    "case_id": "8826440c7b554fc58cf9a23f345bb010",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "bc18dbabb68346928dd56b2787ec9b70",
+        "case_id": "8826440c7b554fc58cf9a23f345bb010",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.817682Z",
+        "request_id": "843692f8c4a7480ca84515f1984cd36a"
+      },
+      {
+        "event_id": "9326531c893f48e19a0b6a032defe9ed",
+        "case_id": "8826440c7b554fc58cf9a23f345bb010",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.883290Z",
+        "request_id": "9ea3ec841cf049d5880ef05f38e7af13"
+      }
+    ]
+  },
+  {
+    "case_id": "29c4151674ac4765bdf398adecbb9b4c",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "ae3ecfed7ba546d39d66933ab4c7755d",
+        "case_id": "29c4151674ac4765bdf398adecbb9b4c",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.931535Z",
+        "request_id": "d066818cf7b34351ab4267f3c55b3d45"
+      },
+      {
+        "event_id": "3328ee05b7754a24b8c96359cacb360a",
+        "case_id": "29c4151674ac4765bdf398adecbb9b4c",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:57.980713Z",
+        "request_id": "18c960a8422c4a6bb63cc40c4043ee68"
+      }
+    ]
+  },
+  {
+    "case_id": "c536b68c579d482da03cf71b9105c852",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "1f1fd0999ed94a33a105b59f29c33bf5",
+        "case_id": "c536b68c579d482da03cf71b9105c852",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.025935Z",
+        "request_id": "40c60693548041bf979f3bc27d103fce"
+      },
+      {
+        "event_id": "0570ea12364f45838429be52f14303fb",
+        "case_id": "c536b68c579d482da03cf71b9105c852",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.069521Z",
+        "request_id": "ebf06be3112148d0bda2c69b387f3d1a"
+      }
+    ]
+  },
+  {
+    "case_id": "d95bd1d8a15f44d7b79301c31dd23c27",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "88462586aae7444a94d439ebcca77604",
+        "case_id": "d95bd1d8a15f44d7b79301c31dd23c27",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.114280Z",
+        "request_id": "dcac0119530d4f0b83f15be0ca6725fa"
+      },
+      {
+        "event_id": "00638787a64c40f5b91643bf3dca3e46",
+        "case_id": "d95bd1d8a15f44d7b79301c31dd23c27",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.162354Z",
+        "request_id": "524a72f06d594e6e84873a1f357af326"
+      }
+    ]
+  },
+  {
+    "case_id": "52a6a3184b04490ba67800f7ba369f4d",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "ac914ae503584b34a5f6dc5e47ab3a3d",
+        "case_id": "52a6a3184b04490ba67800f7ba369f4d",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.206702Z",
+        "request_id": "70a2b76b68114bff8213ab61c5c1d08a"
+      },
+      {
+        "event_id": "62685eb20f26405196d6a6aff26932c1",
+        "case_id": "52a6a3184b04490ba67800f7ba369f4d",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.250696Z",
+        "request_id": "b0c0a802f02648f49cfd88cd20c133aa"
+      }
+    ]
+  },
+  {
+    "case_id": "ba887444185643fa86691728574307ef",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "de2e8eca9bca4a27bebadf04c92a4669",
+        "case_id": "ba887444185643fa86691728574307ef",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.291238Z",
+        "request_id": "2ea15b48cc8c4864add84e7615a2745b"
+      },
+      {
+        "event_id": "0002cc6d1b0749999df5f43d3a8d33de",
+        "case_id": "ba887444185643fa86691728574307ef",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.335175Z",
+        "request_id": "484a8bc4edd7470fbbca9019ca596731"
+      }
+    ]
+  },
+  {
+    "case_id": "24924d4b4d724ca0baa4fedf8fe8a65c",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "3f6c48cc38f84f96be70488ad05ff4ef",
+        "case_id": "24924d4b4d724ca0baa4fedf8fe8a65c",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.381263Z",
+        "request_id": "6d09a1408513437b82a6ab8975201b8f"
+      },
+      {
+        "event_id": "aa41425ea8724c8fb46c0cfa1c94be9b",
+        "case_id": "24924d4b4d724ca0baa4fedf8fe8a65c",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.428842Z",
+        "request_id": "b9c734e212ab407d92ba535c099423c5"
+      }
+    ]
+  },
+  {
+    "case_id": "319d1be368d340c5acd65891c46b06e8",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "7e89c8f91b0f43ddb40a62cb92c85143",
+        "case_id": "319d1be368d340c5acd65891c46b06e8",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.470850Z",
+        "request_id": "c9afd47af1af4c079d4fd3de5f20cad2"
+      },
+      {
+        "event_id": "eeca18813b2e40029e3cdf60d1a5a14e",
+        "case_id": "319d1be368d340c5acd65891c46b06e8",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.509716Z",
+        "request_id": "80d3c318010c48a097cdf3a1f79c99a5"
+      }
+    ]
+  },
+  {
+    "case_id": "3892363b3ed54b2c8832ca32c0064a3c",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "a6e23500650949068939ab18d52394dd",
+        "case_id": "3892363b3ed54b2c8832ca32c0064a3c",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.551064Z",
+        "request_id": "3b8faa98ce084fd3a118ca60992ed9a9"
+      },
+      {
+        "event_id": "053ca9ef7d0c4d4f95ab18b521def42f",
+        "case_id": "3892363b3ed54b2c8832ca32c0064a3c",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.595399Z",
+        "request_id": "7e91a52a0e0a4f6e924ca9158d9cef7d"
+      }
+    ]
+  },
+  {
+    "case_id": "0123b2b5c82e42618fee2cb8dbf9d557",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "9007c3b072a846adb28203b9d7ed71fd",
+        "case_id": "0123b2b5c82e42618fee2cb8dbf9d557",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.641856Z",
+        "request_id": "1ac59d78f6f4483aa5914bdc8ad0a05c"
+      },
+      {
+        "event_id": "c97721ed2af8487ab3b86019181a721f",
+        "case_id": "0123b2b5c82e42618fee2cb8dbf9d557",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.684759Z",
+        "request_id": "bd122537186440bca020f441f40ef994"
+      }
+    ]
+  },
+  {
+    "case_id": "28a4882fd415472e945f7213ea680760",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "cd72e4152ca74b0a898bcaca79238153",
+        "case_id": "28a4882fd415472e945f7213ea680760",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.729070Z",
+        "request_id": "572aaa88a62445148014437d8a1deccf"
+      },
+      {
+        "event_id": "b3aafa509f664eebae0d88651da278db",
+        "case_id": "28a4882fd415472e945f7213ea680760",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.779371Z",
+        "request_id": "5f08814bba1a42fd9c9895e9cace7a76"
+      }
+    ]
+  },
+  {
+    "case_id": "bfeb10b1f44b4c7db3882c14fa2af4a5",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "be10f15e8558466bbe549e63a7c2f00f",
+        "case_id": "bfeb10b1f44b4c7db3882c14fa2af4a5",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.828844Z",
+        "request_id": "e5db51a9849b4561bf9da42d8a5e672e"
+      },
+      {
+        "event_id": "c1eae14c04d4471284bd7228d692585b",
+        "case_id": "bfeb10b1f44b4c7db3882c14fa2af4a5",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.880166Z",
+        "request_id": "32f7d0de9ea14fdeaa2bbfde4f21ef29"
+      }
+    ]
+  },
+  {
+    "case_id": "95723ee9e54a4ebb84b78cb585c0a19b",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "8f2f35ee98e246debed0723a2304ed04",
+        "case_id": "95723ee9e54a4ebb84b78cb585c0a19b",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.923307Z",
+        "request_id": "d76d74884a2749c5a3a5cf6d6e2f4727"
+      },
+      {
+        "event_id": "4a2c1c10bb054c6493f6aec8ebca103e",
+        "case_id": "95723ee9e54a4ebb84b78cb585c0a19b",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:58.969538Z",
+        "request_id": "6b723d4f0dd14e81a3306a8383d08d2d"
+      }
+    ]
+  },
+  {
+    "case_id": "656cb8d584f044ffa91f1f14f8aba58f",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "fe394ef598b743099852fa0199d42620",
+        "case_id": "656cb8d584f044ffa91f1f14f8aba58f",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.019213Z",
+        "request_id": "3e57e1e8c1664b9dbc712d5d0c409846"
+      },
+      {
+        "event_id": "6436a98f2c1e4910994801ad163c403b",
+        "case_id": "656cb8d584f044ffa91f1f14f8aba58f",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.068447Z",
+        "request_id": "07e999e6fc484ebbb6bde9f07267998c"
+      }
+    ]
+  },
+  {
+    "case_id": "6d795db3a0744593bf3e9927b64de51a",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "94795c3ca3a54e079aaa6afdb85f60f0",
+        "case_id": "6d795db3a0744593bf3e9927b64de51a",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.113976Z",
+        "request_id": "0694201896314a579a5d82f6f5ac1679"
+      },
+      {
+        "event_id": "536fa5395fc8486db1aeeda04dc4fbef",
+        "case_id": "6d795db3a0744593bf3e9927b64de51a",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.161097Z",
+        "request_id": "1bf39b8b57314c26a43b21a1c642f7ab"
+      }
+    ]
+  },
+  {
+    "case_id": "2376410a7c1048738524c07e172ae11a",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "499e9db77d594d68ad2418594aa685b3",
+        "case_id": "2376410a7c1048738524c07e172ae11a",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.206128Z",
+        "request_id": "8881eaff9b104034b0d86d46cf57844c"
+      },
+      {
+        "event_id": "9eecde6b2c2a404ab5dd93dd271fa9f8",
+        "case_id": "2376410a7c1048738524c07e172ae11a",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.258992Z",
+        "request_id": "3efb4748273e48d1967004acbb68ba11"
+      }
+    ]
+  },
+  {
+    "case_id": "570998e5073b4167b9f645f74c58a258",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "3aac0a0b82ad4520b8d28abb36d1dc30",
+        "case_id": "570998e5073b4167b9f645f74c58a258",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.305993Z",
+        "request_id": "1497a04864944f5980bb0adea3544734"
+      },
+      {
+        "event_id": "4af2cc504dfc4392ae86c15a414cfbe4",
+        "case_id": "570998e5073b4167b9f645f74c58a258",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.356126Z",
+        "request_id": "12a01cd2235a466abebbcf8173f02c31"
+      }
+    ]
+  },
+  {
+    "case_id": "92acae1f2c3a4742921bd2da068d5071",
+    "history_complete": true,
+    "items": [
+      {
+        "event_id": "75646bfa11ad4416a7094dc1f2c1a9d0",
+        "case_id": "92acae1f2c3a4742921bd2da068d5071",
+        "actor_id": "live-officer",
+        "stage": 1,
+        "decision": "approve",
+        "from_status": "ocr_done",
+        "to_status": "stage1_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.396397Z",
+        "request_id": "3693d76d99b748b696d08c9019daa92e"
+      },
+      {
+        "event_id": "015744543bd941bbb70023875b337437",
+        "case_id": "92acae1f2c3a4742921bd2da068d5071",
+        "actor_id": "live-supervisor",
+        "stage": 2,
+        "decision": "approve",
+        "from_status": "stage1_approved",
+        "to_status": "stage2_approved",
+        "reason": null,
+        "occurred_at": "2026-11-30T01:10:59.435305Z",
+        "request_id": "9bd7acd187614bd9851f661acbdf490b"
+      }
+    ]
+  }
+]
